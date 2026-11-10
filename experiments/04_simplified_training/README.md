@@ -1,13 +1,13 @@
-# Independently trained category pooling
+# Independent Category-Pooling Training
 
-Use `python run.py training-bundle --model simplified --out outputs/simplified_bundle` for a NEW training bundle. The simplified category head is not MINER K=1 and is not inference-only removal of heads. Analysis order: audit, inference, statistics.
+`src/simplified/miner.py` trains its own BERT encoder and category coefficient. Its head has neither interest codes nor a weighted predictor. `simple_analysis_audit`, `simple_analysis_inference` and `simple_analysis_statistics` compare the two trained encoders and pooling operators.
 
-**Source stages:** `simplified/worker`, `analysis/simple_analysis_audit`, `analysis/simple_analysis_inference`, `analysis/simple_analysis_statistics`.
+```powershell
+python run.py training-bundle --model simplified --out outputs/category
+```
 
-**Plan command:** `python run.py replay simplified/worker` (does not execute).
+Training setup writes a local startup script.
 
-**Configuration:** [results/04_simplified_training/config.json](../../results/04_simplified_training/config.json), [results/04_simplified_training/analysis/protocol.json](../../results/04_simplified_training/analysis/protocol.json).
+Settings/results: [configs/training_policy.json](../../configs/training_policy.json), [results/04_simplified_training/status.json](../../results/04_simplified_training/status.json), [results/04_simplified_training/analysis/main_results.json](../../results/04_simplified_training/analysis/main_results.json).
 
-**Evidence:** [results](../../results/04_simplified_training).
-
-**External assets:** `simplified_run`, `frozen`, plus the dependency caches in the experiment manifest. See [reproduction instructions](../../docs/Reproducing.md).
+Stage dependencies: [Running the experiments](../../docs/Reproducing.md).

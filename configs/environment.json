@@ -9,5 +9,5 @@
   "RAM_GiB": 15.37,
   "training": "BF16 BERT, FP32 head/parameters/Adam",
   "inference": "FP32 cached scoring, TF32 off, one CPU thread",
-  "scope": "Historical environment, not a requirement that teammates use the same hardware."
+  "scope": "Full-BERT training and CUDA inference environment"
 }

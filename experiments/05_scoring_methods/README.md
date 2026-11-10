@@ -1,13 +1,13 @@
-# Four fixed-checkpoint scoring interventions
+# Fixed-Checkpoint Scoring
 
-Fast entry: `python run.py compare --device cpu --limit 8`. Full, category, uniform and shared-content use the SAME Full-BERT checkpoint/vectors. Archived signal coverage computes the original full-data population scores as well. No re-training; H=0 scores remain zero until the separately defined fallback.
+`tools/evaluate.py` and `src/analysis/inference_bench_common.py` score full MINER, category-only pooling, uniform averaging and shared-content attention using one Full-BERT checkpoint. This is distinct from independent category-pooling training.
 
-**Source stages:** `analysis/signal_full_coverage`, `analysis/signal_coverage_shared`, `analysis/signal_shared_followup`.
+```powershell
+python run.py compare --device cpu --limit 8
+```
 
-**Plan command:** `python run.py replay analysis/signal_full_coverage` (does not execute).
+`replay` prints commands; add `--execute` to run a stage.
 
-**Configuration:** [results/03_head_analysis/protocol.json](../../results/03_head_analysis/protocol.json).
+Settings/results: [results/03_head_analysis/protocol.json](../../results/03_head_analysis/protocol.json), [results/05_scoring_methods/metrics.npz](../../results/05_scoring_methods/metrics.npz), [results/05_scoring_methods/shared_metrics.npz](../../results/05_scoring_methods/shared_metrics.npz).
 
-**Evidence:** [results](../../results/05_scoring_methods).
-
-**External assets:** `fullbert_run`, `frozen`, plus the dependency caches in the experiment manifest. See [reproduction instructions](../../docs/Reproducing.md).
+Stage dependencies: [Running the experiments](../../docs/Reproducing.md).

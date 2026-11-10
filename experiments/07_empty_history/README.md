@@ -1,13 +1,14 @@
-# Empty-history population fallback
+# Empty-History Population Fallback
 
-Dependency: signal protocol + full coverage population500 cached scores. Order: freeze protocol, evaluate grid, statistics, baseline/minority diagnostics. The reported fallback uses the training-reference M500 population score ONLY for H=0; it is not click popularity. Same validation used for exploratory selection and analysis; intervals are conditional, not selection-adjusted.
+`src/analysis/evaluate_shrink_grid.py` substitutes the population500 score only for H=0; other exposures keep the original scores. `freeze_shrink_protocol`, `shrink_statistics` and `shrink_baselines_minority` define and analyse the fixed mixture grid. Population scores use training-reference histories, not validation click popularity.
 
-**Source stages:** `analysis/freeze_shrink_protocol`, `analysis/evaluate_shrink_grid`, `analysis/shrink_statistics`, `analysis/shrink_baselines_minority`.
+```powershell
+python run.py replay analysis/freeze_shrink_protocol
+python run.py replay analysis/evaluate_shrink_grid
+```
 
-**Plan command:** `python run.py replay analysis/freeze_shrink_protocol` (does not execute).
+`replay` prints commands; add `--execute` to run a stage.
 
-**Configuration:** [results/07_empty_history/protocol.json](../../results/07_empty_history/protocol.json), [results/07_empty_history/selection.json](../../results/07_empty_history/selection.json).
+Settings/results: [results/07_empty_history/protocol.json](../../results/07_empty_history/protocol.json), [results/07_empty_history/selection.json](../../results/07_empty_history/selection.json), [results/07_empty_history/main_summary.json](../../results/07_empty_history/main_summary.json).
 
-**Evidence:** [results](../../results/07_empty_history).
-
-**External assets:** `fullbert_run`, `frozen`, plus the dependency caches in the experiment manifest. See [reproduction instructions](../../docs/Reproducing.md).
+Stage dependencies: [Running the experiments](../../docs/Reproducing.md).

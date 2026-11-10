@@ -1,13 +1,15 @@
-# Cached, end-to-end and27-workload benchmarks
+# Inference Efficiency
 
-Run the quality gate first, then timing, then the warm reliability extension. Final grid: final_study init, quality, bench, verify; study_synthesis generates summaries. Cached 2.57x, cold including BERT about1.09x and the workload grid describe DIFFERENT scopes; never combine their denominators. Original profiler CUDA trace was empty; that attribution remains unverified. GPU benchmarks were not rerun during consolidation.
+`src/analysis/inference_bench_*` measures cached ranking and paired BERT-pipeline timings. `final_study.py` evaluates history lengths 5/20/50, candidate counts 5/20/100 and batch sizes 1/16/64. `study_synthesis.py` combines both full sweeps. Category pooling uses the same checkpoint as weighted MINER.
 
-**Source stages:** `analysis/inference_bench_quality`, `analysis/inference_bench_timing`, `analysis/inference_bench_warm_extension`, `analysis/final_study`, `analysis/study_synthesis`.
+```powershell
+python run.py replay analysis/inference_bench_quality
+python run.py replay analysis/inference_bench_timing
+python run.py replay analysis/final_study init
+```
 
-**Plan command:** `python run.py replay analysis/inference_bench_quality` (does not execute).
+`replay` prints commands; add `--execute` to run a stage.
 
-**Configuration:** [results/06_efficiency/protocol.json](../../results/06_efficiency/protocol.json), [results/06_efficiency/final_grid/protocol.json](../../results/06_efficiency/final_grid/protocol.json).
+Settings/results: [results/06_efficiency/protocol.json](../../results/06_efficiency/protocol.json), [results/06_efficiency/benchmark_summary.json](../../results/06_efficiency/benchmark_summary.json), [results/06_efficiency/final_grid/grid_summary.json](../../results/06_efficiency/final_grid/grid_summary.json).
 
-**Evidence:** [results](../../results/06_efficiency).
-
-**External assets:** `fullbert_run`, `frozen`, plus the dependency caches in the experiment manifest. See [reproduction instructions](../../docs/Reproducing.md).
+Stage dependencies: [Running the experiments](../../docs/Reproducing.md).

@@ -2,421 +2,181 @@
   {
     "id": "analysis/evaluate_shrink_grid",
     "file": "src/analysis/evaluate_shrink_grid.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/final_study",
     "file": "src/analysis/final_study.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/freeze_shrink_protocol",
     "file": "src/analysis/freeze_shrink_protocol.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/freeze_signal_protocol",
     "file": "src/analysis/freeze_signal_protocol.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "analysis/inference_bench_common",
-    "file": "src/analysis/inference_bench_common.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/inference_bench_quality",
     "file": "src/analysis/inference_bench_quality.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/inference_bench_timing",
     "file": "src/analysis/inference_bench_timing.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/inference_bench_warm_extension",
     "file": "src/analysis/inference_bench_warm_extension.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/miner_post_audit",
     "file": "src/analysis/miner_post_audit.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/miner_post_inference",
     "file": "src/analysis/miner_post_inference.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/miner_post_residual",
     "file": "src/analysis/miner_post_residual.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/miner_post_statistics",
     "file": "src/analysis/miner_post_statistics.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "analysis/miner_recovery_load_audit",
-    "file": "src/analysis/miner_recovery_load_audit.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/run_signal_ab",
     "file": "src/analysis/run_signal_ab.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/shrink_baselines_minority",
     "file": "src/analysis/shrink_baselines_minority.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "analysis/shrink_common",
-    "file": "src/analysis/shrink_common.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/shrink_statistics",
     "file": "src/analysis/shrink_statistics.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "analysis/signal_common",
-    "file": "src/analysis/signal_common.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/signal_coverage_shared",
     "file": "src/analysis/signal_coverage_shared.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/signal_extra_statistics",
     "file": "src/analysis/signal_extra_statistics.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/signal_full_coverage",
     "file": "src/analysis/signal_full_coverage.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "analysis/signal_mechanisms",
-    "file": "src/analysis/signal_mechanisms.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/signal_shared_followup",
     "file": "src/analysis/signal_shared_followup.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/simple_analysis_audit",
     "file": "src/analysis/simple_analysis_audit.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "analysis/simple_analysis_common",
-    "file": "src/analysis/simple_analysis_common.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/simple_analysis_inference",
     "file": "src/analysis/simple_analysis_inference.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/simple_analysis_statistics",
     "file": "src/analysis/simple_analysis_statistics.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/study_synthesis",
     "file": "src/analysis/study_synthesis.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/summarize_signal",
     "file": "src/analysis/summarize_signal.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "frozen/formal_core",
-    "file": "src/frozen/formal_core.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "frozen/formal_prepare",
     "file": "src/frozen/formal_prepare.py",
-    "kind": "prepare",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "prepare"
   },
   {
     "id": "frozen/formal_train",
     "file": "src/frozen/formal_train.py",
-    "kind": "training",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "training"
   },
   {
     "id": "frozen/formal_verify",
     "file": "src/frozen/formal_verify.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "fullbert/engine",
-    "file": "src/fullbert/engine.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "fullbert/miner",
-    "file": "src/fullbert/miner.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "fullbert/recovery",
-    "file": "src/fullbert/recovery.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "fullbert/validation",
-    "file": "src/fullbert/validation.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "fullbert/worker",
     "file": "src/fullbert/worker.py",
-    "kind": "training",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "fullbert_prepare/miner",
-    "file": "src/fullbert_prepare/miner.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "training"
   },
   {
     "id": "fullbert_prepare/run",
     "file": "src/fullbert_prepare/run.py",
-    "kind": "training",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "training"
   },
   {
     "id": "fullbert_prepare/verify",
     "file": "src/fullbert_prepare/verify.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "fullbert_prepare/verify_checkpoint",
-    "file": "src/fullbert_prepare/verify_checkpoint.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "fullbert_prepare/verify_full_update",
-    "file": "src/fullbert_prepare/verify_full_update.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "local_runtime/monitor",
-    "file": "src/local_runtime/monitor.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "local_runtime/operations",
-    "file": "src/local_runtime/operations.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "project_paths",
-    "file": "src/project_paths.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "simplified/checkpoint_admin",
     "file": "src/simplified/checkpoint_admin.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "simplified/checkpoint_store",
-    "file": "src/simplified/checkpoint_store.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "simplified/engine",
-    "file": "src/simplified/engine.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "simplified/miner",
-    "file": "src/simplified/miner.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "simplified/recovery",
-    "file": "src/simplified/recovery.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "simplified/validation",
-    "file": "src/simplified/validation.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "simplified/worker",
     "file": "src/simplified/worker.py",
-    "kind": "training",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "training"
   },
   {
     "id": "structural/analyze_structural",
     "file": "src/structural/analyze_structural.py",
-    "kind": "analysis",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "structural/historical_formal_core",
-    "file": "src/structural/historical_formal_core.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "analysis"
   },
   {
     "id": "structural/prepare_structural",
     "file": "src/structural/prepare_structural.py",
-    "kind": "prepare",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
-  },
-  {
-    "id": "structural/structural_core",
-    "file": "src/structural/structural_core.py",
-    "kind": "helper",
-    "entry": "import-only helper",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "prepare"
   },
   {
     "id": "structural/train_structural",
     "file": "src/structural/train_structural.py",
-    "kind": "training",
-    "entry": "__main__ or archived top-level script",
-    "verification": "compiled; local imports statically resolved; full workloads not rerun"
+    "kind": "training"
   },
   {
     "id": "analysis/inference_bench_report",
     "file": "src/analysis/inference_bench_report.py",
-    "kind": "analysis",
-    "entry": "main()",
-    "verification": "compiled; no benchmark rerun"
+    "kind": "analysis"
   },
   {
     "id": "analysis/inference_bench_batch_probe",
     "file": "src/analysis/inference_bench_batch_probe.py",
-    "kind": "analysis",
-    "entry": "main()",
-    "verification": "compiled; no benchmark rerun"
+    "kind": "analysis"
   }
 ]

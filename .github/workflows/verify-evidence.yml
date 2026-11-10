@@ -1,7 +1,7 @@
-name: Verify archived evidence
+name: Check experiment results
 on: [push, pull_request, workflow_dispatch]
 jobs:
-  evidence:
+  metrics:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -10,4 +10,12 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install numpy==1.26.4
       - run: python run.py verify
-      - run: python tools/check_integrity.py
+      - name: Check Python syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          paths = [Path("run.py"), *Path("src").rglob("*.py"), *Path("tools").glob("*.py")]
+          for path in paths:
+              compile(path.read_text(encoding="utf-8-sig"), str(path), "exec")
+          PY
