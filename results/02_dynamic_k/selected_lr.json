@@ -1,0 +1,8 @@
+{
+  "selected_lr": 0.0002,
+  "rule": "K4 full-data one-epoch validation nDCG10; shared across all runs",
+  "pilots": [
+    "4_pair_s20261023_pilot2e-05",
+    "4_pair_s20261023_pilot0.0002"
+  ]
+}

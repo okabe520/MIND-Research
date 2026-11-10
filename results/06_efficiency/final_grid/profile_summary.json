@@ -1,0 +1,274 @@
+{
+  "A": {
+    "top_operators": [
+      {
+        "key": "aten::mul",
+        "count": 39,
+        "cpu_total_us": 2311.8999999999965,
+        "self_cpu_us": 2311.8999999999965,
+        "device_total_us": 10652,
+        "self_device_us": 10652,
+        "self_device_memory_bytes": 944515584
+      },
+      {
+        "key": "aten::index",
+        "count": 60,
+        "cpu_total_us": 11115.900000000005,
+        "self_cpu_us": 6817.399999999992,
+        "device_total_us": 10414,
+        "self_device_us": 7432,
+        "self_device_memory_bytes": 513042432
+      },
+      {
+        "key": "aten::sum",
+        "count": 36,
+        "cpu_total_us": 1863.3999999999887,
+        "self_cpu_us": 1814.1999999999753,
+        "device_total_us": 4374,
+        "self_device_us": 3793,
+        "self_device_memory_bytes": 1248768
+      },
+      {
+        "key": "aten::as_strided",
+        "count": 291,
+        "cpu_total_us": 359.5000000000289,
+        "self_cpu_us": 359.5000000000289,
+        "device_total_us": 2578,
+        "self_device_us": 2578,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::bmm",
+        "count": 6,
+        "cpu_total_us": 558.199999999998,
+        "self_cpu_us": 558.199999999998,
+        "device_total_us": 2228,
+        "self_device_us": 2228,
+        "self_device_memory_bytes": 89960448
+      },
+      {
+        "key": "aten::slice",
+        "count": 90,
+        "cpu_total_us": 2535.5999999999817,
+        "self_cpu_us": 2422.5999999999754,
+        "device_total_us": 2559,
+        "self_device_us": 1992,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::reshape",
+        "count": 84,
+        "cpu_total_us": 2507.500000000001,
+        "self_cpu_us": 2349.100000000023,
+        "device_total_us": 1495,
+        "self_device_us": 1015,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::copy_",
+        "count": 18,
+        "cpu_total_us": 521.3000000000013,
+        "self_cpu_us": 521.3000000000013,
+        "device_total_us": 695,
+        "self_device_us": 695,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::unsqueeze",
+        "count": 48,
+        "cpu_total_us": 947.8999999999937,
+        "self_cpu_us": 899.0999999999926,
+        "device_total_us": 1224,
+        "self_device_us": 660,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::clone",
+        "count": 18,
+        "cpu_total_us": 1697.3000000000118,
+        "self_cpu_us": 723.50000000001,
+        "device_total_us": 1426,
+        "self_device_us": 445,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::expand",
+        "count": 27,
+        "cpu_total_us": 923.6000000000017,
+        "self_cpu_us": 888.0999999999967,
+        "device_total_us": 712,
+        "self_device_us": 390,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::permute",
+        "count": 18,
+        "cpu_total_us": 619.2000000000016,
+        "self_cpu_us": 599.2000000000044,
+        "device_total_us": 436,
+        "self_device_us": 264,
+        "self_device_memory_bytes": 0
+      }
+    ],
+    "kernel_count": 0,
+    "kernel_total_us": 0,
+    "memcpy_count": 0,
+    "cpu_launch_count": 0,
+    "stage_ranges": [
+      {
+        "key": "history_A",
+        "count": 3,
+        "cpu_total_us": 9755.800000000003,
+        "self_cpu_us": 2520.9000000000074,
+        "device_total_us": 8696,
+        "self_device_us": 1235,
+        "self_device_memory_bytes": -93645312
+      },
+      {
+        "key": "matching_A",
+        "count": 3,
+        "cpu_total_us": 26622.899999999998,
+        "self_cpu_us": 8279.300000000032,
+        "device_total_us": 28358,
+        "self_device_us": 845,
+        "self_device_memory_bytes": -1447599616
+      }
+    ]
+  },
+  "B": {
+    "top_operators": [
+      {
+        "key": "aten::index",
+        "count": 45,
+        "cpu_total_us": 9451.100000000004,
+        "self_cpu_us": 4851.199999999999,
+        "device_total_us": 9726,
+        "self_device_us": 4208,
+        "self_device_memory_bytes": 37066752
+      },
+      {
+        "key": "aten::as_strided",
+        "count": 159,
+        "cpu_total_us": 302.4999999999935,
+        "self_cpu_us": 302.4999999999935,
+        "device_total_us": 1994,
+        "self_device_us": 1994,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::slice",
+        "count": 42,
+        "cpu_total_us": 1727.9999999999932,
+        "self_cpu_us": 1646.9999999999998,
+        "device_total_us": 2357,
+        "self_device_us": 1834,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::reshape",
+        "count": 63,
+        "cpu_total_us": 2179.599999999991,
+        "self_cpu_us": 2051.1999999999807,
+        "device_total_us": 2584,
+        "self_device_us": 1711,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::mul",
+        "count": 18,
+        "cpu_total_us": 606.0000000000018,
+        "self_cpu_us": 606.0000000000018,
+        "device_total_us": 1094,
+        "self_device_us": 1094,
+        "self_device_memory_bytes": 15111168
+      },
+      {
+        "key": "aten::expand",
+        "count": 21,
+        "cpu_total_us": 957.5000000000045,
+        "self_cpu_us": 912.3999999999996,
+        "device_total_us": 1426,
+        "self_device_us": 1078,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::bmm",
+        "count": 3,
+        "cpu_total_us": 472.4000000000033,
+        "self_cpu_us": 472.4000000000033,
+        "device_total_us": 869,
+        "self_device_us": 869,
+        "self_device_memory_bytes": 2801664
+      },
+      {
+        "key": "aten::clone",
+        "count": 18,
+        "cpu_total_us": 2297.7000000000044,
+        "self_cpu_us": 1191.6000000000136,
+        "device_total_us": 2387,
+        "self_device_us": 851,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::sum",
+        "count": 12,
+        "cpu_total_us": 725.7000000000016,
+        "self_cpu_us": 704.8000000000038,
+        "device_total_us": 864,
+        "self_device_us": 743,
+        "self_device_memory_bytes": 19968
+      },
+      {
+        "key": "aten::copy_",
+        "count": 18,
+        "cpu_total_us": 500.1999999999946,
+        "self_cpu_us": 500.1999999999946,
+        "device_total_us": 714,
+        "self_device_us": 714,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::_reshape_alias",
+        "count": 36,
+        "cpu_total_us": 58.60000000001219,
+        "self_cpu_us": 58.60000000001219,
+        "device_total_us": 576,
+        "self_device_us": 576,
+        "self_device_memory_bytes": 0
+      },
+      {
+        "key": "aten::einsum",
+        "count": 3,
+        "cpu_total_us": 2172.999999999999,
+        "self_cpu_us": 924.599999999989,
+        "device_total_us": 2424,
+        "self_device_us": 523,
+        "self_device_memory_bytes": 0
+      }
+    ],
+    "kernel_count": 0,
+    "kernel_total_us": 0,
+    "memcpy_count": 0,
+    "cpu_launch_count": 0,
+    "stage_ranges": [
+      {
+        "key": "history_B",
+        "count": 3,
+        "cpu_total_us": 11007.600000000004,
+        "self_cpu_us": 3426.6999999999994,
+        "device_total_us": 11210,
+        "self_device_us": 2675,
+        "self_device_memory_bytes": -10186752
+      },
+      {
+        "key": "matching_B",
+        "count": 3,
+        "cpu_total_us": 14991.9,
+        "self_cpu_us": 3911.5,
+        "device_total_us": 14999,
+        "self_device_us": 2679,
+        "self_device_memory_bytes": -44310016
+      }
+    ]
+  }
+}

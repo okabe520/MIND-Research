@@ -1,0 +1,18 @@
+{
+  "full": {
+    "max_score_absolute_error": 1.52587890625e-05,
+    "metric_max_error": 0.0
+  },
+  "category": {
+    "max_score_absolute_error": 3.814697265625e-05,
+    "metric_max_error": 0.0
+  },
+  "uniform": {
+    "max_score_absolute_error": 4.1961669921875e-05,
+    "metric_max_error": 0.0
+  },
+  "shared": {
+    "max_score_absolute_error": 2.288818359375e-05,
+    "metric_max_error": 0.0
+  }
+}

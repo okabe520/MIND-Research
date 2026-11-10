@@ -1,0 +1,187 @@
+{
+  "rows": [
+    {
+      "kind": "B",
+      "pair": 3,
+      "wall_seconds": 0.19867739999608602,
+      "impressions_per_second": 10308.167914621119,
+      "cpu_sort_seconds": 0.009541599967633374,
+      "host_to_device_wall_seconds": 0.012292799969145562,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "A",
+      "pair": 3,
+      "wall_seconds": 0.4425578000009409,
+      "impressions_per_second": 4627.644117888433,
+      "cpu_sort_seconds": 0.0091136999471928,
+      "host_to_device_wall_seconds": 0.011301000027742703,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "A",
+      "pair": 4,
+      "wall_seconds": 0.4740333000008832,
+      "impressions_per_second": 4320.371585701225,
+      "cpu_sort_seconds": 0.010005100069975015,
+      "host_to_device_wall_seconds": 0.013828400005877484,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "B",
+      "pair": 4,
+      "wall_seconds": 0.20217119999870192,
+      "impressions_per_second": 10130.028411629102,
+      "cpu_sort_seconds": 0.009752500031027012,
+      "host_to_device_wall_seconds": 0.012741900012770202,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "B",
+      "pair": 5,
+      "wall_seconds": 0.1986490999988746,
+      "impressions_per_second": 10309.636439387858,
+      "cpu_sort_seconds": 0.009562199957144912,
+      "host_to_device_wall_seconds": 0.012617100001079962,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "A",
+      "pair": 5,
+      "wall_seconds": 0.48492670000268845,
+      "impressions_per_second": 4223.318699483129,
+      "cpu_sort_seconds": 0.010180000004766043,
+      "host_to_device_wall_seconds": 0.013445699958538171,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "A",
+      "pair": 6,
+      "wall_seconds": 0.432276899999124,
+      "impressions_per_second": 4737.704004086617,
+      "cpu_sort_seconds": 0.008735700008401182,
+      "host_to_device_wall_seconds": 0.010657800012268126,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "B",
+      "pair": 6,
+      "wall_seconds": 0.20056509999994887,
+      "impressions_per_second": 10211.148400197852,
+      "cpu_sort_seconds": 0.00968649992137216,
+      "host_to_device_wall_seconds": 0.012221300028613769,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "B",
+      "pair": 7,
+      "wall_seconds": 0.1592099000044982,
+      "impressions_per_second": 12863.52167762267,
+      "cpu_sort_seconds": 0.00890019995131297,
+      "host_to_device_wall_seconds": 0.010792200002470054,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "A",
+      "pair": 7,
+      "wall_seconds": 0.44683380000060424,
+      "impressions_per_second": 4583.359629457822,
+      "cpu_sort_seconds": 0.009357000009913463,
+      "host_to_device_wall_seconds": 0.011704800024745055,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "A",
+      "pair": 8,
+      "wall_seconds": 0.5076417999953264,
+      "impressions_per_second": 4034.340749754758,
+      "cpu_sort_seconds": 0.010870800004340708,
+      "host_to_device_wall_seconds": 0.016737999991164543,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "B",
+      "pair": 8,
+      "wall_seconds": 0.20032209999772022,
+      "impressions_per_second": 10223.534997003862,
+      "cpu_sort_seconds": 0.009852799994405359,
+      "host_to_device_wall_seconds": 0.014491899986751378,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "B",
+      "pair": 9,
+      "wall_seconds": 0.14310310000291793,
+      "impressions_per_second": 14311.360130970192,
+      "cpu_sort_seconds": 0.008474799928080756,
+      "host_to_device_wall_seconds": 0.009573500028636772,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "A",
+      "pair": 9,
+      "wall_seconds": 0.444501300000411,
+      "impressions_per_second": 4607.410596995119,
+      "cpu_sort_seconds": 0.009723599978315178,
+      "host_to_device_wall_seconds": 0.010966400041070301,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "A",
+      "pair": 10,
+      "wall_seconds": 0.44562389999919105,
+      "impressions_per_second": 4595.803770856361,
+      "cpu_sort_seconds": 0.009526800022285897,
+      "host_to_device_wall_seconds": 0.010794699977850541,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    },
+    {
+      "kind": "B",
+      "pair": 10,
+      "wall_seconds": 0.14566409999679308,
+      "impressions_per_second": 14059.744302440262,
+      "cpu_sort_seconds": 0.008614400023361668,
+      "host_to_device_wall_seconds": 0.010597500011499505,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "B",
+      "pair": 11,
+      "wall_seconds": 0.14698650000354974,
+      "impressions_per_second": 13933.252373180807,
+      "cpu_sort_seconds": 0.008744899954763241,
+      "host_to_device_wall_seconds": 0.010584499970718753,
+      "peak_allocated_MiB": 491.5224609375,
+      "peak_reserved_MiB": 546.0
+    },
+    {
+      "kind": "A",
+      "pair": 11,
+      "wall_seconds": 0.47483440000360133,
+      "impressions_per_second": 4313.082624141105,
+      "cpu_sort_seconds": 0.009108699989155866,
+      "host_to_device_wall_seconds": 0.01481090004381258,
+      "peak_allocated_MiB": 659.5576171875,
+      "peak_reserved_MiB": 1730.0
+    }
+  ],
+  "retains_all_original_warm_pairs": true,
+  "BERT_encoding_executions": 0,
+  "no_training": true
+}

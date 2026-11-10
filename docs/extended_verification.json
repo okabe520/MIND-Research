@@ -1,0 +1,11 @@
+{
+  "structural_32": 0.29622178015964495,
+  "structural_adaptive090": 0.2959077009080011,
+  "grid27_speedup_range": [
+    0.9076450222108591,
+    13.194378401667889
+  ],
+  "figure_SVG_byte_identical": 9,
+  "source_AST_verified": 59,
+  "entrypoints_resolved": 60
+}

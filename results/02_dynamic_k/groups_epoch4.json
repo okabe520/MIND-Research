@@ -1,0 +1,7 @@
+{
+  "training_events": 126695,
+  "positive_training_groups": 189519,
+  "events_with_no_negative": 0,
+  "events_using_replacement": 18688,
+  "sha256": "e296f8584e3eff298cdc017870ff861bd9dac6d169edc7fc6b95febb9bc94d6a"
+}

@@ -1,0 +1,23 @@
+{
+  "impressions": 2048,
+  "unique_news": 12440,
+  "candidate_occurrences": 83046,
+  "H_quantiles": [
+    0.0,
+    8.0,
+    20.0,
+    44.0,
+    50.0
+  ],
+  "C_quantiles": [
+    2.0,
+    12.0,
+    27.0,
+    54.0,
+    292.0
+  ],
+  "batch": 16,
+  "candidate_chunk": 32,
+  "padded_CPU_input_bytes": 1500160,
+  "empty_histories": 54
+}

@@ -1,0 +1,64 @@
+{
+  "data": {
+    "train_days": "2019-11-09..13",
+    "internal_validation_day": "2019-11-14",
+    "validation_impressions": 30270,
+    "maximum_history": 50,
+    "maximum_title_tokens_including_specials": 20,
+    "no_official_dev_labels_for_followup": true
+  },
+  "fullbert": {
+    "seed": 20261024,
+    "epochs": 5,
+    "optimizer_updates": 7405,
+    "batch": 128,
+    "microbatch": 32,
+    "learning_rate": 2e-05,
+    "regularizer": ".8 * mean all ordered K^2 cosine pairs INCLUDING diagonal, mean candidates",
+    "tie_handling": "NumPy argsort; no deterministic tie-policy replacement",
+    "training_precision": "BF16 BERT, FP32 heads/parameters/Adam",
+    "head_count": 32
+  },
+  "frozen": {
+    "seeds": [
+      20261023,
+      20261024,
+      20261025
+    ],
+    "learning_rate": 0.0002,
+    "negative_group_seed": "20261023+epoch",
+    "pair_regularizer": "off-diagonal ordered pairs, K1 penalty zero",
+    "dynamic_k": "max(1,min(32,floor(log2(max(1,history_length)))))",
+    "tie_handling": "expected uniformly random tie ranking",
+    "numerics": "FP32, one CPU thread, TF32 off"
+  },
+  "structural": {
+    "allocation": "90% spectrum threshold, capped32",
+    "random_reconstruction": "preserved source and allocation record; not original AirRec",
+    "main_comparison": "reconstruction fixed32 vs adaptive090, pair regularization, three seeds",
+    "batching": "homogeneous-K buckets; earlier scheduling confound documented"
+  },
+  "scoring_interventions": {
+    "checkpoint": "fullbert_run best",
+    "methods": [
+      "full",
+      "category",
+      "uniform",
+      "shared"
+    ],
+    "vectors": "trained Full-BERT news cache, never frozen CLS"
+  },
+  "empty_fallback": {
+    "condition": "history length zero only",
+    "reference": "population500 from training reference users",
+    "affected_impressions": 772,
+    "affected_users": 476,
+    "selection": "same internal validation exploratory, not confirmatory"
+  },
+  "benchmark": {
+    "cached": "head scoring and ranking, excludes BERT",
+    "end_to_end": "paired common-prefix BERT encoding plus alternative branches; not independent encoder calls",
+    "grid": "H[5,20,50] x C[5,20,100] x B[1,16,64], two complete sweeps",
+    "precision": "FP32 head, TF32 off; BF16 BERT for encoding"
+  }
+}

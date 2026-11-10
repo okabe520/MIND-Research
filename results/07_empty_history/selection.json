@@ -1,0 +1,116 @@
+{
+  "objective": {
+    "objective": "Highest overall internal-validation impression-macro nDCG10",
+    "per_variant": "Choose kappa on entire fixed grid; exact ties choose smaller kappa.",
+    "overall": "Compare original, empty-only fallback, and per-variant winners. Exact score ties prefer original then fallback then raw then normalized. Selection by point estimates only, before bootstrap/minority analysis. Freeze once; no finer grid or subsequent tuning.",
+    "recommendation": "Report point winner and incremental effect vs empty-only fallback, including long-history harms; do not replace selection after CIs."
+  },
+  "per_variant": {
+    "raw": {
+      "name": "raw_k0p5",
+      "kappa": 0.5,
+      "metrics": [
+        0.67950269165843,
+        0.31811154801284003,
+        0.34689531620337927,
+        0.4061458051808603
+      ]
+    },
+    "normalized": {
+      "name": "normalized_k0p5",
+      "kappa": 0.5,
+      "metrics": [
+        0.6794180776166749,
+        0.31797067920669636,
+        0.3467708425242785,
+        0.4059884235652086
+      ]
+    }
+  },
+  "overall": {
+    "name": "empty_fallback",
+    "metrics": [
+      0.6799634189456079,
+      0.31849965604615554,
+      0.34737784826857426,
+      0.4066219239438964
+    ]
+  },
+  "all_point_estimates": {
+    "original": [
+      0.6774874064083359,
+      0.3171006652996962,
+      0.34545994545506,
+      0.4049066459321191
+    ],
+    "empty_fallback": [
+      0.6799634189456079,
+      0.31849965604615554,
+      0.34737784826857426,
+      0.4066219239438964
+    ],
+    "raw_k0p5": [
+      0.67950269165843,
+      0.31811154801284003,
+      0.34689531620337927,
+      0.4061458051808603
+    ],
+    "raw_k1": [
+      0.6788912160217094,
+      0.3177447477082622,
+      0.34655173109884674,
+      0.40567735675054495
+    ],
+    "raw_k2": [
+      0.677368066057101,
+      0.3163700149454925,
+      0.34509201733506484,
+      0.40443017198386744
+    ],
+    "raw_k5": [
+      0.6725951246266911,
+      0.31281189661082176,
+      0.3409102314076288,
+      0.40010217628904454
+    ],
+    "raw_k10": [
+      0.6650392165357712,
+      0.30693972403254555,
+      0.3337143032271521,
+      0.39277914138003056
+    ],
+    "normalized_k0p5": [
+      0.6794180776166749,
+      0.31797067920669636,
+      0.3467708425242785,
+      0.4059884235652086
+    ],
+    "normalized_k1": [
+      0.678355013005684,
+      0.3172308525316097,
+      0.3458250033779072,
+      0.40510086372528176
+    ],
+    "normalized_k2": [
+      0.6760017883581187,
+      0.314979059004769,
+      0.3432593600343619,
+      0.40256583923786965
+    ],
+    "normalized_k5": [
+      0.6683774812848718,
+      0.3089597364259993,
+      0.33637278206621984,
+      0.3954714266045843
+    ],
+    "normalized_k10": [
+      0.657405817220892,
+      0.29987498438466464,
+      0.32539862717420265,
+      0.38463669596559913
+    ]
+  },
+  "frozen_after_single_grid": true,
+  "no_later_tuning": true,
+  "selection_before_bootstrap_and_minority": true
+}

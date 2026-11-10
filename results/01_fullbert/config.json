@@ -1,0 +1,9 @@
+{
+  "checkpoint_seconds": 900,
+  "test_step_limit": 8,
+  "user_confirmed_formal_start": true,
+  "engine_variant": "optimized",
+  "created_utc": "2026-10-25T03:52:16.7943139Z",
+  "manifest_hash": "cd1979422a5ac6c93505d061b664804b4996a9c0f8fffd2ec780dbc82d0d54c0",
+  "verification": false
+}

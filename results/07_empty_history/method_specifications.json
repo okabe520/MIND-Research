@@ -1,0 +1,50 @@
+{
+  "original": [
+    "original",
+    0
+  ],
+  "empty_fallback": [
+    "empty_fallback",
+    0
+  ],
+  "raw_k0p5": [
+    "raw",
+    0.5
+  ],
+  "raw_k1": [
+    "raw",
+    1
+  ],
+  "raw_k2": [
+    "raw",
+    2
+  ],
+  "raw_k5": [
+    "raw",
+    5
+  ],
+  "raw_k10": [
+    "raw",
+    10
+  ],
+  "normalized_k0p5": [
+    "normalized",
+    0.5
+  ],
+  "normalized_k1": [
+    "normalized",
+    1
+  ],
+  "normalized_k2": [
+    "normalized",
+    2
+  ],
+  "normalized_k5": [
+    "normalized",
+    5
+  ],
+  "normalized_k10": [
+    "normalized",
+    10
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "news": 512,
+  "sample_seed": 20261026,
+  "within_article_cross_encoder_cosine_quantiles": [
+    0.1914701311525831,
+    0.2166050462566301,
+    0.22723395481074113,
+    0.23915004067574713,
+    0.25158901466047257,
+    0.26195693332998604,
+    0.3019182421630051
+  ],
+  "quantile_levels": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1
+  ],
+  "original_norm_quantiles": [
+    8.049468267969802,
+    8.172094282374049,
+    8.221065828376185,
+    8.283959494546657,
+    8.34990984211526,
+    8.42773284462801,
+    8.83290480212601
+  ],
+  "simplified_norm_quantiles": [
+    16.727408765897923,
+    16.788553613753212,
+    16.805860886428768,
+    16.826031820228,
+    16.84723575196257,
+    16.86616873542419,
+    16.953322252141998
+  ],
+  "centered_linear_CKA": 0.8989126285255294,
+  "pairwise_cosine_structure_Pearson": 0.7959197060663006,
+  "pairwise_cosine_structure_Spearman": 0.7657824528682466,
+  "pairwise_dot_structure_Pearson": 0.8940310462256728,
+  "mean_neighbor10_Jaccard": 0.46715583275755246,
+  "neighbor10_Jaccard_quantiles": [
+    0.05263157894736842,
+    0.25,
+    0.3333333333333333,
+    0.42857142857142855,
+    0.5384615384615384,
+    0.6666666666666666,
+    1.0
+  ],
+  "interpretation": "Geometry difference describes features, not standalone proof of which geometry is better or a causal training-component attribution."
+}

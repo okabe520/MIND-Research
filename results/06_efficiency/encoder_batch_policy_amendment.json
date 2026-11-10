@@ -1,0 +1,11 @@
+{
+  "before_corrected_pipeline_timing": true,
+  "reason": "Batch-shape probe isolated BF16 source-cache terminal86 vs compact24 numerical difference; preserve original source batch sizes for both configurations, padding unused token rows only.",
+  "source_terminal_batch": 86,
+  "reference_full_batch": 128,
+  "actual_news": 12440,
+  "encoded_rows_with_padding": 12630,
+  "added_dummy_rows": 190,
+  "quality_tolerances_unchanged": true,
+  "cached_benchmark_unchanged": true
+}

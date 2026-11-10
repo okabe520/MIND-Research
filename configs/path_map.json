@@ -1,0 +1,7 @@
+{
+  "code": "<repository>/src",
+  "assets": "MINER_ASSET_ROOT or <repository>/assets",
+  "outputs": "MINER_OUTPUT_ROOT or <repository>/outputs",
+  "override": "MINER_ASSET_OVERRIDES JSON alias-to-directory map, read-only inference only",
+  "python": "current Python interpreter"
+}

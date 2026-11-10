@@ -1,0 +1,14 @@
+{
+  "train_impressions": 126695,
+  "validation_impressions": 30270,
+  "train_time_min": "2019-11-09T00:00:19",
+  "train_time_max": "2019-11-13T23:59:21",
+  "validation_time_min": "2019-11-14T00:00:00",
+  "validation_time_max": "2019-11-14T23:59:13",
+  "false_negative_or_wrong_positive_groups": 0,
+  "invalid_validation_labels": 0,
+  "zero_candidate_ids": 0,
+  "zero_history_ids": 0,
+  "duplicate_candidate_impressions": 0,
+  "train_validation_impression_id_overlap": 0
+}

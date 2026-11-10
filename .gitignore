@@ -1,0 +1,9 @@
+assets/
+outputs/
+.venv/
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+figures/generated/
+figures/package-lock.json

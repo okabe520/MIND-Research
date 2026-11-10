@@ -1,0 +1,60 @@
+{
+  "autos": [
+    "autos"
+  ],
+  "entertainment": [
+    "entertainment"
+  ],
+  "finance": [
+    "finance"
+  ],
+  "foodanddrink": [
+    "food",
+    "and",
+    "drink"
+  ],
+  "games": [
+    "games"
+  ],
+  "health": [
+    "health"
+  ],
+  "kids": [
+    "kids"
+  ],
+  "lifestyle": [
+    "lifestyle"
+  ],
+  "middleeast": [
+    "middle",
+    "east"
+  ],
+  "movies": [
+    "movies"
+  ],
+  "music": [
+    "music"
+  ],
+  "news": [
+    "news"
+  ],
+  "northamerica": [
+    "north",
+    "america"
+  ],
+  "sports": [
+    "sports"
+  ],
+  "travel": [
+    "travel"
+  ],
+  "tv": [
+    "tv"
+  ],
+  "video": [
+    "video"
+  ],
+  "weather": [
+    "weather"
+  ]
+}

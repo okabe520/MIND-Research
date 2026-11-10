@@ -1,0 +1,113 @@
+{
+  "posthoc_shared_content_analysis": true,
+  "shared_rows": [
+    {
+      "group": "all",
+      "n": 30270,
+      "A_minus_shared": 5.6294844158284426e-05,
+      "shared_minus_B": 0.0009159338865963252,
+      "A_minus_B": 0.0009722287307546095,
+      "CI95": [
+        [
+          -5.615890561232873e-05,
+          0.0001696427258653849
+        ],
+        [
+          0.0002866461474357137,
+          0.001484724945237708
+        ],
+        [
+          0.0003583789019789004,
+          0.0015402479084552722
+        ]
+      ]
+    },
+    {
+      "group": "clicked frequent",
+      "n": 9524,
+      "A_minus_shared": 5.405929160539196e-05,
+      "shared_minus_B": 0.003630503226550886,
+      "A_minus_B": 0.003684562518156278,
+      "CI95": [
+        [
+          -0.00017874398965138317,
+          0.00030028233955449246
+        ],
+        [
+          0.0024592196349758387,
+          0.004878899276479771
+        ],
+        [
+          0.0025173992039651803,
+          0.004925341581080611
+        ]
+      ]
+    },
+    {
+      "group": "clicked rare",
+      "n": 8581,
+      "A_minus_shared": 1.1588803865397589e-05,
+      "shared_minus_B": -0.0009596177858949503,
+      "A_minus_B": -0.0009480289820295527,
+      "CI95": [
+        [
+          -0.00019699068701522614,
+          0.0002240370795262695
+        ],
+        [
+          -0.002200294802538862,
+          0.00024400771019413668
+        ],
+        [
+          -0.002183292515752125,
+          0.0002551579704209176
+        ]
+      ]
+    },
+    {
+      "group": "clicked absent",
+      "n": 5953,
+      "A_minus_shared": 0.00018074510587518644,
+      "shared_minus_B": -0.0005382224144970844,
+      "A_minus_B": -0.00035747730862189793,
+      "CI95": [
+        [
+          -3.997988630274705e-05,
+          0.000433602083649705
+        ],
+        [
+          -0.0016769488716997627,
+          0.0005844855023827749
+        ],
+        [
+          -0.0015157220891549147,
+          0.0007263091908146837
+        ]
+      ]
+    }
+  ],
+  "exposure_rule": "Full A iff any candidate category has history frequency>=0.2 and nonempty history; fixed existing frequency definition; no threshold search; no routed score evaluation",
+  "full_route_fraction": 0.8932606541129832,
+  "full_route_impressions": 27039,
+  "candidate_full_fraction_occurrence_weighted": 0.28279597424472097,
+  "candidate_full_fraction_impression_mean": 0.28372889176937405,
+  "idealized_cost_ratio_to_all_A": 0.9348673684506178,
+  "idealized_speedup_over_all_A": 1.0696704513896216,
+  "routing_cost_measured": true,
+  "CPU_routing_seconds_per_impression": [
+    3.787697390203992e-06,
+    3.7440601254993055e-06,
+    3.7259134456524082e-06,
+    3.7876907829518317e-06,
+    3.752979848071957e-06,
+    3.8060819293259034e-06,
+    3.7558473736360763e-06,
+    3.7524942187037807e-06,
+    3.7610142054652373e-06
+  ],
+  "scenario_cost_ratio_with_CPU_routing": 0.9529044081891185,
+  "scenario_speedup_with_CPU_routing": 1.0494232069934288,
+  "cost_caveat": "uses old global cached speed ratio and 208.2297 us A amortized latency, ignores workload mix/batching/branch cost; arithmetic scenario, not measured routed throughput; CPU rule times exclude cached category extraction and assume no overlap",
+  "no_label_routing": true,
+  "no_rule_tuning": true
+}

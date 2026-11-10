@@ -1,0 +1,29 @@
+"""Portable path adapter; no model or statistical behavior lives here."""
+import os,sys,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def resolve(logical):
+    logical=logical.replace('\\','/').strip('/')
+    if logical=='python': return sys.executable
+    bits=logical.split('/')
+    if bits[0]=='code': return str(ROOT/'src'/Path(*bits[1:]))
+    if bits[0]=='outputs': return str(Path(os.environ.get('MINER_OUTPUT_ROOT',ROOT/'outputs')).joinpath(*bits[1:]))
+    if bits[0]=='assets':
+        overrides=json.loads(os.environ.get('MINER_ASSET_OVERRIDES','{}'))
+        if len(bits)>1 and bits[1] in overrides:return str(Path(overrides[bits[1]]).joinpath(*bits[2:]))
+        return str(Path(os.environ.get('MINER_ASSET_ROOT',ROOT/'assets')).joinpath(*bits[1:]))
+    return str(ROOT.joinpath(*bits))
+
+
+_recorded_index=None
+def recorded(path):
+    """Resolve original-location strings embedded in immutable historical metadata.
+    Hashes refer to the original bytes; no checkpoint or metadata is rewritten.
+    """
+    global _recorded_index
+    value=str(path).replace('\\','/')
+    if _recorded_index is None:
+        manifest=json.loads((ROOT/'checkpoints/assets_manifest.json').read_text(encoding='utf-8'))
+        _recorded_index={x['original_location'].replace('\\','/').lower():x['relative_path'] for x in manifest['assets']}
+    rel=_recorded_index.get(value.lower())
+    return Path(resolve('assets/'+rel)) if rel else Path(path)

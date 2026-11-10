@@ -1,0 +1,44 @@
+{
+  "full": 0.4049066459321191,
+  "uniform": 0.3968762141695631,
+  "shared": 0.40485035108794526,
+  "category": 0.40393441720136586,
+  "independent": 0.39115730827251705,
+  "fallback": 0.4066219239438964,
+  "fallback_delta": 0.0017152780117773157,
+  "fallback_CI95": [
+    0.0010082495962846865,
+    0.002346061479440903
+  ],
+  "empty_impressions": 772,
+  "all_impressions": 30270,
+  "affected_users": 476,
+  "reference_users": 500,
+  "bootstrap": {
+    "unit": "paired user cluster",
+    "replicates": 1500,
+    "seed": 7402026
+  },
+  "continuous": {
+    "raw": {
+      "name": "raw_k0p5",
+      "kappa": 0.5,
+      "metrics": [
+        0.67950269165843,
+        0.31811154801284003,
+        0.34689531620337927,
+        0.4061458051808603
+      ]
+    },
+    "normalized": {
+      "name": "normalized_k0p5",
+      "kappa": 0.5,
+      "metrics": [
+        0.6794180776166749,
+        0.31797067920669636,
+        0.3467708425242785,
+        0.4059884235652086
+      ]
+    }
+  }
+}

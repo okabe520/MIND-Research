@@ -1,0 +1,21 @@
+{
+  "cpu": "",
+  "physical_cores": 8,
+  "logical_cores": 16,
+  "OS": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.16 | packaged by conda-forge | (main, Sep  2 2026, 23:31:17) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.5.1+cu121",
+  "numpy": "1.26.4",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "gpu_initial": {
+    "RAM_available_MiB": 5514.03515625,
+    "RAM_total_MiB": 15734.4921875,
+    "process_RSS_MiB": 535.86328125,
+    "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 974, 5, 42.31, 11.95",
+    "gpu_query_error": ""
+  },
+  "threads": 1,
+  "TF32": false,
+  "encoder_dtype": "BF16; cached vectors/head FP32"
+}

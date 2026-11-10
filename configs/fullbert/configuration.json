@@ -1,0 +1,52 @@
+{
+  "seed": 20261024,
+  "epochs": 5,
+  "effective_batch": 128,
+  "learning_rate": 2e-05,
+  "optimizer": "Adam",
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "weight_decay": 0,
+  "warmup_fraction": 0.1,
+  "beta": 0.8,
+  "k": 32,
+  "context_dimension": 200,
+  "title_tokens_including_specials": 20,
+  "history_length": 50,
+  "bert_trainable": "all embeddings and 12 encoder layers; unused pooler omitted",
+  "amp": "BERT BF16, FP32 parameters/Adam states/head/loss",
+  "checkpointing": true,
+  "dropout": "pretrained BERT default 0.1; independent occurrence encoding",
+  "category_vectors": "existing frozen GloVe6B300 with documented 3 split-word categories",
+  "regularizer": "all K^2 cosine terms including diagonal, mean over 5 sampled candidates",
+  "negative_sampling": "reuse existing per-epoch 1+4 same-impression groups, replacement if <4 negatives",
+  "train_dates": "2019-11-09..13",
+  "validation_date": "2019-11-14",
+  "official_dev_date": "2019-11-15",
+  "selection": "strict largest internal-validation nDCG@10, all five epochs, no early stopping",
+  "runtime_limit_hours": 6,
+  "paper": "https://aclanthology.org/2022.findings-acl.29.pdf",
+  "title_deduplication": false,
+  "network_access": false,
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "numpy": "1.26.4",
+  "bert_revision": {
+    "repo": "google-bert/bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+  },
+  "code_sha256": {
+    "miner.py": "9ec494ebe287f494703a5816086d20c8c247203d38aeb7d3135e7a6f0e0ac26b",
+    "run.py": "ea8824fe916eefece89477e2ac27c9043078b3307e2b5ed91337d470e0e18055",
+    "summarize.py": "79f943044ff535b57a843190bc1a224abf16c400cb7721a08b9f0588ed6766a3",
+    "verify.py": "a84ff08bfbe587fc9692010b75e54df2e4459cb5dd8e9a28950ca1138faf26b5",
+    "verify_checkpoint.py": "caf40a017e0e7797634967e6fc0842269a7cfefc6c7ab534ba6ce8b9d49f95bc",
+    "verify_full_update.py": "cd2a06dfa937d5e55638616c310dd941e8fde2291b56560b86782a2f35661580"
+  },
+  "selected_microbatch": 32,
+  "gradient_accumulation_steps": 4,
+  "feasibility_file": "feasibility_larger_checkpoint.json"
+}

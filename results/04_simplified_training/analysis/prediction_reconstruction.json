@@ -1,0 +1,11 @@
+{
+  "simplified_max_score_error": 0.0,
+  "simplified_max_macro_metric_error": 0.0,
+  "original_category_operator_roundoff_max_score": 9.5367431640625e-05,
+  "original_category_operator_metric_delta": [
+    1.4209588885347825e-06,
+    2.1665002282341613e-07,
+    0.0,
+    0.0
+  ]
+}

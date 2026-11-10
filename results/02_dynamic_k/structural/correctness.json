@@ -1,0 +1,13 @@
+{
+  "manual_forward": true,
+  "pad_invariance": true,
+  "empty_history_zero": true,
+  "all_input_context_gradients": true,
+  "finite_gradients": true,
+  "added_interest_formula": true,
+  "bucket_singleton_equivalence": true,
+  "full_training_negative_pool_verified": true,
+  "temporal_split": true,
+  "spectrum_one_based_count": true,
+  "exact_legal_shuffle": true
+}

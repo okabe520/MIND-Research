@@ -1,0 +1,532 @@
+{
+  "primary": [
+    {
+      "kind": "A",
+      "pair": 0,
+      "wall_seconds": 1.2631867000018246,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4863.889083055676,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5804.87109375,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 948.3359375,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2070, 68, 48, 63.46",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 0,
+      "wall_seconds": 0.5506303000001935,
+      "processed_impressions": 6144,
+      "impressions_per_second": 11158.121883226986,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5799.23828125,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.6640625,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 901, 26, 45, 63.00",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 1,
+      "wall_seconds": 0.5081447000047774,
+      "processed_impressions": 6144,
+      "impressions_per_second": 12091.044145382675,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5801.19921875,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7421875,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 900, 25, 45, 31.15",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 1,
+      "wall_seconds": 1.303612499999872,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4713.05698587625,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5804.06640625,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7421875,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2082, 80, 48, 60.44",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 2,
+      "wall_seconds": 1.279603599999973,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4801.486960493179,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5808.6640625,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 948.4296875,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2070, 63, 49, 63.76",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 2,
+      "wall_seconds": 0.5093807000012021,
+      "processed_impressions": 6144,
+      "impressions_per_second": 12061.70551806439,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5807.34765625,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7421875,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 901, 18, 47, 61.38",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 3,
+      "wall_seconds": 0.49715690000448376,
+      "processed_impressions": 6144,
+      "impressions_per_second": 12358.271603883177,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5802.69921875,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7421875,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 900, 9, 46, 44.17",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 3,
+      "wall_seconds": 1.2496488000033423,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4916.581362686514,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5806.11328125,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7421875,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2082, 64, 50, 62.79",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 4,
+      "wall_seconds": 1.2585760000001756,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4881.707580630127,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5815.515625,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 948.43359375,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2070, 80, 51, 68.22",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 4,
+      "wall_seconds": 0.4284765999982483,
+      "processed_impressions": 6144,
+      "impressions_per_second": 14339.172781022624,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5811.86328125,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.75390625,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 836, 26, 48, 59.65",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 5,
+      "wall_seconds": 0.4764273000037065,
+      "processed_impressions": 6144,
+      "impressions_per_second": 12895.986438963933,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5812.2578125,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7578125,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 900, 29, 48, 41.90",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 5,
+      "wall_seconds": 1.3087356999967596,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4694.607169358345,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5806.796875,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7578125,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2082, 84, 51, 68.74",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 6,
+      "wall_seconds": 1.272220800005016,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4829.350376896665,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5811.04296875,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 948.453125,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2070, 86, 52, 65.66",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 6,
+      "wall_seconds": 0.442596599998069,
+      "processed_impressions": 6144,
+      "impressions_per_second": 13881.715313734461,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5769.9921875,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.765625,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 836, 24, 49, 54.34",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 7,
+      "wall_seconds": 0.442234299996926,
+      "processed_impressions": 6144,
+      "impressions_per_second": 13893.087894907083,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5763.8984375,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.765625,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 900, 27, 49, 33.36",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 7,
+      "wall_seconds": 1.2953203000070062,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4743.2283736823765,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5741.296875,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.765625,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2082, 85, 52, 76.83",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "A",
+      "pair": 8,
+      "wall_seconds": 1.2793630000014673,
+      "processed_impressions": 6144,
+      "impressions_per_second": 4802.389939362756,
+      "baseline_allocated_MiB": 117.34619140625,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "temporary_peak_MiB": 126.18310546875,
+      "cache_payload_MiB": 82.38821411132812,
+      "resources_after": {
+        "RAM_available_MiB": 5731.5,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 948.4609375,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 2070, 65, 52, 70.27",
+        "gpu_query_error": ""
+      }
+    },
+    {
+      "kind": "B",
+      "pair": 8,
+      "wall_seconds": 0.6107618999958504,
+      "processed_impressions": 6144,
+      "impressions_per_second": 10059.566584035028,
+      "baseline_allocated_MiB": 68.54541015625,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "temporary_peak_MiB": 5.50048828125,
+      "cache_payload_MiB": 36.4482421875,
+      "resources_after": {
+        "RAM_available_MiB": 5756.08203125,
+        "RAM_total_MiB": 15734.4921875,
+        "process_RSS_MiB": 950.7734375,
+        "gpu_csv": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 836, 15, 50, 31.30",
+        "gpu_query_error": ""
+      }
+    }
+  ],
+  "stage_profiles": [
+    {
+      "kind": "A",
+      "pair": 0,
+      "impressions": 2048,
+      "wall_seconds": 0.5235201000032248,
+      "impressions_per_second": 3911.9796928281926,
+      "cpu_sort_seconds": 0.009520199986582156,
+      "host_to_device_wall_seconds": 0.018017099966527894,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "history_GPU_seconds": 0.16234905618429185,
+      "matching_GPU_seconds": 0.3171164161711931
+    },
+    {
+      "kind": "B",
+      "pair": 0,
+      "impressions": 2048,
+      "wall_seconds": 0.23527939999621594,
+      "impressions_per_second": 8704.54446939655,
+      "cpu_sort_seconds": 0.0088097999614547,
+      "host_to_device_wall_seconds": 0.01589289998082677,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "history_GPU_seconds": 0.11408972805738449,
+      "matching_GPU_seconds": 0.07864243200048804
+    },
+    {
+      "kind": "B",
+      "pair": 1,
+      "impressions": 2048,
+      "wall_seconds": 0.16626730000280077,
+      "impressions_per_second": 12317.515229786624,
+      "cpu_sort_seconds": 0.008566599964979105,
+      "host_to_device_wall_seconds": 0.010354999940318521,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "history_GPU_seconds": 0.07435859176516534,
+      "matching_GPU_seconds": 0.06052985585853458
+    },
+    {
+      "kind": "A",
+      "pair": 1,
+      "impressions": 2048,
+      "wall_seconds": 0.5003625999961514,
+      "impressions_per_second": 4093.0317334184297,
+      "cpu_sort_seconds": 0.009572099952492863,
+      "host_to_device_wall_seconds": 0.0155134999731672,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "history_GPU_seconds": 0.15147110390663146,
+      "matching_GPU_seconds": 0.31011737626791
+    },
+    {
+      "kind": "A",
+      "pair": 2,
+      "impressions": 2048,
+      "wall_seconds": 0.4641455999953905,
+      "impressions_per_second": 4412.408520128897,
+      "cpu_sort_seconds": 0.009212000026309397,
+      "host_to_device_wall_seconds": 0.011758799977542367,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "history_GPU_seconds": 0.12350054389238357,
+      "matching_GPU_seconds": 0.30760755212605
+    },
+    {
+      "kind": "B",
+      "pair": 2,
+      "impressions": 2048,
+      "wall_seconds": 0.18062020000070333,
+      "impressions_per_second": 11338.70962379637,
+      "cpu_sort_seconds": 0.008754999958910048,
+      "host_to_device_wall_seconds": 0.01145609997183783,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "history_GPU_seconds": 0.08328083193302155,
+      "matching_GPU_seconds": 0.06351878425851465
+    },
+    {
+      "kind": "B",
+      "pair": 3,
+      "impressions": 2048,
+      "wall_seconds": 0.24582630000077188,
+      "impressions_per_second": 8331.085811378072,
+      "cpu_sort_seconds": 0.008999499987112358,
+      "host_to_device_wall_seconds": 0.01606910007103579,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "history_GPU_seconds": 0.11105667179822921,
+      "matching_GPU_seconds": 0.09244182433560491
+    },
+    {
+      "kind": "A",
+      "pair": 3,
+      "impressions": 2048,
+      "wall_seconds": 0.5126697999949101,
+      "impressions_per_second": 3994.7740241776146,
+      "cpu_sort_seconds": 0.0117126000332064,
+      "host_to_device_wall_seconds": 0.01527610000630375,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "history_GPU_seconds": 0.15097651195526124,
+      "matching_GPU_seconds": 0.3170457602739334
+    },
+    {
+      "kind": "A",
+      "pair": 4,
+      "impressions": 2048,
+      "wall_seconds": 0.5163727999970433,
+      "impressions_per_second": 3966.126798335866,
+      "cpu_sort_seconds": 0.01064280000719009,
+      "host_to_device_wall_seconds": 0.015178499998000916,
+      "peak_allocated_MiB": 243.529296875,
+      "peak_reserved_MiB": 1280.0,
+      "history_GPU_seconds": 0.15264153575897216,
+      "matching_GPU_seconds": 0.3213629435002804
+    },
+    {
+      "kind": "B",
+      "pair": 4,
+      "impressions": 2048,
+      "wall_seconds": 0.1700379999965662,
+      "impressions_per_second": 12044.366553601887,
+      "cpu_sort_seconds": 0.008970499991846737,
+      "host_to_device_wall_seconds": 0.010785799997393042,
+      "peak_allocated_MiB": 74.0458984375,
+      "peak_reserved_MiB": 96.0,
+      "history_GPU_seconds": 0.07785180798172951,
+      "matching_GPU_seconds": 0.05943177590146661
+    }
+  ],
+  "cold_head_cache": [
+    {
+      "kind": "A",
+      "pair": 0,
+      "cache_build_seconds": 0.004668699999456294,
+      "rank_seconds": 0.45975959999486804,
+      "total_seconds": 0.46442829999432433
+    },
+    {
+      "kind": "B",
+      "pair": 0,
+      "cache_build_seconds": 8.999995770864189e-06,
+      "rank_seconds": 0.17732320000504842,
+      "total_seconds": 0.17733220000081928
+    },
+    {
+      "kind": "A",
+      "pair": 1,
+      "cache_build_seconds": 0.004474100001971237,
+      "rank_seconds": 0.4831227000031504,
+      "total_seconds": 0.4875968000051216
+    },
+    {
+      "kind": "B",
+      "pair": 1,
+      "cache_build_seconds": 9.499999578110874e-06,
+      "rank_seconds": 0.16709909999917727,
+      "total_seconds": 0.16710859999875538
+    },
+    {
+      "kind": "A",
+      "pair": 2,
+      "cache_build_seconds": 0.004866800001764204,
+      "rank_seconds": 0.5096894999951473,
+      "total_seconds": 0.5145562999969115
+    },
+    {
+      "kind": "B",
+      "pair": 2,
+      "cache_build_seconds": 1.0000003385357559e-05,
+      "rank_seconds": 0.20481909999944037,
+      "total_seconds": 0.20482910000282573
+    }
+  ],
+  "warmups": [
+    {
+      "kind": "A",
+      "passes": 2
+    },
+    {
+      "kind": "B",
+      "passes": 2
+    }
+  ]
+}

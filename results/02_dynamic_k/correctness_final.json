@@ -1,0 +1,16 @@
+{
+  "numpy_eq1_to5_reference": true,
+  "paper_regularizer_includes_diagonal": true,
+  "pair_normalization_identity": true,
+  "k1_pair_zero": true,
+  "empty_history_and_padding_equivalence": true,
+  "candidate_permutation_equivariance": true,
+  "NCE_equation6": true,
+  "finite_backward_gradients": true,
+  "projection_cache_equivalent": true,
+  "category_reuse_equivalent": true,
+  "category_changes_interests_and_scores": true,
+  "standard_multi_click_MIND_MRR": true,
+  "cuda_cpu_max_error": 4.76837158203125e-07,
+  "real_768dim_K32_batch64_vs16_max_error": 0.0
+}

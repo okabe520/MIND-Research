@@ -1,0 +1,91 @@
+{
+  "updates": 7405,
+  "steps_contiguous": true,
+  "sampling_order_exact": true,
+  "gradient_key_order_consistent": true,
+  "parameter_tensors": 201,
+  "all_gradients_and_loss_finite": true,
+  "zero_gradient_all_run": [],
+  "lr_max_abs_error": 0,
+  "lr_min": 3.000750187546887e-09,
+  "lr_max": 2e-05,
+  "epoch_records": [
+    {
+      "epoch": 1,
+      "updates": 1481,
+      "groups": 189519,
+      "loss_mean": 3.3724684232316413,
+      "loss_median": 2.225979804992676,
+      "loss_first100": 11.079797735214234,
+      "loss_last100": 2.1524466490745544,
+      "gradient_median": 5.928722707910876,
+      "step_mean": 3.722091760364621,
+      "step_p95": 4.020422399999916
+    },
+    {
+      "epoch": 2,
+      "updates": 1481,
+      "groups": 189519,
+      "loss_mean": 2.1199023272844686,
+      "loss_median": 2.118610143661499,
+      "loss_first100": 2.1427479219436645,
+      "loss_last100": 2.1092284548282625,
+      "gradient_median": 4.346049231248326,
+      "step_mean": 3.714725519648878,
+      "step_p95": 4.003179799999998
+    },
+    {
+      "epoch": 3,
+      "updates": 1481,
+      "groups": 189519,
+      "loss_mean": 2.0895040563278147,
+      "loss_median": 2.089198589324951,
+      "loss_first100": 2.08429980635643,
+      "loss_last100": 2.084109181165695,
+      "gradient_median": 3.9113608885897726,
+      "step_mean": 3.712288685010113,
+      "step_p95": 3.9979026000000886
+    },
+    {
+      "epoch": 4,
+      "updates": 1481,
+      "groups": 189519,
+      "loss_mean": 2.066477102174057,
+      "loss_median": 2.0671226978302,
+      "loss_first100": 2.0701063334941865,
+      "loss_last100": 2.0582858228683474,
+      "gradient_median": 3.792588991356618,
+      "step_mean": 3.7112245727211532,
+      "step_p95": 3.9975339000011445
+    },
+    {
+      "epoch": 5,
+      "updates": 1481,
+      "groups": 189519,
+      "loss_mean": 2.0465627493365726,
+      "loss_median": 2.0446677207946777,
+      "loss_first100": 2.0482802057266234,
+      "loss_last100": 2.046653695106506,
+      "gradient_median": 3.8736186254806904,
+      "step_mean": 3.710267348480721,
+      "step_p95": 4.006992200000241
+    }
+  ],
+  "resources": {
+    "observations": 1874,
+    "peak_allocated": 4020.4619140625,
+    "max_reserved": 5682.0,
+    "min_RAM": 3016.80859375,
+    "min_commit": 25868.296875,
+    "slow_gt8s": 1,
+    "step_mean": 3.7141195772450972,
+    "step_p95": 4.006963080000423,
+    "compute_hours": 7.639737630416652,
+    "checkpoint_seconds": 264.46091769999026
+  },
+  "events": {
+    "verified_checkpoint": 43
+  },
+  "anomalies": [],
+  "total_hours": 7.859643601944445
+}

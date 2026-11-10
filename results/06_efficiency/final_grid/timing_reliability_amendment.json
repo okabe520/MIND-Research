@@ -1,0 +1,5 @@
+{
+  "reason": "First full grid completed. Small B shows non-monotone/noisy host timing, including one speedup below1. Add one entire reverse-order sweep, reverse A/B order for every cell, same repeats/inputs/settings; retain all 54 cell records. No selective repetition or removal.",
+  "first_grid_complete": true,
+  "additional_BERT_encoding": false
+}

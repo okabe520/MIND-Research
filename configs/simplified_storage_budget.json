@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "measured_pilot_max_checkpoint_bytes": 1308561978,
+  "max_observed_step_JSON_bytes": 16679,
+  "total_expected_updates": 7405,
+  "trace_reserve_bytes": 185261992,
+  "checkpoint_capacity_bytes": 1494220800,
+  "logs_evaluation_bytes": 1073741824,
+  "safety_margin_bytes": 2988441600,
+  "basis": "Five peak physical checkpoint slots (four distinct role files + one atomic-write temporary); future trace reserve 1.5 times largest observed JSON step times7405; logs/eval1GiB; margin max(two checkpoints,2GiB). Unknown/orphan/external pins require additional space."
+}

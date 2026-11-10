@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy==1.14.0
+scikit-learn==1.6.1
+transformers==4.44.2
+psutil==5.9.5
+matplotlib==3.9.2
+# Install torch==2.5.1 from the appropriate CPU/CUDA wheel index.

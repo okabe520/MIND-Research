@@ -1,0 +1,19 @@
+{
+  "created_before_new_inference": true,
+  "scope": "all30270 internal validation impressions and unchanged complete candidate lists; no official dev labels",
+  "primary_conditions": [
+    "original_full",
+    "original_category_own_lambda",
+    "simplified_learned",
+    "simplified_lambda0"
+  ],
+  "additional_control": "original BERT vectors with simplified learned lambda: fixed common matcher to separate coefficient difference; no lambda search",
+  "representation_sample": 512,
+  "sample_seed": 20261026,
+  "bootstrap_reps": 1500,
+  "bootstrap_seed": 7402026,
+  "attention": "candidate-occurrence weighted on nonempty histories; H1 separately",
+  "reference_predictions": "Existing original full/category/uniform caches and simplified epoch5 NPZ; verify reconstruction before intervention interpretation",
+  "no_training": true,
+  "no_checkpoint_changes": true
+}
