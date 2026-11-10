@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "excluded_from_core": true,
-  "restoration": "Copy only required files from original_location (owner local) or supplied external asset store to MINER_ASSET_ROOT/relative_path; verify SHA256. Do not overwrite originals. MIND and GloVe downloads require their original licenses. No public weight/data redistribution is implied.",
+  "restoration": "Copy selected files from an external asset store to MINER_ASSET_ROOT/relative_path and verify SHA256. original_location records owner-local file locations. MIND and GloVe licenses apply.",
   "assets": [
     {
       "id": "frozen/full_data.json",
@@ -9,7 +9,6 @@
       "original_location": "F:/AdaptiveK_Formal/full_data.json",
       "bytes": 104593607,
       "sha256": "1e3c6bea82d32724909ae54997dc4a177cdd4246f04326fdcd5f958e113a1ae2",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -18,7 +17,6 @@
       "original_location": "F:/AdaptiveK_Formal/news_category.npy",
       "bytes": 522040,
       "sha256": "2dcc3eed594bc44f8a0983df29cf9840282976439f87bf622a5c0e20145b194f",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -27,7 +25,6 @@
       "original_location": "F:/AdaptiveK_Formal/category_glove.npy",
       "bytes": 22928,
       "sha256": "2b21ceeea0ae7ffd41cbc9edf76ce811ff63391f816e9db07ee07591aa4f4f9b",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -36,7 +33,6 @@
       "original_location": "F:/AdaptiveK_Formal/category_composition.json",
       "bytes": 701,
       "sha256": "f67d2ea124e04f02bb20391c46f68b9cda0233d51708e625e9d14cca0e13ef12",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -45,7 +41,6 @@
       "original_location": "F:/AdaptiveK_Formal/bert_cls.npy",
       "bytes": 200414336,
       "sha256": "aceb8c6d26beae1ce770fe37c5625c4df6d07bf1804eb2b8afb8206066376a8c",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -54,7 +49,6 @@
       "original_location": "F:/AdaptiveK_Formal/configuration.json",
       "bytes": 1212,
       "sha256": "d14200c99574449465d38be1ab9fe9a5f52653e8ec3eb4e1e0ac0747ff440cb6",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -63,7 +57,6 @@
       "original_location": "F:/AdaptiveK_Formal/encoding.json",
       "bytes": 421,
       "sha256": "cc64d3f077087b93896f019937c3f3468fa8950d91f4f536af05591d70aedc9a",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -72,7 +65,6 @@
       "original_location": "F:/AdaptiveK_Formal/selected_lr.json",
       "bytes": 201,
       "sha256": "d8a28cf616091ac6f2c8915ce6167ff37ef42c12913c841823e073820a3d0a76",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -81,7 +73,6 @@
       "original_location": "F:/AdaptiveK_Formal/summary.json",
       "bytes": 75720,
       "sha256": "63b4e9097b2ccac2624a807b91f57a9c4d82edcdf8ea0175414a9bdef63e2219",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -90,7 +81,6 @@
       "original_location": "F:/AdaptiveK_Formal/raw/MINDsmall_train.zip",
       "bytes": 52994575,
       "sha256": "6ef97a271580b98ccfc4301ada55cc639423cb0576a78b8dcfcf74a4dbcc3194",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -99,7 +89,6 @@
       "original_location": "F:/AdaptiveK_Formal/raw/MINDsmall_dev.zip",
       "bytes": 30948560,
       "sha256": "d6ce515dcaa6b6d47ddf0a326eebc8a31b84735ae410285c9882ca2a06eec669",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -108,7 +97,6 @@
       "original_location": "F:/AdaptiveK_Formal/glove.6B.zip",
       "bytes": 862182613,
       "sha256": "617afb2fe6cbd085c235baf7a465b96f4112bd7f7ccb2b2cbd649fed9cbcf2fb",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -117,7 +105,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch0.json",
       "bytes": 224,
       "sha256": "2520e790202cc3fe7e4c27e78587d7e09c993110d4352ea3d218c2700e687b21",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -126,7 +113,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch0.npy",
       "bytes": 4548584,
       "sha256": "90fe890d98418497cb6061eadb42a490cb26912d05f4b02a50544db37ba2454c",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -135,7 +121,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch1.json",
       "bytes": 224,
       "sha256": "d88aacf9be8603d25fe91e8452adb2d11195996c2571ba3571cbabd7d688429c",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -144,7 +129,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch1.npy",
       "bytes": 4548584,
       "sha256": "3bbafd1061c3c8abed6e66ced1f41edfd16ccbca95828ff8380b788349405ebd",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -153,7 +137,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch2.json",
       "bytes": 224,
       "sha256": "47a7e66f6bda9dad92cacb3d5251349f2ac8a30ff3edd38cad9612566cbe4cce",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -162,7 +145,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch2.npy",
       "bytes": 4548584,
       "sha256": "694833e0d1c5eadb22fa30ae93e308516b3002040af0313686cd01189fa08891",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -171,7 +153,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch3.json",
       "bytes": 224,
       "sha256": "eee69c550daecc7ec1f22761a657f44e0597c4141c0e635d9e407ac8774b0585",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -180,7 +161,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch3.npy",
       "bytes": 4548584,
       "sha256": "be8003a59b2b0689927189507d42c768896c4021484aaf5aa64f2bee1d8b1b63",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -189,7 +169,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch4.json",
       "bytes": 224,
       "sha256": "d83247616a1d08e947cfd6116dba189824efdd272e72d6c3a1799d49286b5293",
-      "hash_basis": "read during consolidation",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -198,7 +177,6 @@
       "original_location": "F:/AdaptiveK_Formal/groups_epoch4.npy",
       "bytes": 4548584,
       "sha256": "c5ab01ae5423afe21376358476531c0726112c2f063d19b79a564860621878ca",
-      "hash_basis": "historical input fingerprint",
       "role": "data, preprocessing, or frozen training"
     },
     {
@@ -207,7 +185,6 @@
       "original_location": "F:/AdaptiveK_Formal/bert/config.json",
       "bytes": 570,
       "sha256": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
-      "hash_basis": "historical input fingerprint",
       "role": "pinned pretrained BERT/tokenizer"
     },
     {
@@ -216,7 +193,6 @@
       "original_location": "F:/AdaptiveK_Formal/bert/model.safetensors",
       "bytes": 440449768,
       "sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
-      "hash_basis": "historical input fingerprint",
       "role": "pinned pretrained BERT/tokenizer"
     },
     {
@@ -225,7 +201,6 @@
       "original_location": "F:/AdaptiveK_Formal/bert/revision.json",
       "bytes": 97,
       "sha256": "a41cbde3ac73d553f65fe0d9c3de5cba2c0adbb5d571d84cc6e2652c6b8a1318",
-      "hash_basis": "historical input fingerprint",
       "role": "pinned pretrained BERT/tokenizer"
     },
     {
@@ -234,7 +209,6 @@
       "original_location": "F:/AdaptiveK_Formal/bert/tokenizer.json",
       "bytes": 466062,
       "sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
-      "hash_basis": "historical input fingerprint",
       "role": "pinned pretrained BERT/tokenizer"
     },
     {
@@ -243,7 +217,6 @@
       "original_location": "F:/AdaptiveK_Formal/bert/tokenizer_config.json",
       "bytes": 48,
       "sha256": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
-      "hash_basis": "read during consolidation",
       "role": "pinned pretrained BERT/tokenizer"
     },
     {
@@ -252,7 +225,6 @@
       "original_location": "F:/AdaptiveK_Formal/bert/vocab.txt",
       "bytes": 231508,
       "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
-      "hash_basis": "read during consolidation",
       "role": "pinned pretrained BERT/tokenizer"
     },
     {
@@ -261,7 +233,6 @@
       "original_location": "F:/MINER_FullBERT_20261024/title_ids.npy",
       "bytes": 5219248,
       "sha256": "50b019def7dabcb58a9d7e1497c55fc5c78af613352d9a2709d50211ca71f390",
-      "hash_basis": "historical input fingerprint",
       "role": "full BERT token input"
     },
     {
@@ -270,7 +241,6 @@
       "original_location": "F:/MINER_FullBERT_20261024/title_masks.npy",
       "bytes": 1304908,
       "sha256": "4ba7232aae4fea293b1f679fb12f5c855f92c7b35e1d95a2ab3a9a16ac56027a",
-      "hash_basis": "historical input fingerprint",
       "role": "full BERT token input"
     },
     {
@@ -279,7 +249,6 @@
       "original_location": "F:/MINER_FullBERT_20261024/configuration.json",
       "bytes": 2188,
       "sha256": "a36e6458b4ac4007edb236190ffbf931cbc85a6c54f11eab8eb91a5086322fcd",
-      "hash_basis": "read during consolidation",
       "role": "full BERT token input"
     },
     {
@@ -288,7 +257,6 @@
       "original_location": "F:/MINER_FullBERT_20261024/data_integrity.json",
       "bytes": 774,
       "sha256": "9b0d3901e40d3ab468f9a916e340cd246b0fd3e92721daa0807a9a5031bba112",
-      "hash_basis": "read during consolidation",
       "role": "full BERT token input"
     },
     {
@@ -297,7 +265,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/best.json",
       "bytes": 150,
       "sha256": "59cd0feab75d9b2954d76e1c1b705ab98417415e211aff6d7ae2639019205260",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -306,7 +273,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/status.json",
       "bytes": 4162,
       "sha256": "d137ff8ea4358d3372c7c9ffb33616e0699cf705c7002f736f8ed62d73e52ecd",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -315,7 +281,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/input_fingerprints.json",
       "bytes": 1616,
       "sha256": "4763cb998d8884ace50669d566d6a65b7f5767fd4a10195dfdbcc025656ce0b8",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -324,7 +289,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/config.json",
       "bytes": 317,
       "sha256": "62fe17c91ae23ddbf3861da708bcedd1531f36163e4ec7bed0e07fd7f7892fb5",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -333,7 +297,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/policy.json",
       "bytes": 106,
       "sha256": "e77dbef81d8dd0290745225660e13fa065272cc71029ab7fecd90ad19f47e0c9",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -342,7 +305,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/validation_epoch1.npz",
       "bytes": 3857065,
       "sha256": "254cf518939fa71b9a02804d2fec4fcdbb96e2f6667172e57b0feed31df71409",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -351,7 +313,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/validation_epoch2.npz",
       "bytes": 4023015,
       "sha256": "7ccee45855f0d73a4b2ca8381563cc80059365e6593ab939f28d3348120ace67",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -360,7 +321,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/validation_epoch3.npz",
       "bytes": 4044491,
       "sha256": "6f1b3847ddc67fb24ac13317d13964cef9e89cc0d0e98ba59e184e09bff98ad6",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -369,7 +329,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/validation_epoch4.npz",
       "bytes": 4054255,
       "sha256": "ded53e7cbcfe490fea8714b39f2a1b0b8e0d3fb76bdaef8d2a447c22dac88e30",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -378,7 +337,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/validation_epoch5.npz",
       "bytes": 4052745,
       "sha256": "0448d2754199771b04ded6cc5f7eea5fc85193fff6fb0a6c8b9a7f346b4eebeb",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -387,7 +345,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/epoch5_verified_step7405_9d758452.pt",
       "bytes": 1420082914,
       "sha256": "a2f3c4215933210b2fe42147166c39af40990c63bbcadcc8fb5780e3929fb38a",
-      "hash_basis": "read during consolidation",
       "role": "best validation, completed state, or parameter-update audit initial state"
     },
     {
@@ -396,7 +353,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/five_epochs_complete_step7405_26c6fb83.pt",
       "bytes": 1420082978,
       "sha256": "05e1f84f0a5f6f29c7cf712a6967d99e13780f2ba6d843da29f271901d7d8822",
-      "hash_basis": "read during consolidation",
       "role": "best validation, completed state, or parameter-update audit initial state"
     },
     {
@@ -405,7 +361,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/initial_step0000_50dbd83f.pt",
       "bytes": 440144600,
       "sha256": "600ad8db75abcf4c7ae53b13af7f5680be0b638afcef6078c65bf0fe3188cedb",
-      "hash_basis": "read during consolidation",
       "role": "best validation, completed state, or parameter-update audit initial state"
     },
     {
@@ -414,7 +369,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/best.json",
       "bytes": 150,
       "sha256": "c8b61511626d87fef3f965ea7cf15e06af5342c24c94653605e40d28e9913aab",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -423,7 +377,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/status.json",
       "bytes": 5662,
       "sha256": "4ce40901e5cf49c21795917a059eb8ad25b62b3643ed7b43fd0ed289188a9d53",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -432,7 +385,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/input_fingerprints.json",
       "bytes": 1616,
       "sha256": "4763cb998d8884ace50669d566d6a65b7f5767fd4a10195dfdbcc025656ce0b8",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -441,7 +393,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/config.json",
       "bytes": 317,
       "sha256": "cb48dd724bbf3474aab4fab46bd99a8478d3168fcffbb0f71a624efe523eebf2",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -450,7 +401,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/policy.json",
       "bytes": 106,
       "sha256": "e77dbef81d8dd0290745225660e13fa065272cc71029ab7fecd90ad19f47e0c9",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -459,7 +409,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/validation_epoch1.npz",
       "bytes": 3606474,
       "sha256": "ef9a88ecda843619d7a408be792611681690f4ca25b9988c7a0e1c303a282a5c",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -468,7 +417,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/validation_epoch2.npz",
       "bytes": 3653978,
       "sha256": "641674e7febf510ddb0ccd60e2209b8ba9467b0ef94a6867203b42ae4e3f46d4",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -477,7 +425,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/validation_epoch3.npz",
       "bytes": 3651682,
       "sha256": "f30bcf5ee55bf61e45d4258c95d74bf5795f3b39b235b51e4ee6e5ed590fb7e1",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -486,7 +433,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/validation_epoch4.npz",
       "bytes": 3660258,
       "sha256": "07a2213c14035042628a200fd142e36259876d82541e353e58004a903b7a7af1",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -495,7 +441,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/validation_epoch5.npz",
       "bytes": 3652021,
       "sha256": "02f443e2800d3ab5a16a5251c156994e6a7dc2dc0a2e6c4dc165701158c02689",
-      "hash_basis": "read during consolidation",
       "role": "trained-model evaluation/recovery metadata"
     },
     {
@@ -504,7 +449,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/checkpoints/epoch5_verified_step7405_efb73da4.pt",
       "bytes": 1410481850,
       "sha256": "04d6e3749185042c796d2468eede6f31d804301da4ca387a9d9d9d7c3451539f",
-      "hash_basis": "read during consolidation",
       "role": "best validation, completed state, or parameter-update audit initial state"
     },
     {
@@ -513,7 +457,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/checkpoints/five_epochs_complete_step7405_b1fb82bc.pt",
       "bytes": 1410481850,
       "sha256": "0220cfef2bc7eb28a7bcaf728a3556c08b96081a903fec494a3231d01d468ecb",
-      "hash_basis": "read during consolidation",
       "role": "best validation, completed state, or parameter-update audit initial state"
     },
     {
@@ -522,7 +465,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/32_pair_s20261023.json",
       "bytes": 3175,
       "sha256": "e118d69ca9e5f9cd1a382720ce03647064eb9ffc144e32545bab64ccb69441a2",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -531,7 +473,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/32_pair_s20261023.pt",
       "bytes": 3001376,
       "sha256": "50fbe910cc77c89d3f4cd8f13f57042089a5688dfd152e672387c4c2b6430a69",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -540,7 +481,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/32_pair_s20261024.json",
       "bytes": 2212,
       "sha256": "415b038bc4ddf1f37cce4ba7a31718e2c82726e9c4f0696db4c55ccc93ea7208",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -549,7 +489,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/32_pair_s20261024.pt",
       "bytes": 3001376,
       "sha256": "15d01cc6652c49a50300eeaece678dd91d85ee8e1754ba1e969a232d3aaf868f",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -558,7 +497,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/32_pair_s20261025.json",
       "bytes": 3168,
       "sha256": "247336125e182e6e5f43dc1e3b2ea39dcd59d0cae3ebc759f4440708dfd9c36d",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -567,7 +505,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/32_pair_s20261025.pt",
       "bytes": 3001376,
       "sha256": "3cca1f7b23d80ec7f0b290cefe5fde86045b5d51f1169322ce21c5cab12f0cc8",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -576,7 +513,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/dynamic_pair_s20261023.json",
       "bytes": 3194,
       "sha256": "828a56635c068d1ebd4c293aadb72ec4dff77568075ee14815d1cc789eb05457",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -585,7 +521,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/dynamic_pair_s20261023.pt",
       "bytes": 3001480,
       "sha256": "f334ee5ad69ec2e84f3e8f2a127bf2a14b16b2a4942fd74703032cdbf3333149",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -594,7 +529,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/dynamic_pair_s20261024.json",
       "bytes": 2240,
       "sha256": "c54b66bdf21c2e1cfa833b21aa9de8b842e8c7e4e7ef4af93a53aead557dbf17",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -603,7 +537,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/dynamic_pair_s20261024.pt",
       "bytes": 3001480,
       "sha256": "4437638bef0fd411cb682be6c9788df3197676c0e8de2f9a7a5a341a9a8fd058",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -612,7 +545,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/dynamic_pair_s20261025.json",
       "bytes": 2234,
       "sha256": "7785895e82e555bf5a08097297d9a3d8a095d5ac70ffe8897a77b594986c1403",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -621,7 +553,6 @@
       "original_location": "F:/AdaptiveK_Formal/runs/dynamic_pair_s20261025.pt",
       "bytes": 3001480,
       "sha256": "f5ecf8d8d234ec409f22dcce1462e947ec8a4d24233dddad9f80e335271b826e",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -630,7 +561,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_32_pair_s20261023.json",
       "bytes": 6290,
       "sha256": "193fda493fc3d793c92820757f567ff58d822e0145898c884fbf5c17eb724078",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -639,7 +569,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_32_pair_s20261023.pt",
       "bytes": 3005906,
       "sha256": "a578c7ac652bd4ad0a319b3f4b318d676c9ded940aff8fd8eacd8336bb98d75d",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -648,7 +577,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_32_pair_s20261024.json",
       "bytes": 5404,
       "sha256": "acb85a02c230eecc74ae68d25124f023b97b1166f87c61b4a09f71e33d2cef01",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -657,7 +585,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_32_pair_s20261024.pt",
       "bytes": 3005906,
       "sha256": "6994d20a6d5eb3449845efa306a2ac83bba638caf76ddf6831bfb1866423a95a",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -666,7 +593,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_32_pair_s20261025.json",
       "bytes": 6239,
       "sha256": "666d54b5c8ccf99f4f79ce2c81c8862c75eb54d89568a6b33f71514b36eb6957",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -675,7 +601,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_32_pair_s20261025.pt",
       "bytes": 3005906,
       "sha256": "bb5a0f6bd092a17bdeea2fcd5f5f2eece543e18c7a39c07dc62351f967aecb2e",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -684,7 +609,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_adaptive090_pair_s20261023.json",
       "bytes": 9135,
       "sha256": "c4ea81af81c446b9dbaedf8836e9e8de43fc21dec419d56d4e339a67177b139d",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -693,7 +617,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_adaptive090_pair_s20261023.pt",
       "bytes": 3005987,
       "sha256": "a2d8a17f38395b9d49d2e872e7754f7203a52f9c991aebfa7242974b9d41eca2",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -702,7 +625,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_adaptive090_pair_s20261024.json",
       "bytes": 9091,
       "sha256": "6be91f49787d8cb1116a0119f764ffb23bf0ae3920a32bc915a1a2aa1dfc79b9",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -711,7 +633,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_adaptive090_pair_s20261024.pt",
       "bytes": 3005987,
       "sha256": "d9d80a25c59b38d949609a3b8d13cd6b9f995fa702d0aa648bc987b879e3b3f8",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -720,7 +641,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_adaptive090_pair_s20261025.json",
       "bytes": 7812,
       "sha256": "0a43f486de50eee84b0c1893683dc195717b95a2a2fabcf0b413379237ad32df",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -729,7 +649,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runs/reconstruct_adaptive090_pair_s20261025.pt",
       "bytes": 3005987,
       "sha256": "022b9b2784b34bc1d6911ae55c411d6a6fd2e97ac633daae728b043b7726ad9e",
-      "hash_basis": "read during consolidation",
       "role": "reported three-seed comparison"
     },
     {
@@ -738,7 +657,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/allocation_record.json",
       "bytes": 5692,
       "sha256": "6a2d66da2ef972d38bbbcf986faa70b62c0a1810389fb11b95e8479d44fb4dbe",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -747,7 +665,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/analysis.json",
       "bytes": 43380,
       "sha256": "937ddbbd7f14c81900d34954711665b4c14d3d4eaac42a3fc78064251a55497e",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -756,7 +673,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/comparison_matrix.csv",
       "bytes": 4423,
       "sha256": "1932a12c9d7de4ebcdc03c2492e0435e57a2d5ac21165dd7c158b476630a8cf8",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -765,7 +681,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/configuration.json",
       "bytes": 6459,
       "sha256": "76f1c4412a16f97e315aeccb92311942cb569fc628699344bb6a35c20ce9f1ca",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -774,7 +689,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/correctness.json",
       "bytes": 378,
       "sha256": "5e8ee6d3aaf6b5dfbffc4661f780a89dea0677da2ffa40c03de3e5ac7d789ff4",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -783,7 +697,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/correctness_extra.json",
       "bytes": 488,
       "sha256": "7030368f997f3b5c76a1dbcd44e2ba68b3a5fb7a68cf1258675ae8a2f15e3a38",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -792,7 +705,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/cost_audit.json",
       "bytes": 76828,
       "sha256": "7beefa9f8a1fbc1c3a6a54e14b9a46930c2fa6be7799198e45326498e31ded0c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -801,7 +713,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/counterfactual_summary.json",
       "bytes": 8069,
       "sha256": "2bb6f1bd65570fab214475dcd867ffde8d2d30ab5454ff5d400c20a07f9e3525",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -810,7 +721,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/DELIVERY_COMPLETE.json",
       "bytes": 315,
       "sha256": "df97236890c1e2e5e378ceb1cf53235410d1c7b3c669fc41ff9fb31014bb2ff9",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -819,7 +729,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/diagnostic_restart_record.json",
       "bytes": 343,
       "sha256": "e8f7843b54d42c664a70705a074cfa1d2747ca97e257a807565db4c9c2ff6b37",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -828,7 +737,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/environment.json",
       "bytes": 435,
       "sha256": "443c3c33a962f763ed7a68af7a38bb54e6d11be140d64218b769f7e12c87264b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -837,7 +745,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/execution_source_snapshot.json",
       "bytes": 1505,
       "sha256": "4bb8db5220c7021a020c9866a080c9a9e4533f603f11662e6d6852a0519ee19c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -846,7 +753,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/historical_manifest.json",
       "bytes": 2211,
       "sha256": "d5726c5c3928125d81bc04f05c84308b7a96da58592ea20bbd11e356a3020a3d",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -855,7 +761,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/historical_source_locations.json",
       "bytes": 1669,
       "sha256": "197746298dfc9fd1498eec241edd8daa86abf58276c034a09b3f6280d55bb3c5",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -864,7 +769,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/manifest.json",
       "bytes": 9080,
       "sha256": "7d7642cf3522624d3be52e156602589187d6cfaa9a8e348581dcbdb8e2dda30c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -873,7 +777,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/prediction_consistency_checks.json",
       "bytes": 13495,
       "sha256": "c03235e1e1c55cf6ad125eb97f7bded84d399291b3ef86fa26474e3f13d9108f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -882,7 +785,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/pretraining_source_snapshot.json",
       "bytes": 476,
       "sha256": "fa8c9d96cb791af488bdc9cf68d17cac235f39cb222ab6bf58a38784a72ec2cc",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -891,7 +793,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/process_memory_observations.json",
       "bytes": 306,
       "sha256": "b008b880d991d559d18ad6edaee9568b02e72a9a8e3873e4d7cefa5edead7377",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -900,7 +801,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/process_memory_snapshot.json",
       "bytes": 104,
       "sha256": "35b6a35edde0514a7fb7feb529e7478dc94e47093a8062ce3bcc88f47d8adb10",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -909,7 +809,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/REFERENCE_SELECTION_LOCK.json",
       "bytes": 367,
       "sha256": "9cd03a4086835dfbedee9698de0784e98ecfe662f5896775979df3b6fd858e65",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -918,7 +817,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/runtime_measurements.json",
       "bytes": 10090,
       "sha256": "9c743d686136d8ba1dc3133ea2a9e25c492f6c2d7aceb7364ad0b613f90122f8",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -927,7 +825,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/summary.json",
       "bytes": 441026,
       "sha256": "bb601e359550a5f2061479274a81a8a9427c02b8d30df1c72802e9022bd15464",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -936,7 +833,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/TRAINING_COMPLETE_LOCK.json",
       "bytes": 7757,
       "sha256": "32cdac0f5aa3b688d6fd18df705d9a835c76ea2bca0b12170f4cddb491d8b97f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -945,7 +841,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/train_allocations.npz",
       "bytes": 19409577,
       "sha256": "c364aa2a1fe5d419fbed0b3def791d16c61b34f06829e2e58a97bebcb43f3e12",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -954,7 +849,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/validation_allocations.npz",
       "bytes": 4701293,
       "sha256": "83e38e29bdce5f907ffcdef63454456baedd123940a4c956b621243822249a2b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -963,7 +857,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/validation_candidates.npz",
       "bytes": 2274905,
       "sha256": "ca449a050477fa4225d35c740355bdc09a4d298bd355035eb6585d06b8721c71",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -972,16 +865,6 @@
       "original_location": "F:/AdaptiveK_Structural_20261024/validation_index.csv",
       "bytes": 1375030,
       "sha256": "8efbc2686898de49c8099a2c1ba80c021f3125cc31ca3e91c16f6dc13aad4219",
-      "hash_basis": "read during consolidation",
-      "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
-    },
-    {
-      "id": "structural/\u6700\u7ec8\u5224\u5b9a.json",
-      "relative_path": "structural/\u6700\u7ec8\u5224\u5b9a.json",
-      "original_location": "F:/AdaptiveK_Structural_20261024/\u6700\u7ec8\u5224\u5b9a.json",
-      "bytes": 3405,
-      "sha256": "deee0605cddf9adb7de2d5f2d77813a7fc18237c072b3e769f32197a378c475a",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -990,7 +873,6 @@
       "original_location": "F:/MINER_Audit_20261025/adjusted_associations.json",
       "bytes": 8996,
       "sha256": "20e5fb1f4227b837c5e0c96f625fa9e6d0d4cdc2de9203486ab2b137f8bde6d2",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -999,7 +881,6 @@
       "original_location": "F:/MINER_Audit_20261025/audit_artifacts_manifest.json",
       "bytes": 3007,
       "sha256": "cb9692e26d88e381ad3553a444813a8cece757f9328c2550d00ff782306edf4f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1008,7 +889,6 @@
       "original_location": "F:/MINER_Audit_20261025/best_news_vectors.npy",
       "bytes": 200414336,
       "sha256": "caef70dd4e09defbe130205b94369314d4b290b688e5d1514d46df1103f798bf",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1017,7 +897,6 @@
       "original_location": "F:/MINER_Audit_20261025/case_traces.json",
       "bytes": 1418395,
       "sha256": "5e5f7667c87e67c0b3bc0879c36aacba0dcbc115cfa87b82d670ca5c66a2c5cc",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1026,7 +905,6 @@
       "original_location": "F:/MINER_Audit_20261025/checkpoint_audit.json",
       "bytes": 16184,
       "sha256": "bea997be951365fddf4b9658e3cfd76e77edb67e717a1075dba52eba58e2abe0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1035,7 +913,6 @@
       "original_location": "F:/MINER_Audit_20261025/curve_data.json",
       "bytes": 813698,
       "sha256": "2868395848ee7372fdd58e87d6dcc7c6d5615034ca9c3ac3c8b110d65338716b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1044,7 +921,6 @@
       "original_location": "F:/MINER_Audit_20261025/data_audit.json",
       "bytes": 484,
       "sha256": "ce0f53cde3a1e2bfac0ff2291f106bf1ce10255c06a3134957c506e845a52be0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1053,7 +929,6 @@
       "original_location": "F:/MINER_Audit_20261025/delivery_verification.json",
       "bytes": 533,
       "sha256": "0119bc296797223bc608c8d265041b2ef924d72c818a1f01911944065222385a",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1062,7 +937,6 @@
       "original_location": "F:/MINER_Audit_20261025/error_summary.json",
       "bytes": 8261,
       "sha256": "96ca86f739bfc557d19d3dabf34af7b5a5b177c27bdd9a28d9cd46401ba5acc3",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1071,7 +945,6 @@
       "original_location": "F:/MINER_Audit_20261025/execution.json",
       "bytes": 103,
       "sha256": "6312c3ec4e2d7ccd453c7e9fa53410b753c995fd138f728a32aa7f47e9c357fa",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1080,7 +953,6 @@
       "original_location": "F:/MINER_Audit_20261025/frozen_comparison.json",
       "bytes": 1176,
       "sha256": "baae896b67716f1b7956b956e6570ab871d47106e7388f638c6811e000f87f7e",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1089,7 +961,6 @@
       "original_location": "F:/MINER_Audit_20261025/impression_diagnostics.json",
       "bytes": 13360065,
       "sha256": "d9ede17673cb2f7d95a06111f3909afe3f55a5d5821e79a3645281d627fdfe3b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1098,7 +969,6 @@
       "original_location": "F:/MINER_Audit_20261025/inference_check.json",
       "bytes": 18581,
       "sha256": "1e6c965c4712fa6fdfba278e1d961faa64ae57454649bb941dad149b9eb65467",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1107,7 +977,6 @@
       "original_location": "F:/MINER_Audit_20261025/mechanism_metrics.json",
       "bytes": 710484,
       "sha256": "13124f93fc62d8b288fff47dfa5a1da8eff915a86e73a1f1f4ed37acdd6ce26c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1116,7 +985,6 @@
       "original_location": "F:/MINER_Audit_20261025/mechanism_rows.json",
       "bytes": 5202150,
       "sha256": "006792255d5ca4dd0e89940fe7ecbf7db73b7130a4414b3cac6f50a8753d5bd0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1125,7 +993,6 @@
       "original_location": "F:/MINER_Audit_20261025/mechanism_summary.json",
       "bytes": 10884,
       "sha256": "e84231e8bdd23ee569a602b980041ecb8d8c7f66ca1a920b2d5c167286e233af",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1134,7 +1001,6 @@
       "original_location": "F:/MINER_Audit_20261025/parameter_updates.json",
       "bytes": 39754,
       "sha256": "9cb1a7296a9630dd8e827e81899066b044401d0bb000132ac7b4fe9d130cfb6c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1143,7 +1009,6 @@
       "original_location": "F:/MINER_Audit_20261025/positive_diagnostics.json",
       "bytes": 15071768,
       "sha256": "c2be1dd2a976b4b123d9386c155ce13710eff2b496dfb1bc2c3b1d91572da921",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1152,7 +1017,6 @@
       "original_location": "F:/MINER_Audit_20261025/prediction_audit.json",
       "bytes": 1488,
       "sha256": "e8f39d18c602ce63263e9a199de2973ca4110e2fed0d0979fb6efc7e858206ba",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1161,7 +1025,6 @@
       "original_location": "F:/MINER_Audit_20261025/recovery_load_test.json",
       "bytes": 493,
       "sha256": "cac102374a17338c73e5230c06e7fb0e56c4dcc8f175eddb6d153291c1b72239",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1170,7 +1033,6 @@
       "original_location": "F:/MINER_Audit_20261025/residual_diagnostics.json",
       "bytes": 589230,
       "sha256": "b8f830aace94a56b8e4c6d142dfc1b1737c433228ad2d3fe566af703b9ea68ed",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1179,7 +1041,6 @@
       "original_location": "F:/MINER_Audit_20261025/reviewed.json",
       "bytes": 1681,
       "sha256": "13992fa4546b56f5f120f25a33f0d8c5a229aa47197eabfdccdec1f66b9843b6",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1188,7 +1049,6 @@
       "original_location": "F:/MINER_Audit_20261025/training_audit.json",
       "bytes": 2673,
       "sha256": "357a4bfe701f4f13f18058d10cdf1a0fcae0aadcf3f8a0a4797dde5573151a93",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1197,7 +1057,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/ab_execution.json",
       "bytes": 997,
       "sha256": "1f0d83514f084510dde25189974d54b0c4149b87b6d1628b60dc37131e2b847b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1206,7 +1065,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/attribution_rows.json",
       "bytes": 4086020,
       "sha256": "9de36e49bbf0af49a0f05961b0bf3836593d0f5acfd6ae81df05ae9d46ae9a27",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1215,7 +1073,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/context_final.json",
       "bytes": 1108,
       "sha256": "c99b9d23bad6d49ad0160d6155a5c33a30483aee87e54b1c6ca2a6f244452d4d",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1224,7 +1081,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_amendment.json",
       "bytes": 393,
       "sha256": "3013180539fb279cdaaab8e8c3136e9cc6495f9f6ebe96e19be135183d337d64",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1233,7 +1089,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_cost.json",
       "bytes": 249,
       "sha256": "2fe201986a67f27a62e2c0891539ce2b1585ec814bd65730f439e83aae343e7a",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1242,7 +1097,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_execution.json",
       "bytes": 587,
       "sha256": "eb3d5c729cdac7b9eb4f8b3642987278245d56dfeae2802540439dd17e9addee",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1251,7 +1105,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_metrics.npz",
       "bytes": 1496888,
       "sha256": "acfaa0c0dae7e32dbca5f4b4d9947f852353536710686d3a8017ba634cc1b2a6",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1260,7 +1113,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_roundoff.json",
       "bytes": 298,
       "sha256": "1e2769bcc08895e48cfdcb2151900ce62860627a058bbbb3b26ec01eae95146f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1269,7 +1121,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_scores.npz",
       "bytes": 23433785,
       "sha256": "2560c914f82a3a394c578790dd6f0d2b35fd2f9cfd29f754c50d318c3febebf7",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1278,7 +1129,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_shared.npz",
       "bytes": 4055913,
       "sha256": "d623d08ce81cda5bc229ee039ee6d1b97e84c54af9197b3216a6596f28effc23",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1287,7 +1137,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_shared_execution.json",
       "bytes": 152,
       "sha256": "1004663fdee04e6f983996cddb49e261b2a972b161f8e55fc55e6d503ccbccd2",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1296,7 +1145,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_shared_summary.json",
       "bytes": 3752,
       "sha256": "c18b47b0632c8763e2db1da878c48a36ae228e995921070f64eecbe6d7730a12",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1305,7 +1153,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/coverage_summary.json",
       "bytes": 42644,
       "sha256": "380f8e16eaabdc4677ebbc201bd028f21cef1551533c6c4d0627d1074f050105",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1314,7 +1161,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/delivery_manifest.json",
       "bytes": 6409,
       "sha256": "70719924585cfb54ff4e36c85f3e01af6c94504630fe8a0bfc264b5f634f720d",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1323,7 +1169,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/exploratory_amendment.json",
       "bytes": 537,
       "sha256": "97895e48c8b38e4315a51c65561186e07d602dc4894d1ca9cc1ce32a83564ec9",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1332,7 +1177,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/final_verification.json",
       "bytes": 1364,
       "sha256": "f3d9ed5c8aa2e7fe94ddfbd3e52e532e82f4a003f2a87b4798782fa9d5badf3f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1341,7 +1185,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/logit_rows_final.json",
       "bytes": 3106663,
       "sha256": "845c36660290b9d508002813956dbda65eb055c94eebc5cfa470c2115b43fbb0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1350,7 +1193,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/logit_summary.json",
       "bytes": 36273,
       "sha256": "e277d2eda4f8a8cd4b95fb517f585bd833511012c33cadcf62d09b7691362e04",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1359,7 +1201,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/moment_uncertainty.json",
       "bytes": 8057,
       "sha256": "56402e3d3cb2ced0ca8754ba0c998a7c99b78900067f850f0fc66e13d4a2503e",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1368,7 +1209,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/paired_contrasts.json",
       "bytes": 9503,
       "sha256": "fcd80c9a6d24cb7aa0c6284bb347e8edaf0fa3031ca55a099e9e591118ffd105",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1377,7 +1217,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/per_impression_metrics.npz",
       "bytes": 124997,
       "sha256": "e90af402bbc7e58271ccd05710606380fc2091729681e22a310209c731869efe",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1386,7 +1225,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/population_cost_estimate.json",
       "bytes": 571,
       "sha256": "aca34a5fd2af8039730b923318d3d4808d1ea96e790181a0f9470543f3ae7509",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1395,7 +1233,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/population_scores.npz",
       "bytes": 23324,
       "sha256": "943336eb95d177ae013d79df54668a02444bf855641bc7393e2d9c33fc10bfab",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1404,7 +1241,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/population_stability.json",
       "bytes": 421,
       "sha256": "7b027f05fe364b51acec2751b0e4e20bec32d86592f86d42e44837494fd2cad7",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1413,7 +1249,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/protocol.json",
       "bytes": 176111,
       "sha256": "703348d82fdb09fa8bb533c2000932825663af38964a6e716d15ddd1faff8525",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1422,7 +1257,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/protocol.sha.json",
       "bytes": 84,
       "sha256": "b0522b637ab568b2723404b83046fd56428462211c41db3e87f9db4a7e0948f6",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1431,7 +1265,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/ranking_summary.json",
       "bytes": 145747,
       "sha256": "1338ff6425c51bf4463c7d4a95bffb9974128ab4c28527d8120b7652b956cc3b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1440,7 +1273,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/report_content.json",
       "bytes": 20210,
       "sha256": "bbbf92f09e533853fda42b8887120076bdcf27a1452467217c64b73c2390d44b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1449,7 +1281,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/reviewed.json",
       "bytes": 46402,
       "sha256": "ed13c6f352e64675ba0abaa1903225ddfb345d6c3e57cf24279305753abe5478",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1458,7 +1289,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/sampling_metadata.json",
       "bytes": 2819,
       "sha256": "e47379425e69adc513bae2e5bb096a585916df8e286d595b17603b946ab407f9",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1467,7 +1297,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/score_moments.json",
       "bytes": 1962,
       "sha256": "22dbb3445977f0af5d30533e1b074e45bb555a876773fb123687ecfcdebcee10",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1476,7 +1305,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/scoring_variants.npz",
       "bytes": 1931430,
       "sha256": "1e1c60ff80ec46696d908eee947c0c17c9552d6c0be4f12aebb51acfe502dffa",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1485,7 +1313,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/shared_followup.npz",
       "bytes": 280517,
       "sha256": "584bd8fa04b42a383e4c81c8e3b706174a046a2b0e529543c8cd49b01d399b98",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1494,7 +1321,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/shared_followup_summary.json",
       "bytes": 4996,
       "sha256": "f708616206bf17094a558581812d3a2ba0528b15421161f99aa4df0f045bdb9a",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1503,7 +1329,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/trajectory_changes.json",
       "bytes": 1280,
       "sha256": "5c0b12603b60a7a04b7b54d5179ee2084558b84f6b751f51fb7f27ee6adb8327",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1512,7 +1337,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/trajectory_context.json",
       "bytes": 7481,
       "sha256": "99b1516f4c5c849de8406929fccc471f1ca350a281cc2535156a09e0cd7f9144",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1521,7 +1345,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/trajectory_execution.json",
       "bytes": 1746,
       "sha256": "cf460a4f2fc3befcb51fbd191e3632ff5d59c3f192ab56973b827005cd0cdaa3",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1530,7 +1353,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/trajectory_rows.json",
       "bytes": 4813580,
       "sha256": "06cb6d837162ee5098ed0237628281f7ba2e7d59e29139d620c1fc7a50edf771",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1539,7 +1361,6 @@
       "original_location": "F:/MINER_Signal_Attribution_20261025/trajectory_summary.json",
       "bytes": 44426,
       "sha256": "839cd9a7f9395deb6ce705720edc0ecaa465d9d8f1f4530353d1f70174d1edb5",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1548,7 +1369,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/baseline_minority_execution.json",
       "bytes": 244,
       "sha256": "9058eaae9c621d128a8cf968ceb4d184cff30120d57da5c1e96f8433defa2327",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1557,7 +1377,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/correctness_and_overhead.json",
       "bytes": 2993,
       "sha256": "4c0ad1ff0c662ee83f281b186a51357f624bd738823a053d6c7492e9fc1c58b8",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1566,7 +1385,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/delivery_manifest.json",
       "bytes": 4774,
       "sha256": "68d8e3a2cc7c7be12ff2cfca44f02449c4a501dd4d276fc4b82546f8817cfe61",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1575,7 +1393,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/delivery_verification.json",
       "bytes": 552,
       "sha256": "21882d3576132b4898569b3b3269ad24b90991bf16f111fe312a347158c8d140",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1584,7 +1401,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/empty_baselines.json",
       "bytes": 9079,
       "sha256": "bab47198c2469a8b33f63e0ca645691b627211573224dd0b30fcf9adade6e20d",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1593,7 +1409,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/empty_baseline_metrics.npz",
       "bytes": 42585,
       "sha256": "bd4cd6b6af263c45a46d2598c0ba8fa19a01e8b17e9bd868933d275b3f0686d2",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1602,7 +1417,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/grid_execution.json",
       "bytes": 278,
       "sha256": "e1004464bb439f65c25c15da316e4583ff18131095bce972ae8df4199cf7f7e7",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1611,7 +1425,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/grid_metrics.npz",
       "bytes": 2540392,
       "sha256": "5bf6cd5b1cfa6fb03710eaacd780552c36c2b2b95625a4ece9b4457a17af6564",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1620,7 +1433,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/main_summary.json",
       "bytes": 139733,
       "sha256": "14ff83a902440d610ee8a2c0c9821bdec6cfb71411daa6bac747b63994d5cec2",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1629,7 +1441,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/method_specifications.json",
       "bytes": 591,
       "sha256": "a6229307bc3cef6483db29f4bc89da73f6f562f7734c6ac45edbed8e1439e09a",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1638,7 +1449,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/minority_click_records.npz",
       "bytes": 235304,
       "sha256": "7c6eb2060f21c620898a1899b42a1856c9be688c1ddddfd842ab4fd4aff276dc",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1647,7 +1457,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/minority_interest.json",
       "bytes": 8204,
       "sha256": "19354c3f0c6d7595e634bf8e142d214ed285803eb3d027f08e5301d367ac138e",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1656,7 +1465,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/normalization_comparison.json",
       "bytes": 2712,
       "sha256": "18c5e089b03c0563a618e078cdda989199bba0abef673246e2795ce218cba15b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1665,7 +1473,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/numerical_definition.sha.json",
       "bytes": 84,
       "sha256": "2a3acfd64bf8ee3e5a13cc2312bfe12ebd48a5722824a042261a1fdda80a3120",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1674,7 +1481,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/numerical_definition_before_scoring.json",
       "bytes": 414,
       "sha256": "eef201211846b28fdc2710b4e6b5de4dfe180b587d05c6495e7956e5e281c415",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1683,7 +1489,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/protocol.json",
       "bytes": 4659,
       "sha256": "74bee30c954c363228110fa725e87e5494e2e41f8bad68f96dc3aed28817c777",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1692,7 +1497,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/protocol.sha.json",
       "bytes": 84,
       "sha256": "04a55d942d8c203dff55188ad50a23d020ed676cc9302c8e989165d3fcb4a84b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1701,7 +1505,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/ranking_changes.npz",
       "bytes": 1261903,
       "sha256": "2ac2fcc5d4197ef8fbd86099c39cbb92766fea6bb6af210d1586bb8e11e3e82f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1710,7 +1513,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/report_content.json",
       "bytes": 11450,
       "sha256": "30ebef1aedab54b8dd33e2fffe8aaa3f39a18d813a18b78a5db2a0cae9bc3f78",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1719,7 +1521,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/reviewed.json",
       "bytes": 34167,
       "sha256": "49020d8082d7dcd852593c346f295f51d1a2eca3312d609bcffef6ef5e6bdeaf",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1728,7 +1529,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/score_scale_rows.json",
       "bytes": 9154654,
       "sha256": "1e0680992c95716d40549a3b86c07726adb6da20b85b2f14b39da07ea40247ea",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1737,7 +1537,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/score_scale_summary.json",
       "bytes": 1301,
       "sha256": "0941eb9030421ad84774f64390430d913b6160d3abea0687900345246883fb53",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1746,7 +1545,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/selected_scores.npz",
       "bytes": 12373481,
       "sha256": "51bc97fc52278a84cb54098af29e4c245e608a2f5c3bb994e438dce541902432",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1755,7 +1553,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/selection.json",
       "bytes": 3084,
       "sha256": "f400330d115a598dd8c9818e81df2c9182622934baea9958615412350be55a18",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1764,7 +1561,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/selection.sha.json",
       "bytes": 84,
       "sha256": "d8c50b7cf2439310d2ba136aac166af2a88e295614e89ea2899cfb64c293a934",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1773,7 +1569,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/statistics_execution.json",
       "bytes": 108,
       "sha256": "a05b65fc07aa92c68f4ee676162a366b4a5757cf95156f50543f4e75297e1ae6",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1782,7 +1577,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/temporal_and_reference_check.json",
       "bytes": 14244,
       "sha256": "cd3b233fb43191fb8bfce0111f3403f7a9b5ad05f5893114672455efeee050ab",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1791,7 +1585,6 @@
       "original_location": "F:/MINER_History_Shrinkage_20261025/training_popularity.npz",
       "bytes": 84983,
       "sha256": "07d75c22a88778b88ba81654d3d3b3be627b2a25e7327e2cbd00758e43ba7c97",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1800,7 +1593,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/aborted_audit_process.json",
       "bytes": 129,
       "sha256": "7096755d41da1b4adf1762862c987a83bacfd952df0258631d450ab12cdddf8b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1809,7 +1601,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/analysis_metric_arrays.npz",
       "bytes": 1207618,
       "sha256": "f29059064aa9dd37cd47b5a56a872a80c5593e71ea747293d4e4038238bf09e3",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1818,7 +1609,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/attention_rows.npz",
       "bytes": 7495674,
       "sha256": "9603848757b45217e7a840ea5646e8998f19a953dbb9339163678fa6d041bdf6",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1827,7 +1617,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/attention_summary.json",
       "bytes": 7213,
       "sha256": "f8117352f857a9a4108517a3d5015b6d4aff9f0ed165584dc846547939cf9f1c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1836,7 +1625,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/attention_weight_histograms.json",
       "bytes": 670,
       "sha256": "16a058c171f24a0a87eb8b4f79d894b1e061be881c4de7eccf9b0c9caeb18de2",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1845,7 +1633,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/checkpoint_checks.json",
       "bytes": 1162,
       "sha256": "c37e730876cca1dfae448bdbdfac84539c63b918b77fa840afbdeccfe7140197",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1854,7 +1641,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/cost_comparison.json",
       "bytes": 1051,
       "sha256": "4c6c182d92ea61ae02de46793e5ad7c362ac1fa096bf1be437ca63b8a531eb4d",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1863,7 +1649,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/delivery_manifest.json",
       "bytes": 4319,
       "sha256": "dbf2c984bb58c1842e7af8162947938e3424677e9cc84cbed4a74c7439353a8f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1872,7 +1657,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/delivery_verification.json",
       "bytes": 252,
       "sha256": "2807989451cfea945b9ebe605a5296ab9cb2c633b6ca4adc0d0711ef4e23dd71",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1881,7 +1665,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/epoch_comparison.json",
       "bytes": 3144,
       "sha256": "57f59ecab8f39c05b8e84777a24620ef9d51c92f15a0161df499c10180a594ca",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1890,7 +1673,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/inference_execution.json",
       "bytes": 465,
       "sha256": "91b0ff6b5bca29815bb8b7ac1e05a37563b5df546a757d6ffc35959ecbcf0ce9",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1899,7 +1681,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/input_protection.json",
       "bytes": 5961,
       "sha256": "ff6edf4d95a1c6c37371883a717c438cb2b1d05e257782df0fec6731ef356cf3",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1908,7 +1689,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/integrity_verdict.json",
       "bytes": 6704,
       "sha256": "043c26832c98dacb7cc67963d6a9d644e10a71c80acf114955a375dcdbefd0d0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1917,7 +1697,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/main_results.json",
       "bytes": 5256,
       "sha256": "432c1549a11e0d05613513d3d45f02c9da56438fa228a2309ceb8029f3d702ac",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1926,7 +1705,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/news_sample.npy",
       "bytes": 2176,
       "sha256": "f24ad160af891a242a13556fc7182f6742fce344c5cbfd53c6e20d27aba26204",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1935,7 +1713,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/new_metrics.npz",
       "bytes": 845601,
       "sha256": "97600daa4064ea04ea4a64d1564aea71a7f177be4bdf711ed5e1db5191942575",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1944,7 +1721,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/new_scores.npz",
       "bytes": 14426053,
       "sha256": "093c157662696ae977352a7ccca5fddec9981a7995ca3c4cf9caafb8ecf1d1c9",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1953,7 +1729,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/prediction_reconstruction.json",
       "bytes": 290,
       "sha256": "a47500f9a587d0555007ae236d6569708e7e63514cb8e5d2fe9c74ca01d19079",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1962,7 +1737,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/prior_mean_reference.json",
       "bytes": 137,
       "sha256": "4ea31f4813cdeb771f3853843874177d90c9c6de046947c45ca30bed97ade37a",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1971,7 +1745,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/protocol.json",
       "bytes": 888,
       "sha256": "65e9b35bbaf13f155bb669b08b5475824374faaaab01ff2e1252f6d71654df06",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1980,7 +1753,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/protocol.sha.json",
       "bytes": 84,
       "sha256": "00a11e2d87b3ac03dd5bf3d1b73b69ca0c2c7cbca54ca346b2b87198db1ebc36",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1989,7 +1761,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/reconstruction_gate.json",
       "bytes": 246,
       "sha256": "476c5a4da037ff9518c1a4211f37a1d511e1a123d3541f8d820ad8765bf66e72",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -1998,7 +1769,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/representation_common_component.json",
       "bytes": 511,
       "sha256": "cf33b41a97bb1825587332a5d7f0ab4bcdfca1ca18821891a0c117e71b176bcc",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2007,7 +1777,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/representation_geometry.json",
       "bytes": 1415,
       "sha256": "a69dc443225f43db0147b86d2baca7b5509b67c1ab7054127736c5a6e876e5e5",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2016,7 +1785,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/representation_sample.npz",
       "bytes": 2900637,
       "sha256": "a800c02b77193d7b072735e6a1bc3cac05386571706b9c0216827d004bc62925",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2025,7 +1793,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/simplified_existing_metrics.npz",
       "bytes": 261366,
       "sha256": "c7d9b2867a898eec42bc513a3675a6ce3e07a94bfe4cb684d48c9476fe5641b1",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2034,7 +1801,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/simplified_news_vectors.npy",
       "bytes": 200414336,
       "sha256": "d155fa879b6d37930d482c5b060f2f26eb14bf9f2fd1bd79a32ad7ddd697bceb",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2043,7 +1809,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/statistics_execution.json",
       "bytes": 199,
       "sha256": "4a9e42cb40d3b7800d9c3db31f30ff250c5173cad321faca9a5970a275bedba4",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2052,7 +1817,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/training_curves.json",
       "bytes": 2145,
       "sha256": "35b6363694907e3c95f50d3e632240dc17597089ddc491f43cb2fab9d38140c0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2061,7 +1825,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/training_data_fingerprint_match.json",
       "bytes": 529,
       "sha256": "724ddafb952350a21786aea87325356a2a3a08804723b30d8602cbbd5f9a2fa6",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2070,7 +1833,6 @@
       "original_location": "F:/MINER_Simplification_Analysis_20261026/training_traces.json",
       "bytes": 1429228,
       "sha256": "572c555b29c93ff4a05d63a84061fdd215396649517d934cd536aed05a7bcd65",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2079,7 +1841,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/benchmark_summary.json",
       "bytes": 12527,
       "sha256": "13dd7a107a09d75fc913f6d47544f5819f94539668ab2d36d0f37b05bfb8c1d9",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2088,7 +1849,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/cached_benchmark_raw.json",
       "bytes": 18312,
       "sha256": "2044678ba580a688a309b45ef46af2459ee767ce863167f2b27580a0c8e70c46",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2097,7 +1857,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/cached_raw_progress.json",
       "bytes": 11615,
       "sha256": "22197394fe5679dfcfd47b16cc22ef7345b8de29616c659968218bf8149674af",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2106,7 +1865,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/cpu_hardware.json",
       "bytes": 126,
       "sha256": "f087eb4208bfc177974651937c79be0751179d9be6cec2c03d5fa11b1ef0e005",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2115,7 +1873,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/delivery_manifest.json",
       "bytes": 4049,
       "sha256": "570a8becf1f83a58372ebbd53db4c93a31d5580d32d95670d54139477bb4204f",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2124,7 +1881,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/delivery_verification.json",
       "bytes": 241,
       "sha256": "a2fe9c640c8422f206786e3249a92ebd3de082f8ec8bdb1498ba29c62834faad",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2133,7 +1889,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/encoder_batch_policy_amendment.json",
       "bytes": 485,
       "sha256": "0a8ef741e53dbd3de9a2b3ed72e3246d77fe2f288ce987ca2e840f0e640317e4",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2142,7 +1897,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/encoder_batch_probe.json",
       "bytes": 4452,
       "sha256": "4d86d85be4fc892925a648e16ae548484fe4b26d8fd8c40b4024863629f7c53e",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2151,7 +1905,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/environment.json",
       "bytes": 2733,
       "sha256": "519430d55fd6b075b162f9d0f5d556fcb237f21c2a7a096cb54230b3e9523ab1",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2160,7 +1913,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/pipeline_raw_progress.json",
       "bytes": 8051,
       "sha256": "80bcbbb27dae5dade7989956ea254e415cb8e571f8102d18c4acc9cc1d74261d",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2169,7 +1921,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/protected_inputs.json",
       "bytes": 1330,
       "sha256": "a451a35a6404c4f470314afb0271aa132172a2a782909a5f8eba8282f57de62b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2178,7 +1929,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/protocol.json",
       "bytes": 25476,
       "sha256": "8b89679904ac25ebcdaaedfa3e7d181aa8ce2e4b1910ce3a823c98b4a013b529",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2187,7 +1937,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/protocol.sha.json",
       "bytes": 84,
       "sha256": "2a83e25ce4e523e7ada439ebed9a073897ccfa5207f70457d4c6edceb1907b62",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2196,7 +1945,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/quality_metrics.npz",
       "bytes": 420824,
       "sha256": "25bd1adc3a88aacf15c61b30bde5adf152c468d3da5d6714d4bc5ac8650b5aff",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2205,7 +1953,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/quality_results.json",
       "bytes": 1933,
       "sha256": "a7d714a444e7c6a4e81cd8dc5148556beea76d2ee910db99cfe145b8f30aa7ef",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2214,7 +1961,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/quality_scores.npz",
       "bytes": 7642860,
       "sha256": "971c421bd5a5083222f8f76eea1790a93bad80de34d05296ddd74e6f1ae0b906",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2223,7 +1969,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/timing_detail_before_measurement.json",
       "bytes": 502,
       "sha256": "71a9cbdad86476ea859814eb53eaa7d73ff155378f8073a79ba5567bd3a2327c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2232,7 +1977,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/timing_environment.json",
       "bytes": 2732,
       "sha256": "deaf575efc43082115ebd2bac895fe62660e34e17be6a59ccce2640861cddb4c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2241,7 +1985,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/timing_results.json",
       "bytes": 26457,
       "sha256": "9a29d7a17bf0a02e263a431b9686151cbdc73ac92f597e6701d4b5cadd5afe7c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2250,7 +1993,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/warm_extension_environment.json",
       "bytes": 2733,
       "sha256": "a66241838ca20dd23f5a6c0706062fa649c9d3f0391185a81f1d298981c76af6",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2259,7 +2001,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/warm_extension_plan.json",
       "bytes": 328,
       "sha256": "69e016dd73ffe264ee759edc4562c24f8e5464fa7c7c2c34a4ada9b250610a65",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2268,7 +2009,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/warm_reliability_extension.json",
       "bytes": 6196,
       "sha256": "f55cce5c9b16785cacc7a93d56cffe538e536e47551e06d9ab63aa39e697c249",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2277,7 +2017,6 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/workload.json",
       "bytes": 351,
       "sha256": "ce055384b99b1936c01645c77041966a66ba09f2587ab7a89d9fc656a0b2daa3",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2286,7 +2025,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/additional_sources.json",
       "bytes": 433,
       "sha256": "080055ef78a345dd0b59c9439d8a62d5a550c4129eaac5d42d884506bf25afc0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2295,7 +2033,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/delivery_manifest.json",
       "bytes": 6322,
       "sha256": "2147e9eb00709c4185f0a12007d5c064cad6829ce29bdd7eb6d86901ef207f3e",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2304,7 +2041,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/delivery_verification.json",
       "bytes": 645,
       "sha256": "980de4a3837e175060e31ff9812cc23c979e9e0ececec539e52c28a4c06c5f64",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2313,7 +2049,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/environment.json",
       "bytes": 2636,
       "sha256": "6c8b74252ebd9d605223aeff1c497d62ded7304d2434df172b0683d87fc2a217",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2322,7 +2057,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/environment_sweep2.json",
       "bytes": 2637,
       "sha256": "442dc3c8e015e810107f5bdd21ef1d181dd04639cd99c930f2b85240a015c1b7",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2331,7 +2065,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/grid_raw.json",
       "bytes": 83806,
       "sha256": "53fd45ac4e156fc682ec6d61d225b51dacd16d8615d4b60938dd5718b2dd730c",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2340,7 +2073,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/grid_raw_sweep2.json",
       "bytes": 83800,
       "sha256": "1f270c38bb3df43ad1a64bf57cbdf801dab32c7bd2b6713c01b7d44bb3b8be44",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2349,7 +2081,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/grid_summary.csv",
       "bytes": 12730,
       "sha256": "84f7481b1cf6f1ecd6ca556c7bbc04f2b8cbb8ea718a80ed8a547b451f1435dc",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2358,7 +2089,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/grid_summary.json",
       "bytes": 38829,
       "sha256": "80c433881d0f3943a16b2f7b361fd517050d05d463d198313affff80fdb69423",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2367,7 +2097,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/group_features.npz",
       "bytes": 331758,
       "sha256": "22e56c2492146fc66e0508a7e9b3ae5d3c46658aa25fda3b11cfc2062ce25600",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2376,7 +2105,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/integrity_verification.json",
       "bytes": 147,
       "sha256": "b7d1dfc6890d1505059ba96e06b48bcfc7092f53d1237a9e813ea81facb7282d",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2385,7 +2113,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/mechanism_and_routing.json",
       "bytes": 3381,
       "sha256": "881494e569fd6cf7c8913ba105dea69342fe82e487941e5bef6ed82c140b8525",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2394,7 +2121,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/profile_A.json",
       "bytes": 9712,
       "sha256": "d949e95cfbefb0678efb6b9abba16ea1d6e79ddadee64252d926b087baf1312b",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2403,7 +2129,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/profile_A_trace.json",
       "bytes": 530763,
       "sha256": "5397048320a304d2e1b01dfd0ea0a4103836498c013931f7495e85a10829e201",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2412,7 +2137,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/profile_B.json",
       "bytes": 8544,
       "sha256": "dd9e518485b6272174c3eb1fcbc90597733aa96ac04c222258c47e4d6cb42f02",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2421,7 +2145,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/profile_B_trace.json",
       "bytes": 324613,
       "sha256": "e0ad6f89725c8813eac2906377bea15f1c528a21e8830b542118375a919bb2e0",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2430,7 +2153,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/profile_summary.json",
       "bytes": 7855,
       "sha256": "c9e4dc7f3c6f94ffb04bbc83bb33c924bbc54a4507d6dc3dfa4bb509af4ca5c7",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2439,7 +2161,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/protected_inputs.json",
       "bytes": 1869,
       "sha256": "75c54ae1f56068610c16fc4763036251dd0fe9d37ce435b4e06064c769a04a65",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2448,7 +2169,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/protocol.json",
       "bytes": 1865,
       "sha256": "464bc3993597825e2e2db69753e3ab5a45aca1b37cc3b49df143b3895dcdbe69",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2457,7 +2177,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/protocol_sha.json",
       "bytes": 84,
       "sha256": "05552c3e871250651418672f153376cb48aed87ccd97ec2c63517500329148f7",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2466,7 +2185,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/quality_subgroups.json",
       "bytes": 14766,
       "sha256": "4706656bb54edaa05b533196386ce3cee2defc566ef5697762c06c4e692f4a41",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2475,7 +2193,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/resources_after_grid.json",
       "bytes": 221,
       "sha256": "b7995d55bef2e29ff70e4d0de01ed7e874a8cddf813b7297d0020ab8ba381db5",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2484,7 +2201,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/resources_after_grid_sweep2.json",
       "bytes": 217,
       "sha256": "eea60039ce7e3b0366dac7be4e821993a683504f2bb72fa3fa4bea2079c2ae23",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2493,7 +2209,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/resources_final.json",
       "bytes": 218,
       "sha256": "cb31e72f3eb109576b22becc3c017ec5226e2a117c2d582892a607b41ca5d288",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2502,7 +2217,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/timing_reliability_amendment.json",
       "bytes": 341,
       "sha256": "3f4ce820f42814259ca7b6e85b398be70bb42dd95975334f6da4a2bde416a8e8",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2511,7 +2225,6 @@
       "original_location": "F:/MINER_Final_Inference_Study_20261107/workload.json",
       "bytes": 843,
       "sha256": "909b5faaf58d7fb0a0df3e116acbf52f038213bb49c71ca8fa576f2ccbcf6e23",
-      "hash_basis": "read during consolidation",
       "role": "diagnostic inputs, cached predictions, protocol, or workload evidence"
     },
     {
@@ -2520,8 +2233,7 @@
       "original_location": "F:/MINER_Inference_Benchmark_20261026/analysis_code/inference_bench_common.py",
       "bytes": 7812,
       "sha256": "5d0b9bff05feec5b316e35548bf7592a552bdc86454e305ac63fdd0818b76998",
-      "hash_basis": "read during consolidation",
-      "role": "archived source-copy dependency; executable portable version is src/analysis/inference_bench_common.py"
+      "role": "Source file referenced by the benchmark protocol"
     },
     {
       "id": "fullbert_run/checkpoints/epoch1_verified_step1481_cb416567.pt.manifest.json",
@@ -2529,7 +2241,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/epoch1_verified_step1481_cb416567.pt.manifest.json",
       "bytes": 176,
       "sha256": "7d985c9e75f1e02377a075f68c1adbdf7420227625b5e51362ee3959545e1a66",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2538,7 +2249,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/epoch2_verified_step2962_19705617.pt.manifest.json",
       "bytes": 176,
       "sha256": "281c95035a54ece8385e8f61817fd5921ef71e150a9bbc5887db11a49b1bec34",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2547,7 +2257,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/epoch3_verified_step4443_0f5becb2.pt.manifest.json",
       "bytes": 176,
       "sha256": "b2d6a1a7e6b077c2ec340a8ca7773d9793b74fdf3f698ff011c933161db81bea",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2556,7 +2265,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/epoch4_verified_step5924_4d29014a.pt.manifest.json",
       "bytes": 176,
       "sha256": "0776dad7d42e3fee66b31238200da7d667bf7f795824713c986e87afa0a57266",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2565,7 +2273,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/epoch5_verified_step7405_9d758452.pt.manifest.json",
       "bytes": 176,
       "sha256": "32fcd3b9f83b5fe41d3d38265fa464981eb31c754d822777d417161eb84d5316",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2574,7 +2281,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/five_epochs_complete_step7405_26c6fb83.pt.manifest.json",
       "bytes": 181,
       "sha256": "b833d6e95e7df8dd74ef2bfbeee702e2502c2fce9174978fbf5556f2ac3d8299",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2583,7 +2289,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/initial_step0000_50dbd83f.pt.manifest.json",
       "bytes": 164,
       "sha256": "358606c1a788d6f0c2e9d17470dec2e8dc69e7896ede27bc51fb14bd3ae42dd5",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2592,7 +2297,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/training_steps.csv",
       "bytes": 866199,
       "sha256": "71891745072b6295f1e0b8c2f9881e0d122c910962a26e7d18044f130d51fc7d",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2601,7 +2305,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/events.jsonl",
       "bytes": 10616,
       "sha256": "1b0ca6d22869ad6cf086ceaee0b3b1c5bb4a48fbb45f0fea1a321500e5e3b5a8",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2610,7 +2313,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/checkpoints/epoch5_verified_step7405_efb73da4.pt.manifest.json",
       "bytes": 359,
       "sha256": "a24d6c441230e3dd8a35031730018f9e2474236e74a5b784f4837692bb8a873c",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2619,7 +2321,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/checkpoints/five_epochs_complete_step7405_b1fb82bc.pt.manifest.json",
       "bytes": 348,
       "sha256": "564d87bf4b67c989a418ac1305fbd6ccd5dea248bf352608c823015ff09ca166",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2628,7 +2329,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/training_steps.csv",
       "bytes": 866653,
       "sha256": "dbe3f97532b18ddb95bf37a26ff88e4ba2756085cf7e7f837522440b3505d4c7",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2637,7 +2337,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/events.jsonl",
       "bytes": 10648,
       "sha256": "c9624d072fe752d5908b134f3e0c3af5a1eb013caef138983100abc67dc1ed5d",
-      "hash_basis": "read during consolidation",
       "role": "forensic audit or recovery metadata"
     },
     {
@@ -2646,8 +2345,7 @@
       "original_location": "F:/MINER_Local_20261024/code/benchmark.py",
       "bytes": 3356,
       "sha256": "5c1473247a0a979c7cb593c81ae9f6c0d1e2a26f218be6444c82b7249094d883",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_sources/engine.py",
@@ -2655,8 +2353,7 @@
       "original_location": "F:/MINER_Local_20261024/code/engine.py",
       "bytes": 4907,
       "sha256": "7cbd04b996a69538f63af2691283404954af2be520f8553a6e92ae39e232738b",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_sources/miner.py",
@@ -2664,8 +2361,7 @@
       "original_location": "F:/MINER_Local_20261024/code/miner.py",
       "bytes": 4516,
       "sha256": "9ec494ebe287f494703a5816086d20c8c247203d38aeb7d3135e7a6f0e0ac26b",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_sources/monitor.py",
@@ -2673,8 +2369,7 @@
       "original_location": "F:/MINER_Local_20261024/code/monitor.py",
       "bytes": 3977,
       "sha256": "77aa36a5be813b6da2ed7fbfc27f146538aa67a1574866c47f8f85714637b02c",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_sources/operations.py",
@@ -2682,8 +2377,7 @@
       "original_location": "F:/MINER_Local_20261024/code/operations.py",
       "bytes": 7741,
       "sha256": "54e9b792590cbb413659c9aaa7afa6840b25dad8191a987ec4806f7808378c71",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_sources/recovery.py",
@@ -2691,8 +2385,7 @@
       "original_location": "F:/MINER_Local_20261024/code/recovery.py",
       "bytes": 16279,
       "sha256": "e637f1881f010b7e00bb93c9e0058bb4c61f740d7fb4cdccd78d773d564d1069",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_sources/validation.py",
@@ -2700,8 +2393,7 @@
       "original_location": "F:/MINER_Local_20261024/code/validation.py",
       "bytes": 2869,
       "sha256": "da1c63d8b02fc226865be1122938df5d6e833713b4e739fa5c6ff3db01d82fce",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_sources/worker.py",
@@ -2709,8 +2401,7 @@
       "original_location": "F:/MINER_Local_20261024/code/worker.py",
       "bytes": 13717,
       "sha256": "2d0366de281cfc9a575cf728d8ec6a30d9a7018a625006635b6553fc47ce21c2",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/checkpoint_admin.py",
@@ -2718,8 +2409,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/checkpoint_admin.py",
       "bytes": 782,
       "sha256": "1c71716d3d68e36d54589477010a92218dbbc6fdf96a6962fa4601b110b05b75",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/checkpoint_store.py",
@@ -2727,8 +2417,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/checkpoint_store.py",
       "bytes": 12344,
       "sha256": "8782abf40e72fe8b8f6dc15246a316ad285198d9d198fd725997e85d821ccd96",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/engine.py",
@@ -2736,8 +2425,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/engine.py",
       "bytes": 5064,
       "sha256": "afdafd14c5f6f324d0a9830bc134ffc2e7e0e85cc91a0d731ac4e1bb37161504",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/miner.py",
@@ -2745,8 +2433,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/miner.py",
       "bytes": 4059,
       "sha256": "3a306933ffbec65de3f1890324f268ae5e32b8f55e4d1af0cf030a0342d48de4",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/monitor.py",
@@ -2754,8 +2441,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/monitor.py",
       "bytes": 3977,
       "sha256": "77aa36a5be813b6da2ed7fbfc27f146538aa67a1574866c47f8f85714637b02c",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/operations.py",
@@ -2763,8 +2449,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/operations.py",
       "bytes": 7741,
       "sha256": "54e9b792590cbb413659c9aaa7afa6840b25dad8191a987ec4806f7808378c71",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/recovery.py",
@@ -2772,8 +2457,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/recovery.py",
       "bytes": 16023,
       "sha256": "4fee5187bff06d7195eea9c4b4958fa590f87b45dc0cb6fb2988a4b6697b582f",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/validation.py",
@@ -2781,8 +2465,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/validation.py",
       "bytes": 2759,
       "sha256": "0a5bf421fc1dbb72fc89e1ca9fe23529805caa7ed2c19094cbc254a74a47ac84",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "simplified_sources/worker.py",
@@ -2790,8 +2473,7 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/code/worker.py",
       "bytes": 15396,
       "sha256": "13351915be3e53b06150da5376487daf687025abf91b077b1fae83fa7210eb5e",
-      "hash_basis": "read during consolidation",
-      "role": "unmodified source snapshot for historical forensic byte hashes; not executed by portable code"
+      "role": "Source snapshot referenced by checkpoint fingerprints"
     },
     {
       "id": "fullbert_run/steps.jsonl",
@@ -2799,7 +2481,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/steps.jsonl",
       "bytes": 118196743,
       "sha256": "99a82e38c348522df740f94732d956c815e95dab590316a112378e99773308af",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     },
     {
@@ -2808,7 +2489,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/monitor.jsonl",
       "bytes": 1829251,
       "sha256": "1a253fb155aa22ab49cd5b78520f6d04d35fe69d4dc514f28bb05ba9d4225814",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     },
     {
@@ -2817,7 +2497,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/config.sha.json",
       "bytes": 87,
       "sha256": "d3f91596e558d14413a792bc304372221b1c3a8af4a94ad71719851998e91b12",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     },
     {
@@ -2826,7 +2505,6 @@
       "original_location": "F:/MINER_Local_20261024/runs/run-20261024-225216-235f2d/checkpoints/latest.json",
       "bytes": 1442,
       "sha256": "820f9073322486ceabbad0448807f064f8964b2b90108c59e51a41cd954037df",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     },
     {
@@ -2835,7 +2513,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/steps.jsonl",
       "bytes": 117552118,
       "sha256": "cf0f28fd14d97159dd68105a9331966759e0abaa49b70b62c3866beb1a5d1bf7",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     },
     {
@@ -2844,7 +2521,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/monitor.jsonl",
       "bytes": 5739685,
       "sha256": "88d5fb9e6fc84d75532525a332a2142117170947e5524d22301a657908296a43",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     },
     {
@@ -2853,7 +2529,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/config.sha.json",
       "bytes": 87,
       "sha256": "64844b03822c0fd55981903777f346e1859ac66b1d8b7aa66f866c8443987539",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     },
     {
@@ -2862,7 +2537,6 @@
       "original_location": "E:/MINER_Simplified_Local_20261025/runs/category-pooling-seed20261024/checkpoints/latest.json",
       "bytes": 1149,
       "sha256": "cc78de7acc3f067f410953395babc42b84de8f1b70f5d0880d19dc1e60782d37",
-      "hash_basis": "read during consolidation",
       "role": "forensic training audit input"
     }
   ]

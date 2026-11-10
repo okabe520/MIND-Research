@@ -1,13 +1,15 @@
-# Interest heads and ranking attribution
+# Head and Ranking-Signal Analysis
 
-Use internal validation and the Full-BERT trained vector cache. Audit/inference precede statistics. Freeze the signal protocol, then run attribution AB, summarize, coverage, shared followup/shared coverage, extra statistics. Median head cosine is conditional on H>1, n1959; head similarity alone is not proof of removable causal function.
+`src/analysis/signal_mechanisms.py` measures logit variance, attention differences, interest cosine and predictor gates. `miner_post_inference.py` encodes trained vectors and inspects fixed ranking-error cases. `miner_post_audit.py` and `miner_post_statistics.py` produce history/category diagnostics.
 
-**Source stages:** `analysis/miner_post_audit`, `analysis/miner_post_inference`, `analysis/miner_post_statistics`, `analysis/freeze_signal_protocol`, `analysis/run_signal_ab`, `analysis/summarize_signal`, `analysis/signal_full_coverage`, `analysis/signal_shared_followup`, `analysis/signal_coverage_shared`, `analysis/signal_extra_statistics`.
+```powershell
+python run.py replay analysis/freeze_signal_protocol
+python run.py replay analysis/run_signal_ab
+python run.py replay analysis/summarize_signal
+```
 
-**Plan command:** `python run.py replay analysis/miner_post_audit` (does not execute).
+`replay` prints commands; add `--execute` to run a stage.
 
-**Configuration:** [results/03_head_analysis/protocol.json](../../results/03_head_analysis/protocol.json).
+Settings/results: [results/03_head_analysis/protocol.json](../../results/03_head_analysis/protocol.json), [results/03_head_analysis/logit_summary.json](../../results/03_head_analysis/logit_summary.json), [results/03_head_analysis/ranking_summary.json](../../results/03_head_analysis/ranking_summary.json).
 
-**Evidence:** [results](../../results/03_head_analysis).
-
-**External assets:** `fullbert_run`, `frozen`, plus the dependency caches in the experiment manifest. See [reproduction instructions](../../docs/Reproducing.md).
+Stage dependencies: [Running the experiments](../../docs/Reproducing.md).

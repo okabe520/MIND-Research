@@ -4,6 +4,4 @@ outputs/
 __pycache__/
 *.pyc
 .cache/
-node_modules/
-figures/generated/
-figures/package-lock.json
+.ruff_cache/

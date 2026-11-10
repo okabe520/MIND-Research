@@ -1,13 +1,15 @@
-# Frozen-BERT Dynamic K and structural allocation
+# Frozen Features and Adaptive K
 
-Frozen raw CLS and three seeds20261023/24/25. `formal_train` executes its original pilot and matrix when explicitly authorized; it is NOT a safe import. Run frozen preparation, then formal_train, then `python run.py verify` for the reported internal metrics. Structural order: prepare_structural, train_structural, analyze_structural. Preserve the original full schedule because its selection/control dependencies matter. Primary structural comparison is reconstruction32 vs adaptive090; random reconstruction and bucket scheduling are not the original full-BERT model.
+`src/frozen/formal_core.py` implements fixed K and `floor(log2(H))` allocation, clamped to 1..32. `src/structural/` implements spectral allocation, stratified shuffles and random reconstruction. Dynamic K groups rows before attention; reconstruction forms the base bank before projecting to k slots.
 
-**Source stages:** `frozen/formal_train`, `structural/prepare_structural`, `structural/train_structural`, `structural/analyze_structural`.
+```powershell
+python run.py replay frozen/formal_train
+python run.py replay structural/prepare_structural
+python run.py replay structural/train_structural
+```
 
-**Plan command:** `python run.py replay frozen/formal_train` (does not execute).
+`replay` prints commands; add `--execute` to run a stage.
 
-**Configuration:** [results/02_dynamic_k/configuration.json](../../results/02_dynamic_k/configuration.json), [results/02_dynamic_k/selected_lr.json](../../results/02_dynamic_k/selected_lr.json), [results/02_dynamic_k/structural/configuration.json](../../results/02_dynamic_k/structural/configuration.json).
+Settings/results: [results/02_dynamic_k/configuration.json](../../results/02_dynamic_k/configuration.json), [results/02_dynamic_k/structural/configuration.json](../../results/02_dynamic_k/structural/configuration.json), [results/02_dynamic_k/summary.json](../../results/02_dynamic_k/summary.json), [results/02_dynamic_k/structural/analysis.json](../../results/02_dynamic_k/structural/analysis.json).
 
-**Evidence:** [results](../../results/02_dynamic_k).
-
-**External assets:** `frozen + structural`, `frozen`, plus the dependency caches in the experiment manifest. See [reproduction instructions](../../docs/Reproducing.md).
+Stage dependencies: [Running the experiments](../../docs/Reproducing.md).
