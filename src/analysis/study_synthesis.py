@@ -2,7 +2,6 @@
 
 from project_paths import resolve as _project_path
 import os
-import sys
 import json
 import csv
 import math
@@ -12,7 +11,6 @@ from pathlib import Path
 
 O = Path(os.environ.get("MINER_FINAL_STUDY_OUT", _project_path("assets/final_study")))
 os.environ["MINER_INFERENCE_BENCH_OUT"] = str(O)
-sys.path.insert(0, str(O))
 from final_study import *
 
 

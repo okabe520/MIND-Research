@@ -1,4 +1,4 @@
-"""Create a local training directory, input fingerprints and PowerShell startup script."""
+"""Create a local training directory and PowerShell startup script."""
 
 import argparse
 import json
@@ -59,7 +59,6 @@ def main():
         "source": names,
         "training_started": False,
         "training_environment": "Windows, Python 3.11, torch 2.5.1+cu121, CUDA BF16",
-        "strict_resume": "Resume requires the checkpoint source/environment fingerprints to match.",
     }
     if a.plan:
         print(json.dumps(plan, indent=2))
@@ -127,7 +126,6 @@ def main():
         + '\n$env:PYTHONDONTWRITEBYTECODE="1"',
     )
     (out / "Start-Training.ps1").write_text(ps, encoding="utf-8")
-    write(out / "preparation_receipt.json", plan)
     print(json.dumps(plan, indent=2))
 
 

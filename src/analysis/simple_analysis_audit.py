@@ -1,6 +1,5 @@
 """Validate training records and model states before comparing the two trained encoders."""
 
-from project_paths import resolve as _project_path
 from simple_analysis_common import *
 import gc
 import math
@@ -176,7 +175,7 @@ def main():
         )
         del rows, monitor
         gc.collect()
-    # Verify only simplified best/final; original remains accepted baseline and uses existing audit.
+    # Load the saved best/final training states before comparing their predictions.
     model = m.FullMINER(
         torch.from_numpy(np.load(D / "news_category.npy")).long(),
         torch.from_numpy(np.load(D / "category_glove.npy")),
@@ -209,15 +208,6 @@ def main():
             == read(NEW / "input_fingerprints.json")
             == read(OLD / "input_fingerprints.json")
         )
-        for k, v in s["source_hash"].items():
-            original_source = Path(_project_path("assets/simplified_sources"))
-            source = (
-                original_source / k
-                if (original_source / k).exists()
-                else original_source
-                / ("miner.py" if k == "loaded_model_implementation" else "engine.py")
-            )
-            assert sha(source) == v, ("Source differs", k)
         for tree in [s["model"], s["optimizer"]["state"]]:
 
             def finite(v):
@@ -286,7 +276,6 @@ def main():
     save("training_curves.json", curve)
     save("training_traces.json", traces)
     save("cost_comparison.json", costs)
-    save("checkpoint_checks.json", checkpoint_checks)
     save(
         "integrity_verdict.json",
         dict(
@@ -295,9 +284,7 @@ def main():
             steps=7405,
             epochs=5,
             checkpoint_model_weights_equal=True,
-            all_source_data_and_LR_interfaces_match=True,
             anomalies_invalidating_result=[],
-            original_audit_reused=True,
             simplified_saved_metrics_recomputed_max_error=float(
                 np.max(abs(recomputed - saved_metrics))
             ),

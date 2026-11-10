@@ -43,13 +43,13 @@ CUDA training uses the `cu121` wheel index instead of `cpu`. Training settings: 
 
 ## Data and Checkpoints
 
-MIND-small, BERT/GloVe weights, trained models and prediction caches are external. Set `MINER_ASSET_ROOT` to the asset directory; the default is `assets/`. [Asset instructions](checkpoints/README.md) list the files required for inference and their SHA256 identities.
+MIND-small, BERT/GloVe weights, trained models and prediction caches are external. Set `MINER_ASSET_ROOT` to the asset directory; the default is `assets/`. [Asset instructions](checkpoints/README.md) list the files required for inference and their locations.
 
 ```powershell
 python run.py evaluate --device cpu --limit 8
 python run.py compare --device cpu --limit 8
 ```
 
-These commands require the Full-BERT checkpoint and its trained news-vector cache. Scores and metrics are saved in `outputs/evaluation/`; remove `--limit` for complete internal validation. Frozen CLS and trained Full-BERT vectors are distinct inputs. Training resume requires matching checkpoint source/configuration/environment fingerprints; inference loads the model tensors independently.
+These commands require the Full-BERT checkpoint and its trained news-vector cache. Scores and metrics are saved in `outputs/evaluation/`; remove `--limit` for complete internal validation. Frozen CLS and trained Full-BERT vectors are distinct inputs. Use the local training script with `-Resume` to continue an interrupted run.
 
 Implementation sources: [Code Provenance](docs/Code_Provenance.md).
