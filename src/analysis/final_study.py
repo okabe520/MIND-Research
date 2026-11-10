@@ -6,7 +6,6 @@ import sys
 import json
 import time
 import hashlib
-import shutil
 import gc
 import itertools
 import subprocess
@@ -17,6 +16,7 @@ os.environ["MINER_INFERENCE_BENCH_OUT"] = str(OUT)
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 sys.path.insert(0, _project_path("code/analysis"))
 from inference_bench_common import *
+from inference_bench_common import AUDIT, RUN
 
 torch.set_num_threads(1)
 torch.backends.cuda.matmul.allow_tf32 = False
@@ -79,7 +79,18 @@ def init():
     )
     save("protocol.json", p)
     save("protocol_sha.json", {"sha256": sha(OUT / "protocol.json")})
-    protected = read(OLDOUT / "protected_inputs.json")
+    best = read(RUN / "best.json")
+    protected = {
+        str(path): sha(path)
+        for path in [
+            RUN / "best.json",
+            RUN / "checkpoints" / best["file"],
+            AUDIT / "best_news_vectors.npy",
+            D / "full_data.json",
+            D / "news_category.npy",
+            D / "category_glove.npy",
+        ]
+    }
     protected.update(
         {
             str(OLDOUT / n): sha(OLDOUT / n)
@@ -92,10 +103,6 @@ def init():
         }
     )
     save("protected_inputs.json", protected)
-    shutil.copy2(__file__, OUT / "final_study.py")
-    shutil.copy2(
-        OLDOUT / "analysis_code/inference_bench_common.py", OUT / "inference_bench_common.py"
-    )
     print("PROTOCOL_FROZEN", flush=True)
 
 
@@ -449,16 +456,6 @@ def verify():
     after = {p: sha(p) for p in before}
     assert before == after
     assert read(OUT / "protocol_sha.json")["sha256"] == sha(OUT / "protocol.json")
-    save(
-        "integrity_verification.json",
-        dict(
-            protected_files=len(before),
-            all_SHA256_unchanged=True,
-            protocol_unchanged=True,
-            no_training=True,
-            no_BERT_inference=True,
-        ),
-    )
 
 
 if __name__ == "__main__":

@@ -512,7 +512,7 @@ class RecoveryTrainer:
         return record
 
     def restore(self, directory):
-        """Restore a validated complete state with matching protocol and fingerprints."""
+        """Resume the model, optimizer, schedule, sampling stream and random generators."""
         state, record = load_validated(directory)
         assert state["protocol"] == PROTOCOL and state["input_fingerprints"] == self.fingerprint
         assert state["source_hash"] == self.source_hash

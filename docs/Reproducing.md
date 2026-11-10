@@ -16,7 +16,7 @@ powershell -ExecutionPolicy Bypass -File outputs/fullbert/Start-Training.ps1 -Py
 
 Use `--model simplified` and a separate output directory for independent category-pooling training. The setup command writes the configuration and startup script without starting the worker. `--plan` lists its inputs without creating files.
 
-The worker uses Windows, Torch 2.5.1+cu121 and BF16-capable CUDA. It checks AC power, available GPU/RAM/disk space and checkpoint integrity. [Training policy](../configs/training_policy.json) sets the wall-clock budget. New runs require a new output directory. Resume checks stored source, configuration and environment fingerprints; model-weight loading for inference does not resume optimizer or sampling state.
+The worker uses Windows, Torch 2.5.1+cu121 and BF16-capable CUDA. It requires AC power and sufficient GPU, RAM and disk space. [Training policy](../configs/training_policy.json) sets the wall-clock budget. New runs require a new output directory. Use `-Resume` with the same local run directory to continue training. Evaluation loads model weights without restoring the optimizer or sampling position.
 
 ## Analysis Stages
 
@@ -37,7 +37,7 @@ Frozen and structural training also require `--allow-long-run`. Their modules in
 
 The workload grid uses `MINER_STUDY_SWEEP=1`, then `2` for a complete reverse-order sweep. Both sweeps are included in the stored summaries.
 
-Analysis output settings are `MINER_SIGNAL_OUT`, `MINER_SHRINK_OUT`, `MINER_SIMPLE_ANALYSIS_OUT`, `MINER_INFERENCE_BENCH_OUT`, `MINER_FINAL_STUDY_OUT`, `STRUCTURAL_ROOT` and `MINER_FORMAL_ROOT`. Some diagnostic stages use the default asset alias directly. Start freeze/init stages in a fresh output directory; completed protocols and results are not overwritten. Original source snapshots referenced by checkpoint byte hashes are external assets.
+Analysis output settings are `MINER_SIGNAL_OUT`, `MINER_SHRINK_OUT`, `MINER_SIMPLE_ANALYSIS_OUT`, `MINER_INFERENCE_BENCH_OUT`, `MINER_FINAL_STUDY_OUT`, `STRUCTURAL_ROOT` and `MINER_FORMAL_ROOT`. Some diagnostic stages use the default asset alias directly. Start freeze/init stages in a fresh output directory; completed protocols and results are not overwritten.
 
 ## Evaluation
 

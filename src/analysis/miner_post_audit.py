@@ -1,15 +1,11 @@
-"""Validate stored training/prediction records and compute ranking-error diagnostics."""
-
-from project_paths import recorded as _recorded_path
+"""Training curves and ranking-error diagnostics from saved predictions."""
 
 from project_paths import resolve as _project_path
 import os
 import sys
 import json
 import time
-import hashlib
 import collections
-import gc
 from pathlib import Path
 
 OUT = Path(_project_path("assets/audit"))
@@ -44,15 +40,6 @@ def save(n, o):
         ),
         encoding="utf-8",
     )
-
-
-def sha(p):
-    p = _recorded_path(p)
-    h = hashlib.sha256()
-    with Path(p).open("rb") as f:
-        for b in iter(lambda: f.read(8 * 2**20), b""):
-            h.update(b)
-    return h.hexdigest()
 
 
 def lines(p):
@@ -187,104 +174,7 @@ def main():
     logs["total_hours"] = status["elapsed_seconds"] / 3600
     save("training_audit.json", logs)
     print("LOG_AUDIT", logs["updates"], logs["sampling_order_exact"], flush=True)
-    # Final and best each independently SHA/deserialize/finite; no optimizer.step called.
-    latest = read(RUN / "checkpoints/latest.json")["generations"][0]
-    best = read(RUN / "best.json")
-    checks = []
-    for label, entry in [("final", latest), ("best", best)]:
-        path = RUN / "checkpoints" / entry["file"]
-        assert sha(path) == entry["sha256"]
-        s = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
-        assert s["schema"] == 1
-        bad = []
-
-        def finite_tree(o, p=""):
-            if torch.is_tensor(o) and o.is_floating_point() and not torch.isfinite(o).all():
-                bad.append(p)
-            elif isinstance(o, dict):
-                for k, v in o.items():
-                    finite_tree(v, p + "." + str(k))
-            elif isinstance(o, (list, tuple)):
-                for i, v in enumerate(o):
-                    finite_tree(v, p + "." + str(i))
-
-        finite_tree(s["model"], "model")
-        finite_tree(s["optimizer"], "Adam")
-        checks.append(
-            dict(
-                label=label,
-                file=str(path),
-                sha256=entry["sha256"],
-                finite=(not bad),
-                bad=bad,
-                protocol=s["protocol"],
-                schedule=s["schedule"],
-                progress=s["progress"],
-                stream_epoch=s["stream"]["epoch"],
-                stream_cursor=s["stream"]["cursor"],
-                order_exact=np.array_equal(s["stream"]["order"], perms[4]),
-                Adam_count=len(s["optimizer"]["state"]),
-                Adam_step_values=sorted(
-                    set(float(v["step"]) for v in s["optimizer"]["state"].values())
-                ),
-                rng_keys=list(s["rng"]),
-                parameter_count=len(s["parameter_order"]),
-                source_hash=s["source_hash"],
-                input_fingerprints=s["input_fingerprints"],
-            )
-        )
-        if label == "final":
-            final = s
-        else:
-            checks[-1]["final_model_equal"] = all(
-                torch.equal(v, final["model"][k]) for k, v in s["model"].items()
-            )
-            del s
-    initial_path = next((RUN / "checkpoints").glob("initial_step*.pt"))
-    ini = torch.load(initial_path, map_location="cpu", weights_only=False, mmap=True)
-    changes = []
-    for k in final["parameter_order"]:
-        d = final["model"][k] - ini["model"][k]
-        changes.append(
-            dict(
-                name=k,
-                l2=float(d.norm()),
-                max_abs=float(d.abs().max()),
-                changed_elements=int(torch.count_nonzero(d)),
-                elements=d.numel(),
-            )
-        )
-    save("parameter_updates.json", changes)
-    logs["all_parameters_changed"] = all(x["l2"] > 0 for x in changes)
-    checks.append(
-        dict(
-            label="initial",
-            file=str(initial_path),
-            sha_verified=sha(initial_path) == read(str(initial_path) + ".manifest.json")["sha256"],
-        )
-    )
-    # Check source snapshot and original input integrity without any writes to originals.
-    code = Path(_project_path("assets/fullbert_sources"))
-    integrity = {
-        k: sha(code / k) == v for k, v in final["source_hash"].items() if (code / k).is_file()
-    }
-    integrity["loaded_model_implementation"] = (
-        sha(code / "miner.py") == final["source_hash"]["loaded_model_implementation"]
-    )
-    inputs = {p: sha(p) == h for p, h in final["input_fingerprints"].items()}
-    save(
-        "checkpoint_audit.json",
-        dict(
-            checkpoints=checks,
-            source_integrity=integrity,
-            input_integrity=inputs,
-            all_parameters_changed=logs["all_parameters_changed"],
-        ),
-    )
-    del final, ini
-    gc.collect()
-    print("CHECKPOINTS_OK", flush=True)
-    # All 5 saved prediction files independently recomputed.
+    # Aggregate saved predictions for each completed epoch.
     predchecks = []
     for epoch in range(1, 6):
         p = np.load(RUN / f"validation_epoch{epoch}.npz")

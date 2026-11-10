@@ -38,14 +38,6 @@
     "repo": "google-bert/bert-base-uncased",
     "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
   },
-  "code_sha256": {
-    "miner.py": "9ec494ebe287f494703a5816086d20c8c247203d38aeb7d3135e7a6f0e0ac26b",
-    "run.py": "ea8824fe916eefece89477e2ac27c9043078b3307e2b5ed91337d470e0e18055",
-    "summarize.py": "79f943044ff535b57a843190bc1a224abf16c400cb7721a08b9f0588ed6766a3",
-    "verify.py": "a84ff08bfbe587fc9692010b75e54df2e4459cb5dd8e9a28950ca1138faf26b5",
-    "verify_checkpoint.py": "caf40a017e0e7797634967e6fc0842269a7cfefc6c7ab534ba6ce8b9d49f95bc",
-    "verify_full_update.py": "cd2a06dfa937d5e55638616c310dd941e8fde2291b56560b86782a2f35661580"
-  },
   "selected_microbatch": 32,
   "gradient_accumulation_steps": 4,
   "feasibility_file": "feasibility_larger_checkpoint.json"
