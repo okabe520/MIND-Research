@@ -2,6 +2,11 @@
 
 from signal_common import *
 from collections import defaultdict
+import argparse
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--with-trajectory", action="store_true", help="Also select initial and epoch checkpoints for the optional cross-epoch diagnostic")
+args = parser.parse_args()
 
 O.mkdir(exist_ok=True)
 (O / "temp").mkdir(exist_ok=True)
@@ -24,16 +29,18 @@ picked = rr.choice(users, 500, replace=False)
 reference = [int(rr.choice(byuser[u])) for u in picked]
 allcand = sorted({c for i in selected for c in ev[i]["c"]})
 trajnews = sorted({x for i in trajectory for x in ev[i]["h"] + [ev[i]["c"][chosen[str(i)]]]})
-checkpoints = [
-    dict(epoch=0, manifest=str(next((R / "checkpoints").glob("initial_step0000*.manifest.json"))))
-]
-for e in range(1, 6):
-    checkpoints.append(
-        dict(
-            epoch=e,
-            manifest=str(next((R / "checkpoints").glob(f"epoch{e}_verified*.manifest.json"))),
+checkpoints = []
+if args.with_trajectory:
+    checkpoints = [
+        dict(epoch=0, manifest=str(next((R / "checkpoints").glob("initial_step0000*.manifest.json"))))
+    ]
+    for e in range(1, 6):
+        checkpoints.append(
+            dict(
+                epoch=e,
+                manifest=str(next((R / "checkpoints").glob(f"epoch{e}_verified*.manifest.json"))),
+            )
         )
-    )
 p = dict(
     frozen_before_new_result_computation=True,
     primary="nDCG10",

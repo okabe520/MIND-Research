@@ -134,7 +134,7 @@ python run.py evaluate --device cuda --out outputs/fullbert-evaluation
 
 `best.json` chooses the best internal-validation nDCG@10 epoch. `encode-news` registers the local run in `assets/run_paths.json` and generates `assets/audit/best_news_vectors.npy`. **Trained vectors and frozen CLS vectors are different inputs.** Evaluation writes `summary.json`, `scores.npz`, and `metrics.npz`. For a quick cached check, use `evaluate --device cpu --limit 8`; omit the limit for complete validation.
 
-Reference AUC/MRR/nDCG@5/nDCG@10: **0.677487 / 0.317101 / 0.345460 / 0.404907**. Independent training can differ. Preserve initial/epoch checkpoints until section 8's trajectory analysis is finished.
+Reference AUC/MRR/nDCG@5/nDCG@10: **0.677487 / 0.317101 / 0.345460 / 0.404907**. Independent training can differ. Keep the selected model and a final resumable checkpoint for evaluation and the optional Step 15.
 
 ## 6. Frozen-BERT Dynamic K
 
@@ -159,26 +159,21 @@ python run.py replay structural/analyze_structural --execute
 
 Results: `assets/structural/{allocation_record.json,analysis.json,comparison_matrix.csv}` and run outputs. Compare original/reconstruction architectures and fixed/adaptive/shuffled allocation separately, using `results/02_dynamic_k/structural/` as reference. This is a spectral/random-reconstruction study, not a faithful AirRec reproduction.
 
-## 8. Head, ranking-signal, and error analysis
+## 8. Final-model interest and ranking-signal analysis
 
-Prerequisite: completed Full-BERT run, initial/epoch checkpoints and predictions, and section 5's trained-vector cache. Inference stages use CUDA; statistics use CPU.
+Prerequisite: completed Full-BERT run, its selected checkpoint and predictions, and section 5's trained-vector cache. Initial and intermediate-epoch checkpoints are not required for this final-model analysis. Inference stages use CUDA; statistics use CPU.
 
 ```powershell
-python run.py replay analysis/miner_post_audit --execute
 python run.py replay analysis/miner_post_inference --execute
-python run.py replay analysis/miner_post_statistics --execute
-python run.py replay analysis/miner_post_residual --execute
 python run.py replay analysis/freeze_signal_protocol --execute
 python run.py replay analysis/run_signal_ab --execute
-python run.py replay analysis/signal_trajectory --execute
 python run.py replay analysis/summarize_signal --execute
 python run.py replay analysis/signal_shared_followup --execute
-python run.py replay analysis/signal_extra_statistics --execute
 python run.py replay analysis/signal_full_coverage --execute
 python run.py replay analysis/signal_coverage_shared --execute
 ```
 
-Error diagnostics go to `assets/audit/`. Main signal results are `assets/signal/{ranking_summary.json,logit_summary.json,trajectory_summary.json,coverage_summary.json,coverage_shared_summary.json}` plus score arrays. Compare with `results/03_head_analysis/`: examine interest redundancy, shared content versus head-specific effects, and paired score interventions. The optional frozen/full comparison is unavailable until section 6 is run; it does not block the other analyses.
+Checkpoint-vector checks go to `assets/audit/`. Final-model signal results are `assets/signal/{ranking_summary.json,logit_summary.json,coverage_summary.json,coverage_shared_summary.json}` plus score arrays. Compare with `results/03_head_analysis/`: examine interest redundancy, shared content versus head-specific effects, and paired score interventions.
 
 ## 9. Independently trained simplified model
 
@@ -241,15 +236,9 @@ python run.py replay analysis/shrink_baselines_minority --execute
 
 Results: `assets/shrinkage/{selection.json,main_summary.json,normalization_comparison.json,empty_baselines.json,minority_interest.json}`. Reference empty-only fallback nDCG@10 **0.406622** versus **0.404907**, affecting 772 empty histories. Broad blending can hurt longer histories. Selection/evaluation on the same internal validation is exploratory.
 
-## 13. Training curves
+## 13. Compare with the report
 
-For CPU analysis of the completed Full-BERT logs/epoch predictions:
-
-```powershell
-python run.py convergence --out outputs/convergence
-```
-
-Outputs: `summary.json`, `epochs.csv`, `training_curves.png`, `validation_curves.png`. Inspect loss, learning rate and validation trends; this command does not train.
+Use `results/01_fullbert/` through `results/07_empty_history/` as original references, keeping new outputs in the locations above. Compare the same data split, full candidate sets, scoring methods, and timing scope. Figure 4 uses final-model `logit_summary.json`; Figures 5 and 8 use model/scoring comparisons; Figures 6-7 use workload and pipeline timing summaries. Original-paper/community scores are cited references, not extra models to train. These commands regenerate the underlying numerical data; recreating the exact document artwork is separate.
 
 ## 14. Completion and troubleshooting
 
@@ -258,11 +247,10 @@ Outputs: `summary.json`, `epochs.csv`, `training_curves.png`, `validation_curves
 | [ ] Data preparation | `assets/preparation.json`; all arrays in section 4 |
 | [ ] Full-BERT | `outputs/fullbert-evaluation/summary.json` |
 | [ ] Dynamic K / structural allocation | `assets/frozen/summary.json`; `assets/structural/analysis.json` |
-| [ ] Head/signal analysis | `assets/signal/trajectory_summary.json`, `coverage_shared_summary.json` |
+| [ ] Head/signal analysis | `assets/signal/logit_summary.json`, `coverage_shared_summary.json` |
 | [ ] Independent simplified model | `assets/simplification/main_results.json` |
 | [ ] Fixed scoring / efficiency | `outputs/scoring-comparison/summary.json`; `assets/final_study/grid_summary.json` |
 | [ ] Empty fallback | `assets/shrinkage/main_summary.json` |
-| [ ] Training curves | `outputs/convergence/summary.json` |
 
 Use full original candidate sets and impression-macro AUC, all-positive MRR, nDCG@5/@10. The original Full-BERT argsort and frozen/structural tie-expectation conventions are retained. Report actual metrics and broad comparisons rather than demanding identical decimals or timings.
 
@@ -273,3 +261,20 @@ Use full original candidate sets and impression-macro AUC, all-positive MRR, nDC
 - **Different checkpoint/cache:** use a fresh analysis directory and regenerate trained vectors; do not substitute frozen CLS or another model's cache.
 
 The complete operational path is above. [Asset Dependencies](docs/Asset_Dependencies.md) lists producers/consumers; [Reproduction Matrix](docs/Reproduction_Matrix.md) maps experiments to commands, outputs, and reference results. [Code Provenance](docs/Code_Provenance.md) records implementation sources.
+
+## 15. Training Convergence Check: 500-Step Continuation
+
+This supplementary diagnostic is optional and is not needed for any preceding experiment. The original five-epoch loss had not clearly plateaued, motivating a check of whether a limited extension would materially change validation quality. Inspect the existing curves, then continue from the **final five-epoch checkpoint at update 7,405**, with its Adam and RNG state—not an earlier best-validation checkpoint.
+
+Prerequisite: the completed, registered Full-BERT run from Step 5, its final resumable checkpoint and epoch-5 predictions, and the prepared inputs. Outputs go to a separate `assets/continuation/` directory; the baseline remains unchanged.
+
+```powershell
+python run.py convergence --out outputs/convergence
+python run.py replay continuation/prepare --execute --allow-long-run
+python run.py replay continuation/continue_run --execute --allow-long-run
+python run.py replay continuation/analyze --execute
+```
+
+The existing experiment uses at most 500 additional updates, evaluates at 0/250/500, warms up 50 updates to 2e-6 then decays to 1e-6, and has a midpoint degradation stop and a one-hour machine budget. Use an idle CUDA GPU. It is not a required sixth epoch; reruns need a fresh continuation directory, and an interrupted continuation does not automatically restart.
+
+New results: `assets/continuation/{execution_summary.json,analysis_summary.json,metrics.csv}` plus curves/checkpoints. Original references: `results/08_continuation/`. The recorded final nDCG@10 was about **0.403303**, versus **0.404907** before continuation: this particular extension did not improve validation quality. It does not establish that five epochs universally suffice or that further training cannot help. Compare the new run's own before/after values; exact numerical agreement is unnecessary.

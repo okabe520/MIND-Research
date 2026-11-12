@@ -45,16 +45,6 @@
     "kind": "analysis"
   },
   {
-    "id": "analysis/miner_post_residual",
-    "file": "src/analysis/miner_post_residual.py",
-    "kind": "analysis"
-  },
-  {
-    "id": "analysis/miner_post_statistics",
-    "file": "src/analysis/miner_post_statistics.py",
-    "kind": "analysis"
-  },
-  {
     "id": "analysis/run_signal_ab",
     "file": "src/analysis/run_signal_ab.py",
     "kind": "analysis"
@@ -72,11 +62,6 @@
   {
     "id": "analysis/signal_coverage_shared",
     "file": "src/analysis/signal_coverage_shared.py",
-    "kind": "analysis"
-  },
-  {
-    "id": "analysis/signal_extra_statistics",
-    "file": "src/analysis/signal_extra_statistics.py",
     "kind": "analysis"
   },
   {
@@ -132,11 +117,6 @@
   {
     "id": "fullbert/worker",
     "file": "src/fullbert/worker.py",
-    "kind": "training"
-  },
-  {
-    "id": "fullbert_prepare/run",
-    "file": "src/fullbert_prepare/run.py",
     "kind": "training"
   },
   {

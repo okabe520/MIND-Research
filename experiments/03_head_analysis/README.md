@@ -1,6 +1,6 @@
 # Head and Ranking-Signal Analysis
 
-`src/analysis/signal_mechanisms.py` measures logit variance, attention differences, interest cosine and predictor gates. `miner_post_inference.py` encodes trained vectors and inspects fixed ranking-error cases. `miner_post_audit.py` and `miner_post_statistics.py` produce history/category diagnostics.
+`src/analysis/signal_mechanisms.py` measures logit variance, attention differences, interest cosine and predictor gates. `miner_post_inference.py` encodes trained vectors and inspects fixed ranking-error cases. `miner_post_audit.py` retains the metric helper used by checkpoint-vector checks. Final-model signal summaries do not require initial or intermediate epoch checkpoints.
 
 ```powershell
 python run.py replay analysis/freeze_signal_protocol

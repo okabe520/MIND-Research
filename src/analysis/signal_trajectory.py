@@ -7,6 +7,8 @@ from signal_mechanisms import describe, context_summary
 
 def main():
     p = read(O / "protocol.json")
+    if len(p.get("checkpoints", [])) != 6:
+        raise SystemExit("Optional trajectories require a fresh signal protocol created with --with-trajectory; final-model analyses do not need those checkpoints.")
     data = read(D / "full_data.json")
     events = data["events"]["validation"]
     cats = np.load(D / "news_category.npy")

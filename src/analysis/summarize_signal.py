@@ -188,7 +188,7 @@ def main():
     )
     save("logit_summary.json", bsummary)
     if not (O / "trajectory_rows.json").exists():
-        print("C_PENDING", flush=True)
+        print("FINAL_MODEL_SUMMARIES_DONE", flush=True)
         return
     tr = read(O / "trajectory_rows.json")
     ctx = read(O / "trajectory_context.json")

@@ -52,7 +52,14 @@ def main():
         q.add_argument("--execute", action="store_true")
         q.add_argument("--allow-long-run", action="store_true")
         q.add_argument("arguments", nargs="*")
-        v = q.parse_intermixed_args(a.args)
+        forwarded = []
+        wrapper_args = a.args
+        if "--" in wrapper_args:
+            split = wrapper_args.index("--")
+            forwarded = wrapper_args[split + 1:]
+            wrapper_args = wrapper_args[:split]
+        v = q.parse_intermixed_args(wrapper_args)
+        v.arguments.extend(forwarded)
         registry = json.loads((ROOT / "experiments/entrypoints.json").read_text())
         item = next((x for x in registry if x["id"] == v.entry), None)
         if not item:
