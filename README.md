@@ -278,3 +278,21 @@ python run.py replay continuation/analyze --execute
 The existing experiment uses at most 500 additional updates, evaluates at 0/250/500, warms up 50 updates to 2e-6 then decays to 1e-6, and has a midpoint degradation stop and a one-hour machine budget. Use an idle CUDA GPU. It is not a required sixth epoch; reruns need a fresh continuation directory, and an interrupted continuation does not automatically restart.
 
 New results: `assets/continuation/{execution_summary.json,analysis_summary.json,metrics.csv}` plus curves/checkpoints. Original references: `results/08_continuation/`. The recorded final nDCG@10 was about **0.403303**, versus **0.404907** before continuation: this particular extension did not improve validation quality. It does not establish that five epochs universally suffice or that further training cannot help. Compare the new run's own before/after values; exact numerical agreement is unnecessary.
+
+## Final Held-Out Test — November 15
+
+November 15 (MIND-small Dev) is separate from November 9–13 training and November 14 checkpoint selection. Its labels were previously evaluated in early Frozen-BERT experiments on October 24, 2026. This is an **external temporal evaluation, not an untouched blind test**.
+
+After preparing both ZIPs and registering the two selected runs (sections 4–7), run these commands in order on an idle CUDA GPU:
+
+```powershell
+python run.py external-test --stage freeze
+python run.py external-test --stage check
+python run.py external-test --stage evaluate
+```
+
+The four fixed configurations are Full-BERT weighted MINER, independently trained category pooling, and Full-BERT with category pooling or shared-content scoring. The command freezes checkpoint/input hashes and validation metrics, checks mappings and unlabeled inference, then encodes news with each checkpoint's trained BERT and evaluates every original candidate. It performs no training or tuning.
+
+Results: [external temporal comparison](docs/External_Temporal_Evaluation.md). Local `outputs/external_temporal_20191115/` contains `protocol.json`, `check.json`, candidate scores/labels/IDs/offsets (`scores.npz`), per-impression `metrics.npz`, `comparison.csv` including external-minus-validation deltas, and `summary.json` with paired user-cluster intervals. Existing results are preserved; completed evaluations refuse overwrites. `--out` selects another output directory for an independent reproduction.
+
+By default, validation columns use the recorded original selected checkpoints. For independently regenerated checkpoints, freeze with `--validation-json path/to/internal-validation.json`: a JSON object mapping `full`, `simplified`, `category`, and `shared` to their own four internal-validation metrics in AUC/MRR/nDCG@5/nDCG@10 order. Do not substitute external metrics or select checkpoints on November 15.

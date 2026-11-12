@@ -35,6 +35,7 @@ def main():
             "encode-news",
             "doctor",
             "convergence",
+            "external-test",
         ],
     )
     p.add_argument("args", nargs=argparse.REMAINDER)
@@ -109,6 +110,7 @@ def main():
         "encode-news": "encode_news.py",
         "doctor": "doctor.py",
         "convergence": "convergence.py",
+        "external-test": "external_test.py",
     }
     args = a.args
     if a.command == "compare":
