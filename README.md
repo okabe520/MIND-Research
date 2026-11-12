@@ -282,4 +282,4 @@ Use full original candidate sets and impression-macro AUC, all-positive MRR, nDC
 - **Existing bundle/protocol:** resume completed prerequisites, or choose a fresh asset root and new bundle directories for another complete run. Freeze/init commands refuse overwrites.
 - **Different checkpoint/cache:** use a fresh analysis directory and regenerate trained vectors; do not substitute frozen CLS or another model's cache.
 
-The complete operational path is above. [Asset Dependencies](docs/Asset_Dependencies.md) lists producers/consumers; [Reproduction Matrix](docs/Reproduction_Matrix.md) distinguishes executed checks from unexecuted full experiments. Stored-reference verification is not end-to-end reproduction. [Code Provenance](docs/Code_Provenance.md) records implementation sources.
+The complete operational path is above. [Asset Dependencies](docs/Asset_Dependencies.md) lists producers/consumers; [Reproduction Matrix](docs/Reproduction_Matrix.md) maps experiments to commands, outputs, and reference results. [Code Provenance](docs/Code_Provenance.md) records implementation sources.
