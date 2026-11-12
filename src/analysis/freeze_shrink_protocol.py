@@ -1,5 +1,6 @@
 """Fix population blending, empty-history and minority-category diagnostic settings."""
 
+from project_paths import best_predictions as _best_predictions
 from shrink_common import *
 
 O.mkdir(exist_ok=True)
@@ -117,7 +118,7 @@ p["input_fingerprints"] = {
         S / "protocol.json",
         S / "coverage_scores.npz",
         S / "coverage_shared.npz",
-        R / "validation_epoch5.npz",
+        _best_predictions(R),
         R / "best.json",
     ]
 }

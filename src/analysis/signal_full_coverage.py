@@ -1,5 +1,6 @@
 """Score uniform/category interventions and training-reference populations on validation."""
 
+from project_paths import best_predictions as _best_predictions
 from signal_common import *
 
 
@@ -40,7 +41,7 @@ def main():
     Z = torch.tanh(head.wh(V))
     Q = F.gelu(head.we(V))
     CAT = torch.from_numpy(cats).long().cuda()
-    orig = np.load(R / "validation_epoch5.npz")
+    orig = np.load(_best_predictions(R))
     off = orig["offsets"]
     allids = sorted({c for e in ev for c in e["c"]})
     N = len(ev)

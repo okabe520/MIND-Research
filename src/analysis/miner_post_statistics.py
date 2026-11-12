@@ -152,10 +152,13 @@ def main():
 
     data = read(_project_path("assets/frozen/full_data.json"))
     events = data["events"]["validation"]
-    current = np.load(_project_path("assets/fullbert_run/validation_epoch5.npz"))["metrics"]
+    from project_paths import best_predictions
+    current = np.load(best_predictions(Path(_project_path("assets/fullbert_run"))))["metrics"]
     frozen = []
     for seed in [20261023, 20261024, 20261025]:
         path = Path(_project_path("assets/frozen/runs")) / f"32_pair_s{seed}_validation.npz"
+        if not path.exists():
+            continue
         p = np.load(path)
         print("FROZEN_NPZ", seed, p.files, flush=True)
         scores = p["flat_scores"]
@@ -166,29 +169,32 @@ def main():
         )
         frozen.append(vals)
         print("FROZEN", seed, vals.mean(0), flush=True)
-    fm = np.mean(frozen, axis=0)
-    delta = current[:, 3] - fm[:, 3]
-    save(
-        "frozen_comparison.json",
-        dict(
-            full_metrics=current.mean(0),
-            frozen_per_seed=[f.mean(0) for f in frozen],
-            frozen_mean=fm.mean(0),
-            paired_ndcg10_difference=float(delta.mean()),
-            user_cluster_95CI=boot_delta(delta, [e["user"] for e in events]),
-            tie_handling=(
-                "All frozen scores rescored with current official argsort convention; "
-                "preexisting reported frozen tie-expectation metrics retained separately"
+    if frozen:
+        fm = np.mean(frozen, axis=0)
+        delta = current[:, 3] - fm[:, 3]
+        save(
+            "frozen_comparison.json",
+            dict(
+                full_metrics=current.mean(0),
+                frozen_per_seed=[f.mean(0) for f in frozen],
+                frozen_mean=fm.mean(0),
+                paired_ndcg10_difference=float(delta.mean()),
+                user_cluster_95CI=boot_delta(delta, [e["user"] for e in events]),
+                tie_handling=(
+                    "All frozen scores rescored with current official argsort convention; "
+                    "preexisting reported frozen tie-expectation metrics retained separately"
+                ),
+                protocol_confounders=[
+                    "BERT frozen vs tuned",
+                    "pair vs paper regularization",
+                    "learning_rate 2e-4 vs 2e-5",
+                    "early_stopping vs exactly five epochs",
+                    "three frozen seeds vs one full seed",
+                ],
             ),
-            protocol_confounders=[
-                "BERT frozen vs tuned",
-                "pair vs paper regularization",
-                "learning_rate 2e-4 vs 2e-5",
-                "early_stopping vs exactly five epochs",
-                "three frozen seeds vs one full seed",
-            ],
-        ),
-    )
+        )
+    else:
+        save("frozen_comparison.json", dict(available=False, reason="Run the optional frozen Dynamic K matrix for a frozen-versus-tuned comparison."))
     if not (O / "mechanism_rows.json").exists():
         print("MECHANISM_PENDING")
         return

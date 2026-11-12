@@ -1,5 +1,6 @@
 """Measure score margins, population effects and per-head attention on fixed samples."""
 
+from project_paths import best_predictions as _best_predictions
 from signal_common import *
 from signal_mechanisms import describe, context_summary
 
@@ -113,7 +114,7 @@ def main():
     del E
     torch.cuda.empty_cache()
     save("population_cost_estimate.json", cost)
-    original = np.load(R / "validation_epoch5.npz")
+    original = np.load(_best_predictions(R))
     off = original["offsets"]
     stored = original["scores"]
     variants = [

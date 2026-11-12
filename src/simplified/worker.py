@@ -44,11 +44,8 @@ from checkpoint_store import (
 def startup_check(verification):
     manifest = verify_manifest()
     assert Path(sys.executable).resolve() == PYTHON.resolve(), "Unexpected Python executable"
-    assert (
-        torch.__version__ == "2.5.1+cu121"
-        and torch.cuda.is_available()
-        and torch.cuda.is_bf16_supported()
-    )
+    if torch.__version__ != "2.5.1+cu121" or not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
+        raise RuntimeError("Training needs Torch 2.5.1+cu121 and an available BF16-capable NVIDIA GPU. Follow README section 2; CPU-only Torch cannot run this worker.")
     assert power_settings()["ac_online"] == 1, "Connect AC power before starting"
     for p, h in manifest["inputs"].items():
         if sha(p) != h:

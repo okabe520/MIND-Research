@@ -10,6 +10,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+def checked_run(cmd, **kwargs):
+    try:
+        return subprocess.run(cmd, **kwargs)
+    except subprocess.CalledProcessError as exc:
+        print(f"\nStage failed (exit {exc.returncode}): {subprocess.list2cmdline(cmd)}", file=sys.stderr)
+        print("The underlying error is shown above. Run python run.py doctor to inspect environment and asset readiness; README gives stage order.", file=sys.stderr)
+        raise SystemExit(exc.returncode) from None
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -23,6 +32,9 @@ def main():
             "replay",
             "assets",
             "training-bundle",
+            "encode-news",
+            "doctor",
+            "convergence",
         ],
     )
     p.add_argument("args", nargs=argparse.REMAINDER)
@@ -32,6 +44,8 @@ def main():
     env["PYTHONPATH"] = os.pathsep.join([str(ROOT / "src"), env.get("PYTHONPATH", "")])
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUTF8"] = "1"
+    for key, directory in {"HF_HOME": "huggingface", "CUDA_CACHE_PATH": "cuda", "MPLCONFIGDIR": "matplotlib"}.items():
+        env.setdefault(key, str(ROOT / ".cache" / directory))
     if a.command == "replay":
         q = argparse.ArgumentParser()
         q.add_argument("entry")
@@ -75,7 +89,7 @@ def main():
                 env["PYTHONPATH"],
             ]
         )
-        subprocess.run(cmd, env=env, check=True, cwd=ROOT)
+        checked_run(cmd, env=env, check=True, cwd=ROOT)
         return
     names = {
         "smoke": "smoke.py",
@@ -85,11 +99,14 @@ def main():
         "prepare": "prepare_data.py",
         "assets": "assets.py",
         "training-bundle": "prepare_training.py",
+        "encode-news": "encode_news.py",
+        "doctor": "doctor.py",
+        "convergence": "convergence.py",
     }
     args = a.args
     if a.command == "compare":
         args = ["--methods", "full,category,uniform,shared", *args]
-    subprocess.run(
+    checked_run(
         [sys.executable, str(ROOT / "tools" / names[a.command]), *args],
         env=env,
         check=True,

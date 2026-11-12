@@ -1,5 +1,6 @@
 """Inspect projection saturation and head residuals on fixed diagnostic cases."""
 
+from project_paths import best_predictions as _best_predictions
 from project_paths import resolve as _project_path
 import os
 import sys
@@ -84,7 +85,7 @@ def main():
         if k not in ["index", "H"]
     }
     stats["rank_fidelity"] = {}
-    p = np.load(R / "validation_epoch5.npz")
+    p = np.load(_best_predictions(R))
     mm = read(O / "mechanism_metrics.json")
     dm = np.array([np.array(r["actual"]) - p["metrics"][r["index"]] for r in mm])
     stats["rank_fidelity"] = dict(

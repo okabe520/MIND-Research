@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(_project_path("assets/frozen"))
-ROOT.mkdir(exist_ok=True)
+ROOT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "deps"))
 socket.setdefaulttimeout(60)
 
@@ -127,29 +127,37 @@ if not (ROOT / "category_glove.npy").exists():
         nc[i] = data["catids"][data["news"][n][1]]
     np.save(ROOT / "news_category.npy", nc)
     print("GloVe coverage", len(found), "/", len(wanted), flush=True)
-if not (ROOT / "bert_cls.npy").exists():
+if not (ROOT / "news_category.npy").exists():
+    nc = np.zeros(len(data["ids"]) + 1, dtype=np.int64)
+    for n, i in data["ids"].items():
+        nc[i] = data["catids"][data["news"][n][1]]
+    np.save(ROOT / "news_category.npy", nc)
+if os.environ.get("MINER_SKIP_FROZEN") != "1" and not (ROOT / "bert_cls.npy").exists():
     import torch
     from transformers import AutoTokenizer, AutoModel
 
     torch.set_num_threads(1)
-    assert torch.cuda.is_available()
+    device = os.environ.get("MINER_PREPARE_DEVICE", "cuda")
+    encoding_batch = int(os.environ.get("MINER_PREPARE_BATCH", "128"))
+    if device == "cuda":
+        assert torch.cuda.is_available(), "CUDA unavailable; use run.py prepare --device cpu or --skip-frozen"
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     tok = AutoTokenizer.from_pretrained(modeldir, local_files_only=True)
-    model = AutoModel.from_pretrained(modeldir, local_files_only=True).to("cuda").eval()
+    model = AutoModel.from_pretrained(modeldir, local_files_only=True).to(device).eval()
     names = sorted(data["ids"])
     emb = np.zeros((len(names) + 1, 768), dtype=np.float32)
     t = time.perf_counter()
     with torch.inference_mode():
-        for j in range(0, len(names), 128):
-            ns = names[j : j + 128]
+        for j in range(0, len(names), encoding_batch):
+            ns = names[j : j + encoding_batch]
             batch = tok(
                 [data["news"][n][0] for n in ns],
                 max_length=20,
                 truncation=True,
                 padding=True,
                 return_tensors="pt",
-            ).to("cuda")
+            ).to(device)
             out = model(**batch).last_hidden_state[:, 0, :].cpu().numpy()
             for i, n in enumerate(ns):
                 emb[data["ids"][n]] = out[i]
@@ -163,7 +171,9 @@ if not (ROOT / "bert_cls.npy").exists():
                     round(time.perf_counter() - t, 1),
                     flush=True,
                 )
-    np.save(ROOT / "bert_cls.npy", emb)
+    with (ROOT / "bert_cls.partial").open("wb") as f:
+        np.save(f, emb)
+    os.replace(ROOT / "bert_cls.partial", ROOT / "bert_cls.npy")
     (ROOT / "encoding.json").write_text(
         json.dumps(
             {
@@ -176,8 +186,9 @@ if not (ROOT / "bert_cls.npy").exists():
                 "encoding_seconds": time.perf_counter() - t,
                 "news": len(names),
                 "torch": torch.__version__,
-                "GPU": torch.cuda.get_device_name(),
-                "CUDA_peak_allocated_MB": torch.cuda.max_memory_allocated() / 2**20,
+                "GPU": torch.cuda.get_device_name() if device == "cuda" else None,
+                "device": device,
+                "CUDA_peak_allocated_MB": torch.cuda.max_memory_allocated() / 2**20 if device == "cuda" else None,
             },
             indent=2,
         )

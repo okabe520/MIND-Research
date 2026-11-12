@@ -19,7 +19,13 @@ def resolve(logical):
     if bits[0] == "outputs":
         return str(Path(os.environ.get("MINER_OUTPUT_ROOT", ROOT / "outputs")).joinpath(*bits[1:]))
     if bits[0] == "assets":
-        overrides = json.loads(os.environ.get("MINER_ASSET_OVERRIDES", "{}"))
+        base = Path(os.environ.get("MINER_ASSET_ROOT", ROOT / "assets"))
+        bindings = base / "run_paths.json"
+        overrides = json.loads(bindings.read_text(encoding="utf-8-sig")) if bindings.exists() else {}
+        overrides.update(json.loads(os.environ.get("MINER_ASSET_OVERRIDES", "{}")))
+        for alias, variable in {"signal": "MINER_SIGNAL_OUT", "simplification": "MINER_SIMPLE_ANALYSIS_OUT", "inference_benchmark": "MINER_INFERENCE_BENCH_OUT", "final_study": "MINER_FINAL_STUDY_OUT", "shrinkage": "MINER_SHRINK_OUT", "structural": "STRUCTURAL_ROOT"}.items():
+            if os.environ.get(variable):
+                overrides.setdefault(alias, os.environ[variable])
         if len(bits) > 1 and bits[1] in overrides:
             return str(Path(overrides[bits[1]]).joinpath(*bits[2:]))
         return str(Path(os.environ.get("MINER_ASSET_ROOT", ROOT / "assets")).joinpath(*bits[1:]))
@@ -43,3 +49,10 @@ def recorded(path):
         }
     rel = _recorded_index.get(value.lower())
     return Path(resolve("assets/" + rel)) if rel else Path(path)
+
+
+def best_predictions(run):
+    """Return predictions from the selected internal-validation epoch."""
+    run = Path(run)
+    epoch = json.loads((run / "best.json").read_text(encoding="utf-8-sig"))["epoch"]
+    return run / f"validation_epoch{epoch}.npz"

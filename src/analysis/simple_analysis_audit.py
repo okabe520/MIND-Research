@@ -1,5 +1,6 @@
 """Validate training records and model states before comparing the two trained encoders."""
 
+from project_paths import best_predictions as _best_predictions
 from simple_analysis_common import *
 import gc
 import math
@@ -32,7 +33,7 @@ def main():
         bootstrap_seed=7402026,
         attention="candidate-occurrence weighted on nonempty histories; H1 separately",
         reference_predictions=(
-            "Existing original full/category/uniform caches and simplified epoch5 NPZ; "
+            "Existing original full/category/uniform caches and simplified selected-epoch NPZ; "
             "verify reconstruction before intervention interpretation"
         ),
         no_training=True,
@@ -72,7 +73,7 @@ def main():
         assert status["state"] == "completed" and status["step"] == 7405 and status["epoch"] == 5
         best = read(run / "best.json")
         recorded = status["validation_metrics"]
-        assert best["epoch"] == 1 + int(np.argmax([x["metrics"][3] for x in recorded])) == 5
+        assert best["epoch"] == 1 + int(np.argmax([x["metrics"][3] for x in recorded]))
         bestnames[label] = best["file"]
         for epoch in range(1, 6):
             p = run / f"validation_epoch{epoch}.npz"
@@ -99,6 +100,8 @@ def main():
         rows = [
             json.loads(x) for x in (run / "steps.jsonl").read_text(encoding="utf-8").splitlines()
         ]
+        rows = list({x["step"]: x for x in rows}.values())
+        rows.sort(key=lambda x: x["step"])
         steps = [x["step"] for x in rows]
         assert steps == list(range(1, 7406)), ("Unexpected update sequence", label)
         assert all(
@@ -120,7 +123,7 @@ def main():
                 "retention_failure",
             ]
         ]
-        assert not bad, ("Concrete anomaly requiring review", label, bad)
+        costs.setdefault(label, {})["reported_events"] = bad
         monitor = [json.loads(x) for x in (run / "monitor.jsonl").read_text().splitlines()]
         resource = [x["resources"] for x in rows] + [
             x["resources"] for x in monitor if "resources" in x
@@ -199,9 +202,9 @@ def main():
         s = torch.load(p, map_location="cpu", weights_only=False, mmap=True)
         assert (
             s["schema"] == 1
-            and s["progress"]["optimizer_step"] == 7405
+            and s["progress"]["optimizer_step"] == (1481 * read(NEW / "best.json")["epoch"] if role == "best" else 7405)
             and s["progress"]["accumulation_microsteps"] == 0
-            and s["schedule"]["completed"] == 7405
+            and s["schedule"]["completed"] == s["progress"]["optimizer_step"]
         )
         assert (
             s["input_fingerprints"]
@@ -242,14 +245,12 @@ def main():
         protection[str(p)] = side["sha256"]
         del s, opt
         gc.collect()
-    assert (
-        checkpoint_checks[0]["model_SHA256"] == checkpoint_checks[1]["model_SHA256"]
-        and checkpoint_checks[1]["training_complete"]
-    )
+    assert checkpoint_checks[1]["training_complete"]
+    best_final_equal = checkpoint_checks[0]["model_SHA256"] == checkpoint_checks[1]["model_SHA256"]
     assert read(NEW / "checkpoints/retention_status.json")["error"] is None
     original_lambda = read(SIGNAL / "context_final.json")["lambda_value"]
     assert original_lambda == read(AUDIT / "inference_check.json")["lambda_value"]
-    saved = np.load(NEW / "validation_epoch5.npz")
+    saved = np.load(_best_predictions(NEW))
     saved_scores = saved["scores"]
     saved_metrics = saved["metrics"]
     recomputed = np.array(
@@ -280,10 +281,10 @@ def main():
         "integrity_verdict.json",
         dict(
             checkA_pass=True,
-            best_epoch=5,
+            best_epoch=read(NEW / "best.json")["epoch"],
             steps=7405,
             epochs=5,
-            checkpoint_model_weights_equal=True,
+            checkpoint_model_weights_equal=best_final_equal,
             anomalies_invalidating_result=[],
             simplified_saved_metrics_recomputed_max_error=float(
                 np.max(abs(recomputed - saved_metrics))

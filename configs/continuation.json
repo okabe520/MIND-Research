@@ -1,0 +1,27 @@
+{
+  "max_additional_updates": 500,
+  "base_optimizer_step": 7405,
+  "warmup_updates": 50,
+  "peak_lr": 2e-06,
+  "final_lr": 1e-06,
+  "evaluate_updates": [
+    0,
+    250,
+    500
+  ],
+  "machine_limit_seconds": 3600,
+  "training_soft_limit_seconds": 3300,
+  "save_interval": 125,
+  "negative_sampling_seed": 20261028,
+  "permutation_seed": 20261029,
+  "bootstrap_seed": 11112026,
+  "bootstrap_reps": 1500,
+  "practical_gain_threshold": 0.0005,
+  "gap_review_threshold": 0.002,
+  "early_degradation_threshold": -0.001,
+  "minimum_start_free_GPU_MiB": 3500,
+  "minimum_start_RAM_MiB": 3072,
+  "low_RAM_MiB": 1024,
+  "critical_RAM_MiB": 512,
+  "official_dev_labels": false
+}

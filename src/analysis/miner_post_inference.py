@@ -1,5 +1,6 @@
 """Encode trained news vectors and inspect attention on fixed internal-validation cases."""
 
+from project_paths import best_predictions as _best_predictions
 from project_paths import resolve as _project_path
 import os
 import sys
@@ -85,7 +86,7 @@ def main():
     Z = torch.tanh(head.wh(V))
     Q = F.gelu(head.we(V))
     VN = F.normalize(V, dim=-1)
-    pred = np.load(R / "validation_epoch5.npz")
+    pred = np.load(_best_predictions(R))
     saved = pred["scores"]
     off = pred["offsets"]
     rng = np.random.default_rng(10252026)

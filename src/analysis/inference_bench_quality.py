@@ -1,5 +1,6 @@
 """Check full-impression cached scores before comparing inference runtime."""
 
+from project_paths import best_predictions as _best_predictions
 from inference_bench_common import *
 
 
@@ -70,7 +71,7 @@ def main():
             cp,
             RUN / "best.json",
             RUN / "status.json",
-            RUN / "validation_epoch5.npz",
+            _best_predictions(RUN),
             AUDIT / "best_news_vectors.npy",
             D / "full_data.json",
             D / "news_category.npy",

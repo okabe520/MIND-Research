@@ -197,7 +197,7 @@ def main():
                 candidates=len(scores),
             )
         )
-        if epoch == 5:
+        if epoch == read(RUN / "best.json")["epoch"]:
             finalscores = scores.copy()
             finaloff = off.copy()
             finalmetrics = mm.copy()
@@ -329,7 +329,7 @@ def main():
                 ),
             ]
         )
-    frozen = read(BASE / "summary.json")
+    frozen = read(BASE / "summary.json") if (BASE / "summary.json").exists() else []
     comparison = []
     for f in frozen:
         if not f.get("pilot") and f["mode"] == "32":

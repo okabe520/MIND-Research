@@ -1,5 +1,6 @@
 """Separate learned encoder, category coefficient and pooling effects on validation."""
 
+from project_paths import best_predictions as _best_predictions
 from project_paths import resolve as _project_path
 from simple_analysis_common import *
 import gc
@@ -34,7 +35,7 @@ def main():
     cat = np.load(D / "news_category.npy")
     cv = np.load(D / "category_glove.npy")
     verdict = read(O / "integrity_verdict.json")
-    name = read(NEW / "status.json")["last_verified_checkpoint"]["file"]
+    name = read(NEW / "best.json")["file"]
     state = torch.load(
         NEW / "checkpoints" / name, map_location="cpu", weights_only=False, mmap=True
     )
@@ -77,7 +78,7 @@ def main():
     np.save(O / "simplified_news_vectors.npy", V.cpu().numpy())
     W = torch.from_numpy(np.load(AUDIT / "best_news_vectors.npy")).cuda()
     orig = np.load(SIGNAL / "coverage_scores.npz")
-    saved = np.load(NEW / "validation_epoch5.npz")
+    saved = np.load(_best_predictions(NEW))
     off = saved["offsets"]
     assert np.array_equal(off, orig["offsets"])
     variants = {

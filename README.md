@@ -1,55 +1,285 @@
 # MINER Research
 
-News recommendation experiments on MIND-small: Full-BERT MINER, adaptive interest counts, ranking-signal analysis and inference simplification.
+MIND-small news recommendation experiments: Full-BERT MINER, frozen-BERT Dynamic K, structural allocation, ranking-signal analysis, independent category pooling, inference efficiency, empty-history fallback, and training continuation. The experiments examine what multiple interests contribute and what can be simplified at inference.
 
-## Code and Results
+## 1. Requirements and reading order
 
-| Path | Contents |
-|---|---|
-| [src/fullbert](src/fullbert/) | BERT encoder, weighted MINER head, training and validation |
-| [src/frozen](src/frozen/), [src/structural](src/structural/) | Frozen-CLS Dynamic K and spectral allocation |
-| [src/simplified](src/simplified/) | Independently trained category-pooling model |
-| [src/analysis](src/analysis/) | Head diagnostics, scoring interventions and benchmarks |
-| [configs](configs/), [data](data/) | Training settings and MIND preparation |
-| [results](results/) | Metrics, allocation comparisons and timing measurements |
-| [checkpoints](checkpoints/) | External asset identities and loading instructions |
+**Supported training environment:** Windows, Python 3.11, PyTorch 2.5.1+cu121, NVIDIA CUDA with BF16 support, 6GB VRAM, approximately 16GB RAM. Connect AC power; leave at least 3.5GB GPU memory and 3GB RAM available before training. Allow **80GB free before each training job**, preferably 150-200GB for both models and analyses. Raw data/public resources need about 1.4GB; checkpoints dominate storage.
 
-## Setup
+CPU-only setup supports checks, preparation, and cached evaluation. Full-BERT/simplified training and the analysis/benchmark sequences below require CUDA. Recorded laptop times: Full-BERT **7.86h**, simplified **8.05h**, continuation **34.55min**. Other matrices run multiple smaller GPU jobs; durations vary.
 
-Python 3.11. Install the dependencies and a matching Torch build:
+Run commands **from the repository directory**, one at a time. Proceed only when the command returns without an error. Keep the same asset directory throughout. `results/` contains historical references; new outputs go into `assets/` or `outputs/`.
+
+```text
+Original ZIPs -> prepare -> training-bundle -> training -> encode-news -> evaluation/analysis
+                    |-> frozen Dynamic K
+                    |-> structural allocation
+```
+
+Follow sections 2-5 first. Frozen/structural studies are independent of Full-BERT training. Later sections state their additional prerequisites. No exact decimal or wall-clock match is required; preserve the task, split, candidate sets, and comparisons.
+
+## 2. Clone and install
+
+PowerShell example on F drive:
 
 ```powershell
+Set-Location F:\
+git clone https://github.com/okabe520/MINER-Research.git
+Set-Location F:\MINER-Research
+py -3.11 -m venv .venv
+Set-ExecutionPolicy -Scope Process Bypass
+.\.venv\Scripts\Activate.ps1
+$env:MINER_ASSET_ROOT = "$PWD\assets"
+$env:PIP_CACHE_DIR = "$PWD\.cache\pip"
+$env:HF_HOME = "$PWD\.cache\huggingface"
+$env:CUDA_CACHE_PATH = "$PWD\.cache\cuda"
+$env:MPLCONFIGDIR = "$PWD\.cache\matplotlib"
+$env:PYTHONDONTWRITEBYTECODE = '1'
+New-Item -ItemType Directory -Force "$PWD\.cache\temp" | Out-Null
+$env:TEMP = "$PWD\.cache\temp"
+$env:TMP = $env:TEMP
 python -m pip install -r requirements.txt
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+python -c "import sys,torch; print(sys.version); print(torch.__version__); print('CUDA:',torch.cuda.is_available()); print('BF16:',torch.cuda.is_bf16_supported())"
+```
+
+Expect Python 3.11, `2.5.1+cu121`, CUDA `True`, BF16 `True`. A compatible NVIDIA driver is required; the wheel supplies its CUDA runtime. [Official Torch installation reference](https://pytorch.org/get-started/previous-versions/).
+
+For CPU-only work, replace the Torch installation line with `python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu`. To replace an already-installed CPU build with CUDA, add `--force-reinstall` to the CUDA command.
+
+```powershell
+python run.py doctor
 python run.py verify
 python run.py smoke
 ```
 
-CUDA training uses the `cu121` wheel index instead of `cpu`. Training settings: [experiment_protocols.json](configs/experiment_protocols.json); recorded hardware/software: [environment.json](configs/environment.json).
+`doctor` reports readiness. `verify` checks committed result records; `smoke` checks synthetic tensors. **Both can succeed without MIND: neither prepares data nor reproduces training.** In a new terminal, return here, activate `.venv`, and reapply the environment variables above.
 
-## Experiments
+## 3. Obtain the original data
 
-| Experiment | Entry point | Configuration and results |
-|---|---|---|
-| Full-BERT MINER | `python run.py training-bundle --out outputs/fullbert` | [01](experiments/01_fullbert/) |
-| Frozen Dynamic K / structural allocation | `python run.py replay frozen/formal_train` | [02](experiments/02_dynamic_k/) |
-| Head and ranking-signal analysis | `python run.py replay analysis/run_signal_ab` | [03](experiments/03_head_analysis/) |
-| Independent category pooling | `python run.py training-bundle --model simplified --out outputs/category` | [04](experiments/04_simplified_training/) |
-| Fixed-checkpoint scoring methods | `python run.py compare --device cpu --limit 8` | [05](experiments/05_scoring_methods/) |
-| Cached / BERT-pipeline efficiency | `python run.py replay analysis/inference_bench_quality` | [06](experiments/06_efficiency/) |
-| Empty-history population fallback | `python run.py replay analysis/evaluate_shrink_grid` | [07](experiments/07_empty_history/) |
+At the [official MIND page](https://msnews.github.io/), accept its research license and download **MIND-small Training Set** and **MIND-small Validation Set**. Do not choose MIND-large. Keep both ZIPs compressed.
 
-`replay` prints its command by default; `--execute` runs it. Training/preparation stages also require `--allow-long-run`. Stage order: [Running the experiments](docs/Reproducing.md).
-
-## Data and Checkpoints
-
-MIND-small, BERT/GloVe weights, trained models and prediction caches are external. Set `MINER_ASSET_ROOT` to the asset directory; the default is `assets/`. [Asset instructions](checkpoints/README.md) list the files required for inference and their locations.
+`assets/` is ignored by Git, so it is absent after cloning. Create this raw-data folder and place the downloads there; preparation creates the other folders:
 
 ```powershell
-python run.py evaluate --device cpu --limit 8
-python run.py compare --device cpu --limit 8
+New-Item -ItemType Directory -Force "$env:MINER_ASSET_ROOT\frozen\raw" | Out-Null
 ```
 
-These commands require the Full-BERT checkpoint and its trained news-vector cache. Scores and metrics are saved in `outputs/evaluation/`; remove `--limit` for complete internal validation. Frozen CLS and trained Full-BERT vectors are distinct inputs. Use the local training script with `-Resume` to continue an interrupted run.
+```text
+assets/frozen/raw/MINDsmall_train.zip
+assets/frozen/raw/MINDsmall_dev.zip
+```
 
-Implementation sources: [Code Provenance](docs/Code_Provenance.md).
+To use another location, set `$env:MINER_ASSET_ROOT = 'F:\MINER-assets'` before this step and use that setting in every later terminal. It replaces `assets`, not `assets/frozen`. Do not set `MINER_ASSET_OVERRIDES` for fresh reproduction.
+
+These two ZIPs are the only project data downloaded manually. BERT/GloVe and all intermediate files are downloaded/generated by the next step; no developer-supplied cache is required.
+
+## 4. Prepare the inputs before creating a training bundle
+
+```powershell
+python run.py prepare --device cuda
+python run.py prepare --check
+```
+
+Preparation automatically downloads pinned BERT/tokenizer and Stanford GloVe 6B, then produces:
+
+| Under the asset root | Contents |
+|---|---|
+| `frozen/full_data.json` | News/category mappings and temporal exposure records |
+| `frozen/news_category.npy`, `category_glove.npy` | Category IDs/vectors |
+| `frozen/groups_epoch0.npy` through `groups_epoch4.npy` | Seeded same-exposure positive/negative training groups |
+| `fullbert_inputs/title_ids.npy`, `title_masks.npy` | BERT tokens/masks; zero PAD row |
+| `frozen/bert_cls.npy`, `encoding.json` | Frozen pretrained news vectors |
+| `preparation.json` | Generated-input settings/fingerprints |
+
+Completion prints `PREPARED`. The split has 126,695 training exposures (November 9-13) and 30,270 internal-validation exposures (November 14). Dev supplies news metadata, not follow-up behavior labels. Histories keep the latest 50 clicks; clicked candidates are never sampled as negatives.
+
+CPU options: `python run.py prepare --skip-frozen` generates every Full-BERT training input without frozen vectors; check it with `prepare --check --skip-frozen`. `python run.py prepare --device cpu --encoding-batch 32` also encodes frozen vectors, more slowly. Add them later with the CUDA preparation command if needed.
+
+If interrupted, repeat the same command: complete stages are reused and incomplete downloads/encoding are restarted. If a file is reported corrupt/incompatible, use a new asset directory or move that incomplete file explicitly. **Do not run `training-bundle` before this preparation succeeds.**
+
+## 5. Full-BERT training and evaluation
+
+Prerequisite: section 4's tokens, groups, BERT and category vectors. Frozen CLS vectors are not needed for this training.
+
+```powershell
+python run.py training-bundle --model fullbert --out outputs/fullbert
+powershell -ExecutionPolicy Bypass -File outputs/fullbert/Start-Training.ps1 -Python "$PWD\.venv\Scripts\python.exe"
+```
+
+The first command creates code/configuration and a startup script; it does not train. The second starts five epochs with all BERT layers trainable, effective batch 128/microbatch 32, K=32, seed 20261024. Use a new bundle directory for each new run.
+
+The training terminal may remain quiet: output is written to files. In another PowerShell window, from the repository directory:
+
+```powershell
+Get-Content outputs/fullbert/runs/new-run/status.json
+Get-Content outputs/fullbert/runs/new-run/console.log -Tail 15
+```
+
+Wait for `state: completed` and `step: 7405`. A returned prompt alone does not establish completion; a resource/budget stop is described in `status.json`. The default budget is 11h (`configs/training_policy.json`).
+
+To stop safely, run `New-Item -ItemType File -Force outputs/fullbert/runs/new-run/stop.request`. To resume after a stop/interruption:
+
+```powershell
+Remove-Item outputs/fullbert/runs/new-run/stop.request -ErrorAction SilentlyContinue
+powershell -ExecutionPolicy Bypass -File outputs/fullbert/Start-Training.ps1 -Python "$PWD\.venv\Scripts\python.exe" -Resume
+```
+
+Keep the bundle, inputs, and configuration unchanged. After completion:
+
+```powershell
+python run.py encode-news --model fullbert --run-dir outputs/fullbert/runs/new-run --device cuda
+python run.py evaluate --device cuda --out outputs/fullbert-evaluation
+```
+
+`best.json` chooses the best internal-validation nDCG@10 epoch. `encode-news` registers the local run in `assets/run_paths.json` and generates `assets/audit/best_news_vectors.npy`. **Trained vectors and frozen CLS vectors are different inputs.** Evaluation writes `summary.json`, `scores.npz`, and `metrics.npz`. For a quick cached check, use `evaluate --device cpu --limit 8`; omit the limit for complete validation.
+
+Reference AUC/MRR/nDCG@5/nDCG@10: **0.677487 / 0.317101 / 0.345460 / 0.404907**. Independent training can differ. Preserve initial/epoch checkpoints until section 8's trajectory analysis is finished.
+
+## 6. Frozen-BERT Dynamic K
+
+Prerequisite: section 4 **including frozen CLS vectors**; Full-BERT training is not required. This CUDA matrix runs fixed/adaptive K, regularizer controls and three seeds, with an internal learning-rate pilot.
+
+```powershell
+python run.py replay frozen/formal_train --execute --allow-long-run
+python run.py replay frozen/formal_verify --execute
+```
+
+Results: `assets/frozen/summary.json`, `configuration.json`, and `runs/`. Compare with `results/02_dynamic_k/`: three-seed nDCG@10 was about **0.302776 for fixed32** and **0.297241 for Dynamic K**. Examine the whole fixed/adaptive matrix; these frozen-encoder results are not Full-BERT results.
+
+## 7. Structural allocation and random reconstruction
+
+Prerequisite: frozen CLS vectors and training groups; section 6's matrix need not finish first. This is another multi-run CUDA experiment.
+
+```powershell
+python run.py replay structural/prepare_structural --execute --allow-long-run
+python run.py replay structural/train_structural --execute --allow-long-run
+python run.py replay structural/analyze_structural --execute
+```
+
+Results: `assets/structural/{allocation_record.json,analysis.json,comparison_matrix.csv}` and run outputs. Compare original/reconstruction architectures and fixed/adaptive/shuffled allocation separately, using `results/02_dynamic_k/structural/` as reference. This is a spectral/random-reconstruction study, not a faithful AirRec reproduction.
+
+## 8. Head, ranking-signal, and error analysis
+
+Prerequisite: completed Full-BERT run, initial/epoch checkpoints and predictions, and section 5's trained-vector cache. Inference stages use CUDA; statistics use CPU.
+
+```powershell
+python run.py replay analysis/miner_post_audit --execute
+python run.py replay analysis/miner_post_inference --execute
+python run.py replay analysis/miner_post_statistics --execute
+python run.py replay analysis/miner_post_residual --execute
+python run.py replay analysis/freeze_signal_protocol --execute
+python run.py replay analysis/run_signal_ab --execute
+python run.py replay analysis/signal_trajectory --execute
+python run.py replay analysis/summarize_signal --execute
+python run.py replay analysis/signal_shared_followup --execute
+python run.py replay analysis/signal_extra_statistics --execute
+python run.py replay analysis/signal_full_coverage --execute
+python run.py replay analysis/signal_coverage_shared --execute
+```
+
+Error diagnostics go to `assets/audit/`. Main signal results are `assets/signal/{ranking_summary.json,logit_summary.json,trajectory_summary.json,coverage_summary.json,coverage_shared_summary.json}` plus score arrays. Compare with `results/03_head_analysis/`: examine interest redundancy, shared content versus head-specific effects, and paired score interventions. The optional frozen/full comparison is unavailable until section 6 is run; it does not block the other analyses.
+
+## 9. Independently trained simplified model
+
+The training itself needs only section 4. The comparison needs the completed Full-BERT and section 8's signal outputs. This is a separate five-epoch CUDA job, not inference-only pooling.
+
+```powershell
+python run.py training-bundle --model simplified --out outputs/category
+powershell -ExecutionPolicy Bypass -File outputs/category/Start-Training.ps1 -Python "$PWD\.venv\Scripts\python.exe"
+python run.py encode-news --model simplified --run-dir outputs/category/runs/new-run --register-only
+python run.py replay analysis/simple_analysis_audit --execute
+python run.py replay analysis/simple_analysis_inference --execute
+python run.py replay analysis/simple_analysis_statistics --execute
+```
+
+Wait for training completion before registration/analysis. Progress, safe stop and resume work as in section 5, using `outputs/category`. Results: `assets/simplification/{main_results.json,representation_geometry.json,attention_summary.json,epoch_comparison.json}`. Reference simplified nDCG@10 **0.391157**, versus **0.403934** for category-only scoring of the original Full-BERT. Independent simple-model training and post-training simplification are different comparisons.
+
+## 10. Fixed-checkpoint scoring
+
+Prerequisite: section 5's selected Full-BERT and trained vectors. No independently trained simplified model is required.
+
+```powershell
+python run.py compare --device cuda --out outputs/scoring-comparison
+```
+
+This computes full/category/uniform/shared scoring on identical exposures. Outputs: `summary.json`, `scores.npz`, `metrics.npz`. For a quick CPU check add `--device cpu --limit 8` instead. Reference nDCG@10: **full 0.404907, category 0.403934, shared 0.404850**. Near-preserved quality here concerns one fixed checkpoint.
+
+## 11. Inference efficiency and workload grid
+
+Prerequisites: Full-BERT vectors and section 8's coverage outputs. Use an idle CUDA GPU; close GPU-heavy applications. These are inference benchmarks, not training jobs.
+
+```powershell
+python run.py replay analysis/inference_bench_quality --execute
+python run.py replay analysis/inference_bench_batch_probe --execute
+python run.py replay analysis/inference_bench_timing --execute
+python run.py replay analysis/inference_bench_warm_extension --execute
+python run.py replay analysis/inference_bench_report --execute
+python run.py replay analysis/final_study --execute init
+python run.py replay analysis/final_study --execute quality
+$env:MINER_STUDY_SWEEP = '1'
+python run.py replay analysis/final_study --execute bench
+$env:MINER_STUDY_SWEEP = '2'
+python run.py replay analysis/final_study --execute bench
+python run.py replay analysis/final_study --execute verify
+python run.py replay analysis/study_synthesis --execute
+Remove-Item Env:MINER_STUDY_SWEEP -ErrorAction SilentlyContinue
+```
+
+Results: `assets/inference_benchmark/benchmark_summary.json` and `assets/final_study/{quality_subgroups.json,grid_summary.json,mechanism_and_routing.json}`. The grid covers H=5/20/50, C=5/20/100, B=1/16/64 with two sweeps. Compare cached-ranking versus shared-BERT-prefix pipeline costs; do not require identical timings or claim independently encoded pipeline trials. References: `results/06_efficiency/`.
+
+## 12. Empty-history fallback
+
+Prerequisite: section 8's protocol, training-user reference pool and coverage scores. Uses inference/CPU statistics, with no retraining.
+
+```powershell
+python run.py replay analysis/freeze_shrink_protocol --execute
+python run.py replay analysis/evaluate_shrink_grid --execute
+python run.py replay analysis/shrink_statistics --execute
+python run.py replay analysis/shrink_baselines_minority --execute
+```
+
+Results: `assets/shrinkage/{selection.json,main_summary.json,normalization_comparison.json,empty_baselines.json,minority_interest.json}`. Reference empty-only fallback nDCG@10 **0.406622** versus **0.404907**, affecting 772 empty histories. Broad blending can hurt longer histories. Selection/evaluation on the same internal validation is exploratory.
+
+## 13. Convergence and optional continuation
+
+For CPU analysis of the completed Full-BERT logs/epoch predictions:
+
+```powershell
+python run.py convergence --out outputs/convergence
+```
+
+Outputs: `summary.json`, `epochs.csv`, `training_curves.png`, `validation_curves.png`. Inspect loss, learning rate and validation trends; this command does not train.
+
+The optional additional CUDA experiment needs the **final resumable five-epoch state**, including Adam/RNG, and the prepared data:
+
+```powershell
+python run.py replay continuation/prepare --execute --allow-long-run
+python run.py replay continuation/continue_run --execute --allow-long-run
+python run.py replay continuation/analyze --execute
+```
+
+It restores the final state, regenerates its own groups, runs at most 500 updates, and evaluates at 0/250/500. The existing schedule warms up 50 updates to 2e-6 then decays to 1e-6, with midpoint degradation stopping and a one-hour machine budget. Outputs: `assets/continuation/{execution_summary.json,analysis_summary.json,metrics.csv}` and curves/checkpoints. Original final nDCG@10 **0.403303** did not improve on **0.404907**; inspect the new run's actual result. References: `results/08_continuation/`.
+
+## 14. Completion and troubleshooting
+
+| Complete | Newly generated result |
+|---|---|
+| [ ] Data preparation | `assets/preparation.json`; all arrays in section 4 |
+| [ ] Full-BERT | `outputs/fullbert-evaluation/summary.json` |
+| [ ] Dynamic K / structural allocation | `assets/frozen/summary.json`; `assets/structural/analysis.json` |
+| [ ] Head/signal analysis | `assets/signal/trajectory_summary.json`, `coverage_shared_summary.json` |
+| [ ] Independent simplified model | `assets/simplification/main_results.json` |
+| [ ] Fixed scoring / efficiency | `outputs/scoring-comparison/summary.json`; `assets/final_study/grid_summary.json` |
+| [ ] Empty fallback | `assets/shrinkage/main_summary.json` |
+| [ ] Convergence / optional continuation | `outputs/convergence/summary.json`; `assets/continuation/analysis_summary.json` |
+
+Use full original candidate sets and impression-macro AUC, all-positive MRR, nDCG@5/@10. The original Full-BERT argsort and frozen/structural tie-expectation conventions are retained. Report actual metrics and broad comparisons rather than demanding identical decimals or timings.
+
+- **Missing input / `CalledProcessError`:** read the error above the stage summary, run `python run.py doctor`, and return to the missing prerequisite. `verify`/`smoke` cannot replace preparation.
+- **Wrong data path:** check the asset-root variable and the exact two compressed ZIP names under `frozen/raw`.
+- **CUDA/resource failure:** use the CUDA Torch build; free GPU/RAM/disk or reconnect AC, then resume. Scripts do not close other applications.
+- **Existing bundle/protocol:** resume completed prerequisites, or choose a fresh asset root and new bundle directories for another complete run. Freeze/init commands refuse overwrites.
+- **Different checkpoint/cache:** use a fresh analysis directory and regenerate trained vectors; do not substitute frozen CLS or another model's cache.
+
+The complete operational path is above. [Asset Dependencies](docs/Asset_Dependencies.md) lists producers/consumers; [Reproduction Matrix](docs/Reproduction_Matrix.md) distinguishes executed checks from unexecuted full experiments. Stored-reference verification is not end-to-end reproduction. [Code Provenance](docs/Code_Provenance.md) records implementation sources.

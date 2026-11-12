@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from project_paths import resolve
+from prepared_assets import validate_inputs
 
 
 def sha(p):
@@ -30,6 +31,7 @@ def main():
     p.add_argument("--model", choices=["fullbert", "simplified"], default="fullbert")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--plan", action="store_true")
+    p.add_argument("--test-steps", type=int, choices=range(1, 13), help="Create only a bounded verification bundle; never a five-epoch job")
     a = p.parse_args()
     if os.environ.get("MINER_ASSET_OVERRIDES"):
         raise SystemExit(
@@ -65,16 +67,14 @@ def main():
         return
     if out.exists():
         raise SystemExit("Choose a NEW output directory; refusing overwrite.")
-    inputs = {str(Path(resolve("assets/" + x["id"])).resolve()): x["sha256"] for x in selected}
-    for f, h in inputs.items():
-        if not Path(f).is_file() or sha(f) != h:
-            raise SystemExit("Missing/changed input: " + f)
+    inputs = validate_inputs()
     code = out / "code"
     code.mkdir(parents=True)
-    run = out / "runs/new-run"
+    run = out / ("tests/verification" if a.test_steps else "runs/new-run")
     run.mkdir(parents=True)
     for n in names:
         shutil.copy2(ROOT / "src" / a.model / n, code / n)
+    shutil.copy2(ROOT / "src/project_paths.py", code / "project_paths.py")
     for n in ["monitor.py", "operations.py"]:
         shutil.copy2(ROOT / "src/local_runtime" / n, code / n)
     if a.model == "simplified":
@@ -90,17 +90,17 @@ def main():
     )
     cfg = {
         "checkpoint_seconds": 900,
-        "test_step_limit": 8,
-        "user_confirmed_formal_start": True,
+        "test_step_limit": a.test_steps or 8,
+        "user_confirmed_formal_start": not bool(a.test_steps),
         "engine_variant": "optimized",
         "manifest_hash": sha(out / "manifest.json"),
-        "verification": False,
+        "verification": bool(a.test_steps),
     }
     write(run / "config.json", cfg)
     write(run / "config.sha.json", {"sha256": sha(run / "config.json")})
     write(
         run / "policy.json",
-        json.loads((ROOT / "configs/training_policy.json").read_text(encoding="utf-8")),
+        ({"max_wall_seconds": 180} if a.test_steps else json.loads((ROOT / "configs/training_policy.json").read_text(encoding="utf-8"))),
     )
     # Capture the selected asset directory in the local startup script.
     asset_root = str(Path(os.environ.get("MINER_ASSET_ROOT", ROOT / "assets")).resolve())
@@ -125,8 +125,11 @@ def main():
         + chr(39)
         + '\n$env:PYTHONDONTWRITEBYTECODE="1"',
     )
+    if a.test_steps:
+        ps = ps.replace("runs/new-run", "tests/verification")
     (out / "Start-Training.ps1").write_text(ps, encoding="utf-8")
     print(json.dumps(plan, indent=2))
+    print("BUNDLE READY: " + str(out / "Start-Training.ps1") + "; training has not started.")
 
 
 if __name__ == "__main__":

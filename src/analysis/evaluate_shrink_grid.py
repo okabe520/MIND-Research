@@ -1,5 +1,6 @@
 """Evaluate history-dependent population mixtures and the empty-history fallback."""
 
+from project_paths import best_predictions as _best_predictions
 from shrink_common import *
 
 
@@ -33,7 +34,7 @@ def main():
     data = read(D / "full_data.json")
     ev = data["events"]["validation"]
     v = np.load(S / "coverage_scores.npz")
-    orig = np.load(R / "validation_epoch5.npz")
+    orig = np.load(_best_predictions(R))
     s = v["full"]
     f = v["population500"]
     off = v["offsets"]

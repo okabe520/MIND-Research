@@ -1,5 +1,6 @@
 """Compare trained encoders, attention distributions and per-history ranking quality."""
 
+from project_paths import best_predictions as _best_predictions
 from simple_analysis_common import *
 
 
@@ -14,7 +15,7 @@ def main():
     H = np.array([len(e["h"]) for e in ev])
     cv = np.load(SIGNAL / "coverage_metrics.npz")
     new = np.load(O / "new_metrics.npz")
-    simple = np.load(NEW / "validation_epoch5.npz")
+    simple = np.load(_best_predictions(NEW))
     methods = {
         "original_full": cv["full"],
         "original_category": cv["category"],

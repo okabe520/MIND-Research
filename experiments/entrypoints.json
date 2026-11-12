@@ -178,5 +178,25 @@
     "id": "analysis/inference_bench_batch_probe",
     "file": "src/analysis/inference_bench_batch_probe.py",
     "kind": "analysis"
+  },
+  {
+    "id": "analysis/signal_trajectory",
+    "file": "src/analysis/signal_trajectory.py",
+    "kind": "analysis"
+  },
+  {
+    "id": "continuation/prepare",
+    "file": "src/continuation/prepare.py",
+    "kind": "prepare"
+  },
+  {
+    "id": "continuation/continue_run",
+    "file": "src/continuation/continue_run.py",
+    "kind": "training"
+  },
+  {
+    "id": "continuation/analyze",
+    "file": "src/continuation/analyze.py",
+    "kind": "analysis"
   }
 ]

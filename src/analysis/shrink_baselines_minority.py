@@ -1,5 +1,6 @@
 """Compare empty-history baselines and minority-category candidate ranks."""
 
+from project_paths import best_predictions as _best_predictions
 from shrink_common import *
 from collections import Counter
 
@@ -121,7 +122,7 @@ def main():
     )
     print("EMPTY_BASELINES_DONE", flush=True)
     # Independent diagnostic; original clicked labels stay unchanged. No shrinkage score used below.
-    full_metrics = np.load(R / "validation_epoch5.npz")["metrics"]
+    full_metrics = np.load(_best_predictions(R))["metrics"]
     shared_metrics = shared["metrics"]
     shared_scores = shared["scores"]
     records = []

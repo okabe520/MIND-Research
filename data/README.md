@@ -1,9 +1,7 @@
-# Data preparation
+# MIND-small Preparation
 
-Download MIND-small train/dev ZIPs from the [official MIND site](https://msnews.github.io/), accepting its license. Place them at `$MINER_ASSET_ROOT/frozen/raw/MINDsmall_train.zip` and `MINDsmall_dev.zip`; the default root is `assets/` beside the README. Set caches and virtual environments on a drive with adequate space.
+Follow [README sections 3-4](../README.md) for the complete commands. Place the original compressed MIND-small train/dev ZIPs under `assets/frozen/raw` (or the same relative location under `MINER_ASSET_ROOT`). `python run.py prepare --device cuda` downloads pinned BERT/GloVe and generates records, mappings, tokens, same-exposure negative groups, and frozen news vectors. `--skip-frozen` prepares all Full-BERT training inputs on CPU.
 
-`python run.py prepare` uses the archived `formal_prepare.py`, pins BERT to `configs/bert_revision.json`, calls the original `build_groups` function without importing its training driver, and calls `fullbert_prepare/run.py prepare` for token arrays. It may download pinned BERT files and GloVe6B. It performs frozen CUDA encoding; it is not a lightweight CPU-only command.
+The internal split is November 9-13 training and November 14 validation; dev supplies news metadata only. PAD is ID 0; histories retain the last 50 clicks and titles use at most 20 tokens including specials. Every clicked candidate is excluded from the negative pool.
 
-Split: train behaviors dated2019-11-09..13; internal validation2019-11-14 (126695/30270 impressions). The dev ZIP contributes news text only in this preparation; official dev behavior labels are not opened. News IDs/categories are sorted, history uses the last50 clicks, PAD news ID0 is zero. Titles use at most20 tokens including specials. Category vectors retain the documented3 compound-category splits.
-
-Five precomputed negative-group arrays preserve seed20261023+epoch, each clicked item with4 negatives from the SAME impression, replacement if needed; impressions with no negatives are recorded/skipped. No positive item is sampled as a negative. BERT training uses seed20261024, independent occurrence dropout, not cached-vector training. Inspect `src/frozen/formal_prepare.py`, `formal_train.py:build_groups`, and `src/fullbert_prepare/run.py:prepare` for the original implementations.
+See [Asset Dependencies](../docs/Asset_Dependencies.md) for generated paths. No manual token arrays or private intermediate files are required.
