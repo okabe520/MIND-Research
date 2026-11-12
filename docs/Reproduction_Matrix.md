@@ -15,7 +15,6 @@ The [main README](../README.md) contains the complete ordered commands. Paths be
 | Cached and pipeline efficiency | Trained cache; full signal coverage; idle CUDA | README 11: benchmark sequence then two-sweep workload grid | `assets/inference_benchmark/benchmark_summary.json`; `assets/final_study/grid_summary.json` | Same methodology and ranking comparison; timings depend on hardware and load |
 | Empty-history population fallback | Signal protocol, training-user references and coverage scores | README 12 | `assets/shrinkage/main_summary.json` | Empty-only nDCG10 about 0.406622 vs 0.404907; broad blending can harm longer histories; exploratory |
 | Training convergence | Local Full-BERT logs/epoch validation | `python run.py convergence --out outputs/convergence` | Summary, CSV and curves | Completed updates and loss/validation trends; no new training |
-| Bounded continuation | Final resumable Full-BERT checkpoint, optimizer/RNG; prepared inputs | README 13.2: continuation prepare -> run -> analyze | `assets/continuation/analysis_summary.json`, `metrics.csv`, curves | Original 500-update final nDCG10 about 0.403303; no observed gain; new result need not match exactly |
 
 ## Interpretation
 

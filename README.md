@@ -1,12 +1,12 @@
 # MINER Research
 
-MIND-small news recommendation experiments: Full-BERT MINER, frozen-BERT Dynamic K, structural allocation, ranking-signal analysis, independent category pooling, inference efficiency, empty-history fallback, and training continuation. The experiments examine what multiple interests contribute and what can be simplified at inference.
+MIND-small news recommendation experiments: Full-BERT MINER, frozen-BERT Dynamic K, structural allocation, ranking-signal analysis, independent category pooling, inference efficiency, and empty-history fallback. The experiments examine what multiple interests contribute and what can be simplified at inference.
 
 ## 1. Requirements and reading order
 
 **Supported training environment:** Windows, Python 3.11, PyTorch 2.5.1+cu121, NVIDIA CUDA with BF16 support, 6GB VRAM, approximately 16GB RAM. Connect AC power; leave at least 3.5GB GPU memory and 3GB RAM available before training. Allow **80GB free before each training job**, preferably 150-200GB for both models and analyses. Raw data/public resources need about 1.4GB; checkpoints dominate storage.
 
-CPU-only setup supports checks, preparation, and cached evaluation. Full-BERT/simplified training and the analysis/benchmark sequences below require CUDA. Recorded laptop times: Full-BERT **7.86h**, simplified **8.05h**, continuation **34.55min**. Other matrices run multiple smaller GPU jobs; durations vary.
+CPU-only setup supports checks, preparation, and cached evaluation. Full-BERT/simplified training and the analysis/benchmark sequences below require CUDA. Recorded laptop times: Full-BERT **7.86h**, simplified **8.05h**. Other matrices run multiple smaller GPU jobs; durations vary.
 
 Run commands **from the repository directory**, one at a time. Proceed only when the command returns without an error. Keep the same asset directory throughout. `results/` contains historical references; new outputs go into `assets/` or `outputs/`.
 
@@ -241,7 +241,7 @@ python run.py replay analysis/shrink_baselines_minority --execute
 
 Results: `assets/shrinkage/{selection.json,main_summary.json,normalization_comparison.json,empty_baselines.json,minority_interest.json}`. Reference empty-only fallback nDCG@10 **0.406622** versus **0.404907**, affecting 772 empty histories. Broad blending can hurt longer histories. Selection/evaluation on the same internal validation is exploratory.
 
-## 13. Convergence and optional continuation
+## 13. Training curves
 
 For CPU analysis of the completed Full-BERT logs/epoch predictions:
 
@@ -250,16 +250,6 @@ python run.py convergence --out outputs/convergence
 ```
 
 Outputs: `summary.json`, `epochs.csv`, `training_curves.png`, `validation_curves.png`. Inspect loss, learning rate and validation trends; this command does not train.
-
-The optional additional CUDA experiment needs the **final resumable five-epoch state**, including Adam/RNG, and the prepared data:
-
-```powershell
-python run.py replay continuation/prepare --execute --allow-long-run
-python run.py replay continuation/continue_run --execute --allow-long-run
-python run.py replay continuation/analyze --execute
-```
-
-It restores the final state, regenerates its own groups, runs at most 500 updates, and evaluates at 0/250/500. The existing schedule warms up 50 updates to 2e-6 then decays to 1e-6, with midpoint degradation stopping and a one-hour machine budget. Outputs: `assets/continuation/{execution_summary.json,analysis_summary.json,metrics.csv}` and curves/checkpoints. Original final nDCG@10 **0.403303** did not improve on **0.404907**; inspect the new run's actual result. References: `results/08_continuation/`.
 
 ## 14. Completion and troubleshooting
 
@@ -272,7 +262,7 @@ It restores the final state, regenerates its own groups, runs at most 500 update
 | [ ] Independent simplified model | `assets/simplification/main_results.json` |
 | [ ] Fixed scoring / efficiency | `outputs/scoring-comparison/summary.json`; `assets/final_study/grid_summary.json` |
 | [ ] Empty fallback | `assets/shrinkage/main_summary.json` |
-| [ ] Convergence / optional continuation | `outputs/convergence/summary.json`; `assets/continuation/analysis_summary.json` |
+| [ ] Training curves | `outputs/convergence/summary.json` |
 
 Use full original candidate sets and impression-macro AUC, all-positive MRR, nDCG@5/@10. The original Full-BERT argsort and frozen/structural tie-expectation conventions are retained. Report actual metrics and broad comparisons rather than demanding identical decimals or timings.
 

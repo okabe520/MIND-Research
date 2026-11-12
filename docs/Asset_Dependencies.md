@@ -28,8 +28,7 @@ Paths below are relative to `MINER_ASSET_ROOT` (default: repository `assets/`). 
 | C/D: benchmarks | `inference_benchmark/` protocol, workload, raw timings, quality and summary files | Quality -> batch probe -> timing -> warm extension -> report | Workload grid and final comparison | README stage 11; idle CUDA GPU, no retraining |
 | C/D: workload grid | `final_study/` protocol/workload/quality arrays, two grid sweeps, synthesis JSON | Init -> quality -> bench sweep1/2 -> verify -> synthesis | Efficiency/generalization conclusions | README stage 11 |
 | C/D: fallback | `shrinkage/` protocol, score grids, selection, popularity/minority arrays, summaries | Freeze -> grid -> statistics -> baselines | Empty-history/shrinkage conclusion | README stage 12; fixed training-user references from signals |
-| D: convergence | `outputs/convergence/` summary, CSV, figures | `run.py convergence` | Training-curve interpretation | Existing Full-BERT logs; README stage 13.1 |
-| C/D: continuation | `continuation/{protocol.json,groups_continuation.npy,order_continuation.npy}`, checkpoints, evaluations, summary/figures | Continuation prepare -> bounded run -> analyze | Additional-training result | Final resumable Full-BERT state; README stage 13.2 |
+| D: convergence | `outputs/convergence/` summary, CSV, figures | `run.py convergence` | Training-curve interpretation | Existing Full-BERT logs; README section 13 |
 
 All category-C assets have repository producers. Category-D model/prediction files require the corresponding computations; committed historical metrics are not substituted for them. No non-public intermediate file from the original developer is part of the documented regeneration path.
 
