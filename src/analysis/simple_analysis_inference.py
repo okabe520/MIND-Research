@@ -36,6 +36,13 @@ def main():
     cv = np.load(D / "category_glove.npy")
     verdict = read(O / "integrity_verdict.json")
     name = read(NEW / "best.json")["file"]
+    cache_reused = (O / "simplified_news_vectors.npy").exists()
+    cache_start = time.perf_counter()
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    from encode_news import main as encode_news
+
+    encode_news(["--model", "simplified", "--device", "cuda"])
+    encoding_seconds = 0.0 if cache_reused else time.perf_counter() - cache_start
     state = torch.load(
         NEW / "checkpoints" / name, map_location="cpu", weights_only=False, mmap=True
     )
@@ -57,25 +64,8 @@ def main():
     )
     del oldstate
     gc.collect()
-    tokens = torch.from_numpy(np.load(_project_path("assets/fullbert_inputs/title_ids.npy"))).long()
-    masks = torch.from_numpy(
-        np.load(_project_path("assets/fullbert_inputs/title_masks.npy"))
-    ).long()
-    V = torch.zeros((len(tokens), 768), device="cuda")
-    encstart = time.perf_counter()
-    with torch.inference_mode():
-        # Exactly the original evaluation order and batch size; no labels used in encoding.
-        for i in range(1, len(tokens), 128):
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                x = model.bert(
-                    input_ids=tokens[i : i + 128].cuda(), attention_mask=masks[i : i + 128].cuda()
-                ).last_hidden_state[:, 0]
-            V[i : i + 128] = x.float()
-            if i % 8192 == 1:
-                print("ENCODE", i, "/", len(tokens), flush=True)
-    torch.cuda.synchronize()
-    encoding_seconds = time.perf_counter() - encstart
-    np.save(O / "simplified_news_vectors.npy", V.cpu().numpy())
+    V = torch.from_numpy(np.load(O / "simplified_news_vectors.npy")).cuda()
+    print("VECTORS_READY", len(V) - 1, "reused", cache_reused, flush=True)
     W = torch.from_numpy(np.load(AUDIT / "best_news_vectors.npy")).cuda()
     orig = np.load(SIGNAL / "coverage_scores.npz")
     saved = np.load(_best_predictions(NEW))
@@ -233,7 +223,9 @@ def main():
             encoding_seconds=encoding_seconds,
             head_scoring_seconds=time.perf_counter() - begin,
             total_seconds=time.perf_counter() - start,
-            news_encoded=len(tokens) - 1,
+            news_encoded=0 if cache_reused else len(V) - 1,
+            news_vectors=len(V) - 1,
+            cache_reused=cache_reused,
             impressions=N,
             lambda_learned=learned,
             lambda_original=original_lambda,

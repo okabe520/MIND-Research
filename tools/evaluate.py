@@ -39,6 +39,9 @@ def main():
     v[1:] = raw[work["ids"]]
     V = torch.from_numpy(v).to(a.device)
     cat = torch.from_numpy(work["cats"]).long().to(a.device)
+    selected = c.read(c.RUN / "best.json")
+    if c.sha(c.RUN / "checkpoints" / selected["file"]) != selected["sha256"]:
+        raise ValueError("Selected Full-BERT model failed its integrity check")
     head, _ = c.load_heads()
     head = head.to(a.device)
     pred = {k: [None] * len(ev) for k in methods}
@@ -88,11 +91,12 @@ def main():
         "metrics": {k: v.mean(0).tolist() for k, v in metrics.items()},
         "scoring_and_metrics_seconds": time.perf_counter() - begin,
         "timing_scope": "verification, not a controlled efficiency benchmark",
-        "checkpoint": c.read(c.RUN / "best.json")["file"],
+        "checkpoint": selected["file"],
+        "checkpoint_sha256": selected["sha256"],
         "vectors": "Full-BERT trained checkpoint cache; raw frozen CLS is not interchangeable",
     }
     (a.out / "summary.json").write_text(json.dumps(result, indent=2))
-    print(json.dumps(result, indent=2))
+    print(json.dumps({k: v for k, v in result.items() if k not in ["checkpoint", "checkpoint_sha256"]}, indent=2))
 
 
 if __name__ == "__main__":

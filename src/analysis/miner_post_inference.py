@@ -53,6 +53,13 @@ def main():
     ev = D["events"]["validation"]
     cat = np.load(B / "news_category.npy")
     cv = np.load(B / "category_glove.npy")
+    cache_reused = (O / "best_news_vectors.npy").exists()
+    cache_start = time.perf_counter()
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    from encode_news import main as encode_news
+
+    encode_news(["--model", "fullbert", "--device", "cuda"])
+    encoding_seconds = 0.0 if cache_reused else time.perf_counter() - cache_start
     state = torch.load(
         R / "checkpoints" / read(R / "best.json")["file"],
         map_location="cpu",
@@ -67,21 +74,8 @@ def main():
     del opt, state
     gc.collect()
     model = model.cuda().eval()
-    tokens = torch.from_numpy(np.load(_project_path("assets/fullbert_inputs/title_ids.npy"))).long()
-    mask = torch.from_numpy(np.load(_project_path("assets/fullbert_inputs/title_masks.npy"))).long()
-    encstart = time.perf_counter()
-    V = torch.zeros((len(tokens), 768), device="cuda")
-    with torch.inference_mode():
-        for i in range(1, len(tokens), 128):
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                out = model.bert(
-                    input_ids=tokens[i : i + 128].cuda(), attention_mask=mask[i : i + 128].cuda()
-                ).last_hidden_state[:, 0]
-            V[i : i + 128] = out.float()
-    torch.cuda.synchronize()
-    encoding_seconds = time.perf_counter() - encstart
-    np.save(O / "best_news_vectors.npy", V.cpu().numpy())
-    print("ENCODED", encoding_seconds, flush=True)
+    V = torch.from_numpy(np.load(O / "best_news_vectors.npy")).cuda()
+    print("VECTORS_READY", len(V) - 1, "reused", cache_reused, flush=True)
     head = model.head
     Z = torch.tanh(head.wh(V))
     Q = F.gelu(head.we(V))
@@ -241,7 +235,9 @@ def main():
             nonempty_impressions_population=len(eligible),
             sample_size=len(sample),
             sample_indices=sample.tolist(),
-            news_encoded=len(V) - 1,
+            news_encoded=0 if cache_reused else len(V) - 1,
+            news_vectors=len(V) - 1,
+            cache_reused=cache_reused,
             encoding_seconds=encoding_seconds,
             total_seconds=time.perf_counter() - start,
             model_and_Adam_state_load_success=True,

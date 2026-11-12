@@ -50,6 +50,40 @@ def checkpoints():
     return result
 
 
+def validation_metrics(a):
+    """Bind Step 10 scores and the selected simplified validation to both local models."""
+    import numpy as np
+    from project_paths import best_predictions
+
+    selected = checkpoints()
+    source = a.validation_dir / 'summary.json'
+    if not source.is_file():
+        raise FileNotFoundError(f'Missing {source}. Complete README Step 10: python run.py compare --device cuda --out outputs/scoring-comparison')
+    summary = read(source)
+    if summary.get('checkpoint_sha256') != selected['full']['sha256']:
+        raise ValueError('Step 10 results do not identify the selected Full-BERT model. Run Step 10 with the current registered run before external evaluation.')
+    n = len(read(resolve('assets/frozen/full_data.json'))['events']['validation'])
+    if summary.get('split') != 'internal validation only' or summary.get('impressions') != n:
+        raise ValueError('Step 10 must evaluate the complete internal validation set; omit --limit.')
+    if summary.get('metrics_order') != METRICS:
+        raise ValueError('Unexpected Step 10 metric order; rerun Step 10 with the current command.')
+    validation = {k: summary['metrics'][k] for k in ['full', 'category', 'shared']}
+    predictions = Path(best_predictions(resolve('assets/simplified_run')))
+    if not predictions.is_file():
+        raise FileNotFoundError(f'Missing {predictions}. Complete and register the simplified run in README Step 9.')
+    with np.load(predictions) as saved:
+        metrics = saved['metrics']
+        if metrics.shape != (n, 4) or not np.isfinite(metrics).all():
+            raise ValueError('Selected simplified-model validation must contain one finite four-metric row per impression.')
+        validation['simplified'] = metrics.mean(0).tolist()
+    if any(np.asarray(v).shape != (4,) or not np.isfinite(v).all() for v in validation.values()):
+        raise ValueError('Step 10 must contain finite full/category/shared validation metrics.')
+    a.out.mkdir(parents=True, exist_ok=True)
+    target = a.out / 'internal_validation.json'
+    save(target, dict(metrics=validation, checkpoint_sha256={k: v['sha256'] for k, v in selected.items()}))
+    print('Saved four-method internal-validation metrics for the two selected local models: ' + str(target))
+
+
 def freeze(a):
     a.out.mkdir(parents=True, exist_ok=True)
     target = a.out / 'protocol.json'
@@ -61,14 +95,17 @@ def freeze(a):
     validation = dict(full=old['original_full'], simplified=old['simplified_learned'],
                       category=old['original_category'], shared=shared)
     if a.validation_json:
-        validation = read(a.validation_json)
+        prepared = read(a.validation_json)
+        validation = prepared['metrics']
+        if prepared.get('checkpoint_sha256') != {k: v['sha256'] for k, v in selected.items()}:
+            raise ValueError('Validation metrics belong to different selected models. Rerun --stage validation before freezing the external evaluation.')
         if set(validation) != set(METHODS) or any(len(v) != 4 for v in validation.values()):
             raise ValueError('--validation-json must map full/simplified/category/shared to four metrics in AUC/MRR/nDCG5/nDCG10 order')
     else:
         for kind, folder in [('full', '01_fullbert'), ('simplified', '04_simplified_training')]:
             expected = read(ROOT / 'results' / folder / 'best.json')['sha256']
             if selected[kind]['sha256'] != expected:
-                raise ValueError('Recorded validation belongs to different checkpoints. Supply --validation-json with your four-method internal-validation metrics before accessing external labels.')
+                raise ValueError('Recorded validation belongs to different checkpoints. Run --stage validation, then freeze with --validation-json outputs/external_temporal_20191115/internal_validation.json before accessing external labels.')
     inputs = Path(resolve('assets/fullbert_inputs'))
     frozen = Path(resolve('assets/frozen'))
     files = [frozen / 'full_data.json', frozen / 'news_category.npy', frozen / 'category_glove.npy',
@@ -92,7 +129,7 @@ def freeze(a):
         prior_label_use='November 15 labels were evaluated in early Frozen-BERT fixed/adaptive-K experiments on 2026-10-24 (73,152 impressions). This is an external temporal evaluation, not an untouched blind test. Current selected checkpoints were selected on November 14 internal validation; no retraining or tuning here.',
         original_results_sha256={str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / 'results').rglob('*')) if p.is_file()},
     ))
-    print('Frozen checkpoints, input hashes, scoring rules and validation metrics: ' + str(target), flush=True)
+    print('Saved fixed models, scoring rules and validation metrics: ' + str(target), flush=True)
 
 
 def events_with_mapping(data, labels):
@@ -311,11 +348,14 @@ def check_or_evaluate(a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--stage', choices=['freeze', 'check', 'evaluate'], required=True)
-    p.add_argument('--validation-json', type=Path, help='Four-method internal-validation metrics for independently regenerated checkpoints; freeze stage only')
+    p.add_argument('--stage', choices=['validation', 'freeze', 'check', 'evaluate'], required=True)
+    p.add_argument('--validation-json', type=Path, help='Generated internal_validation.json from --stage validation; freeze stage only')
+    p.add_argument('--validation-dir', type=Path, default=Path(resolve('outputs/scoring-comparison')), help='Step 10 scoring-comparison output directory')
     p.add_argument('--out', type=Path, default=Path(resolve('outputs/external_temporal_20191115')))
     a = p.parse_args()
-    if a.stage == 'freeze':
+    if a.stage == 'validation':
+        validation_metrics(a)
+    elif a.stage == 'freeze':
         freeze(a)
     else:
         check_or_evaluate(a)

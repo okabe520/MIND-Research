@@ -13,7 +13,7 @@ Run commands **from the repository directory**, one at a time. Proceed only when
 ```text
 Original ZIPs -> prepare -> training-bundle -> training -> encode-news -> evaluation/analysis
                     |-> frozen Dynamic K
-                    |-> structural allocation
+                    |-> frozen K=32 checkpoint -> structural allocation
 ```
 
 Follow sections 2-5 first. Frozen/structural studies are independent of Full-BERT training. Later sections state their additional prerequisites. No exact decimal or wall-clock match is required; preserve the task, split, candidate sets, and comparisons.
@@ -149,7 +149,7 @@ Results: `assets/frozen/summary.json`, `configuration.json`, and `runs/`. Compar
 
 ## 7. Structural allocation and random reconstruction
 
-Prerequisite: frozen CLS vectors and training groups; section 6's matrix need not finish first. This is another multi-run CUDA experiment.
+Prerequisite: section 4's frozen CLS vectors and training groups, plus the Frozen-BERT K=32 model (seed 20261023) produced by section 6. Complete section 6 before running structural preparation; it uses that model to determine interest allocation. This is another multi-run CUDA experiment.
 
 ```powershell
 python run.py replay structural/prepare_structural --execute --allow-long-run
@@ -173,7 +173,7 @@ python run.py replay analysis/signal_full_coverage --execute
 python run.py replay analysis/signal_coverage_shared --execute
 ```
 
-Checkpoint-vector checks go to `assets/audit/`. Final-model signal results are `assets/signal/{ranking_summary.json,logit_summary.json,coverage_summary.json,coverage_shared_summary.json}` plus score arrays. Compare with `results/03_head_analysis/`: examine interest redundancy, shared content versus head-specific effects, and paired score interventions.
+The inference stage reuses section 5's trained-vector cache. Checkpoint-vector checks go to `assets/audit/`. Final-model signal results are `assets/signal/{ranking_summary.json,logit_summary.json,coverage_summary.json,coverage_shared_summary.json}` plus score arrays. Compare with `results/03_head_analysis/`: examine interest redundancy, shared content versus head-specific effects, and paired score interventions.
 
 ## 9. Independently trained simplified model
 
@@ -188,7 +188,7 @@ python run.py replay analysis/simple_analysis_inference --execute
 python run.py replay analysis/simple_analysis_statistics --execute
 ```
 
-Wait for training completion before registration/analysis. Progress, safe stop and resume work as in section 5, using `outputs/category`. Results: `assets/simplification/{main_results.json,representation_geometry.json,attention_summary.json,epoch_comparison.json}`. Reference simplified nDCG@10 **0.391157**, versus **0.403934** for category-only scoring of the original Full-BERT. Independent simple-model training and post-training simplification are different comparisons.
+Wait for training completion before registration/analysis. The inference analysis automatically generates or reuses `assets/simplification/simplified_news_vectors.npy` through `encode-news`. Progress, safe stop and resume work as in section 5, using `outputs/category`. Results: `assets/simplification/{main_results.json,representation_geometry.json,attention_summary.json,epoch_comparison.json}`. Reference simplified nDCG@10 **0.391157**, versus **0.403934** for category-only scoring of the original Full-BERT. Independent simple-model training and post-training simplification are different comparisons.
 
 ## 10. Fixed-checkpoint scoring
 
@@ -283,16 +283,17 @@ New results: `assets/continuation/{execution_summary.json,analysis_summary.json,
 
 November 15 (MIND-small Dev) is separate from November 9–13 training and November 14 checkpoint selection. Its labels were previously evaluated in early Frozen-BERT experiments on October 24, 2026. This is an **external temporal evaluation, not an untouched blind test**.
 
-After preparing both ZIPs and registering the two selected runs (sections 4–7), run these commands in order on an idle CUDA GPU:
+Prerequisites: section 4's prepared data, the completed and registered Full-BERT run from section 5, the independent simplified run from section 9, and section 10's complete internal-validation scoring comparison (no `--limit`). Run these commands in order on an idle CUDA GPU:
 
 ```powershell
-python run.py external-test --stage freeze
+python run.py external-test --stage validation --validation-dir outputs/scoring-comparison
+python run.py external-test --stage freeze --validation-json outputs/external_temporal_20191115/internal_validation.json
 python run.py external-test --stage check
 python run.py external-test --stage evaluate
 ```
 
-The four fixed configurations are Full-BERT weighted MINER, independently trained category pooling, and Full-BERT with category pooling or shared-content scoring. The command fixes the selected models, inputs, scoring rules, and validation metrics, checks mappings and unlabeled inference, then encodes news with each checkpoint's trained BERT and evaluates every original candidate. It performs no training or tuning.
+The four fixed configurations are Full-BERT weighted MINER, independently trained category pooling, and Full-BERT with category pooling or shared-content scoring. The first command generates `internal_validation.json` automatically from section 10 and the selected simplified model's saved internal-validation predictions. The remaining commands fix the selected models, inputs, scoring rules, and validation metrics, check mappings and unlabeled inference, then encode news with each checkpoint's trained BERT and evaluates every original candidate. These stages perform no training or tuning.
 
-Results: [external temporal comparison](docs/External_Temporal_Evaluation.md). Local `outputs/external_temporal_20191115/` contains `protocol.json`, `check.json`, candidate scores/labels/IDs/offsets (`scores.npz`), per-impression `metrics.npz`, `comparison.csv` including external-minus-validation deltas, and `summary.json` with paired user-cluster intervals. Existing results are preserved; completed evaluations refuse overwrites. `--out` selects another output directory for an independent reproduction.
+Reference metrics: [recorded external temporal results](results/09_external_temporal/README.md); [interpretation and paired comparisons](docs/External_Temporal_Evaluation.md). Local `outputs/external_temporal_20191115/` contains `protocol.json`, `check.json`, candidate scores/labels/IDs/offsets (`scores.npz`), per-impression `metrics.npz`, `comparison.csv` including external-minus-validation deltas, and `summary.json` with paired user-cluster intervals. Existing results are preserved; completed evaluations refuse overwrites. `--out` selects another output directory for an independent reproduction.
 
-By default, validation columns use the recorded original selected checkpoints. For independently regenerated checkpoints, freeze with `--validation-json path/to/internal-validation.json`: a JSON object mapping `full`, `simplified`, `category`, and `shared` to their own four internal-validation metrics in AUC/MRR/nDCG@5/nDCG@10 order. Do not substitute external metrics or select checkpoints on November 15.
+These commands use the two registered local models and their own validation results; no manual JSON editing is needed. Model identity checks prevent mixing another run's validation with the selected models. Do not select checkpoints or tune scoring on November 15.
