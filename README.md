@@ -90,7 +90,7 @@ Preparation automatically downloads pinned BERT/tokenizer and Stanford GloVe 6B,
 | `frozen/groups_epoch0.npy` through `groups_epoch4.npy` | Seeded same-exposure positive/negative training groups |
 | `fullbert_inputs/title_ids.npy`, `title_masks.npy` | BERT tokens/masks; zero PAD row |
 | `frozen/bert_cls.npy`, `encoding.json` | Frozen pretrained news vectors |
-| `preparation.json` | Generated-input settings/fingerprints |
+| `preparation.json` | Data-preparation settings |
 
 Completion prints `PREPARED`. The split has 126,695 training exposures (November 9-13) and 30,270 internal-validation exposures (November 14). Dev supplies news metadata, not follow-up behavior labels. Histories keep the latest 50 clicks; clicked candidates are never sampled as negatives.
 
@@ -291,7 +291,7 @@ python run.py external-test --stage check
 python run.py external-test --stage evaluate
 ```
 
-The four fixed configurations are Full-BERT weighted MINER, independently trained category pooling, and Full-BERT with category pooling or shared-content scoring. The command freezes checkpoint/input hashes and validation metrics, checks mappings and unlabeled inference, then encodes news with each checkpoint's trained BERT and evaluates every original candidate. It performs no training or tuning.
+The four fixed configurations are Full-BERT weighted MINER, independently trained category pooling, and Full-BERT with category pooling or shared-content scoring. The command fixes the selected models, inputs, scoring rules, and validation metrics, checks mappings and unlabeled inference, then encodes news with each checkpoint's trained BERT and evaluates every original candidate. It performs no training or tuning.
 
 Results: [external temporal comparison](docs/External_Temporal_Evaluation.md). Local `outputs/external_temporal_20191115/` contains `protocol.json`, `check.json`, candidate scores/labels/IDs/offsets (`scores.npz`), per-impression `metrics.npz`, `comparison.csv` including external-minus-validation deltas, and `summary.json` with paired user-cluster intervals. Existing results are preserved; completed evaluations refuse overwrites. `--out` selects another output directory for an independent reproduction.
 

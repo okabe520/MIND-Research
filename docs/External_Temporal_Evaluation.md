@@ -4,8 +4,8 @@ The 2019-11-15 MIND-small Dev split was originally reserved after November 9–1
 
 ## Fixed checkpoints and protocol
 
-- Full-BERT: `epoch5_verified_step7405_9d758452.pt` (SHA256 `a2f3c4215933210b2fe42147166c39af40990c63bbcadcc8fb5780e3929fb38a`).
-- Independent simplified: `epoch5_verified_step7405_efb73da4.pt` (SHA256 `04d6e3749185042c796d2468eede6f31d804301da4ca387a9d9d9d7c3451539f`).
+- Full-BERT MINER (epoch 5), selected on November 14 internal validation.
+- Independent Simplified MINER (epoch 5), selected on November 14 internal validation.
 - A/C/D share the Full-BERT checkpoint and its trained encoder. B uses its own trained encoder and native category-pooling head. No pretrained frozen CLS cache was substituted.
 - All 73,152 impressions, 50,000 users, 2,740,998 original candidate occurrences, and 38,828 required news items were mapped; none were dropped. There were 2,214 empty histories and 21,085 multi-positive impressions. Histories retain their last 50 items; empty-history scores are zero.
 - Metrics are impression macro AUC, mean reciprocal rank over all clicked candidates, and binary nDCG@5/@10. Original candidate order and NumPy reverse-argsort tie handling are retained. News metadata comes from both original ZIPs; this is a temporal split, not a user-disjoint evaluation.
@@ -53,4 +53,4 @@ The evaluation after preflight took **353.3 seconds**. Trained-news encoding too
 
 Run the three `external-test` stages in the [README](../README.md#final-held-out-test--november-15). `tools/external_test.py` reuses the existing model classes, cached scoring primitives, and Full-BERT metric implementation; shared scoring follows the established equation in `tools/evaluate.py`. BERT uses CUDA BF16, ranking FP32, and TF32 is disabled.
 
-Local outputs are in `outputs/external_temporal_20191115/`: frozen `protocol.json`, unlabeled `check.json`, `scores.npz` (original impression order, candidate IDs, labels, user IDs, offsets and four score arrays), `metrics.npz` (one four-metric row per impression and method), full-precision `comparison.csv`, `summary.json`, and execution logs. Original `results/` files and both selected checkpoint hashes were unchanged. No training or evaluation artifacts were overwritten.
+Local outputs are in `outputs/external_temporal_20191115/`: frozen `protocol.json`, unlabeled `check.json`, `scores.npz` (original impression order, candidate IDs, labels, user IDs, offsets and four score arrays), `metrics.npz` (one four-metric row per impression and method), full-precision `comparison.csv`, `summary.json`, and execution logs. Original `results/` files and both selected models were unchanged. No training or evaluation artifacts were overwritten.

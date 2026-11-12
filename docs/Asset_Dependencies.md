@@ -14,10 +14,10 @@ Paths below are relative to `MINER_ASSET_ROOT` (default: repository `assets/`). 
 | C: generated | `frozen/groups_epoch{0..4}.{npy,json}` | `run.py prepare` reuses `formal_train.build_groups` without starting its training module | Full-BERT, simplified, frozen, structural training | Per-epoch seed 20261023+epoch; one clicked item plus four label-zero candidates from the same exposure |
 | C: generated | `fullbert_inputs/title_ids.npy`, `title_masks.npy` | `run.py prepare` | Both BERT training workers; checkpoint encoding | Pinned tokenizer, 20 tokens including specials, news-ID rows, zero PAD |
 | C: generated | `frozen/bert_cls.npy`, `encoding.json` | `run.py prepare --device cuda` (or CPU) | Frozen Dynamic K and structural studies | Original pretrained BERT only; never substitute trained vectors |
-| C: generated | `preparation.json` | `run.py prepare` | Readiness checks and local input fingerprints | Generated after training-input validation |
+| C: generated | `preparation.json` | `run.py prepare` | Readiness and resume checks | Generated after training-input validation |
 | D: training output | `<bundle>/runs/new-run/{checkpoints,best.json,status.json,validation_epoch*.npz,steps.jsonl,events.jsonl,monitor.jsonl}` | `training-bundle` then `Start-Training.ps1` | Checkpoint evaluation and analysis | Train the required model locally; preserve initial/epoch states for trajectories |
 | C: local binding | `run_paths.json` | `run.py encode-news --run-dir ...` | Run-path resolution for evaluation/analysis | Records local Full-BERT/simplified run locations, without copying checkpoints |
-| C: generated | `audit/best_news_vectors.npy` and provenance JSON | `run.py encode-news --model fullbert`; error inference also encodes the selected checkpoint | `evaluate`, `compare`, signal/efficiency analyses | Encode the locally trained selected checkpoint; not frozen CLS |
+| C: generated | `audit/best_news_vectors.npy` and encoding metadata | `run.py encode-news --model fullbert`; error inference also encodes the selected checkpoint | `evaluate`, `compare`, signal/efficiency analyses | Encode the locally trained selected checkpoint; not frozen CLS |
 | D: experiment output | `frozen/{selected_lr,configuration,summary}.json`, `frozen/runs/*` | Frozen matrix in README stage 6 | Frozen verification; optional frozen/full comparison | Run the matrix; not required for unrelated Full-BERT analysis |
 | C/D: structural | `structural/{allocation_record,correctness,configuration,summary,analysis}.json`, `comparison_matrix.csv`, run arrays/checkpoints | Structural prepare -> train -> analyze | Structural result comparison | README stage 7 |
 | C/D: error analysis | `audit/{mechanism_rows,mechanism_metrics,inference_check}.json` | `miner_post_inference`; `miner_post_audit` retains a shared metric helper | Later signal/simplified interpretation | README stage 8; selected model/optimizer state and predictions |
@@ -35,7 +35,7 @@ All category-C assets have repository producers. Category-D model/prediction fil
 
 ## Input identity
 
-`checkpoints/assets_manifest.json` describes original recorded file identities and optional historical restoration. It is not the acceptance list for independently regenerated training data. The training-bundle command validates shapes, mappings, temporal split, PAD rows, and seeded sampling; it then fingerprints the actual local files for safe resume. Pinned pretrained resources still have revision/integrity checks. This separates historical byte identity from a valid local regeneration without accepting mismatched model/data inputs.
+`checkpoints/assets_manifest.json` supports optional restoration of recorded assets. Independently regenerated training inputs are checked for shapes, news mappings, temporal splits, PAD rows, and seeded sampling. Resume checks ensure that a run continues with consistent inputs. Pretrained resources use the configured model revision.
 
 ## Related experiments
 
