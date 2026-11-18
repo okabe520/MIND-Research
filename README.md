@@ -198,7 +198,7 @@ Prerequisite: section 5's selected Full-BERT and trained vectors. No independent
 python run.py compare --device cuda --out outputs/scoring-comparison
 ```
 
-This computes full/category/uniform/shared scoring on identical exposures. Outputs: `summary.json`, `scores.npz`, `metrics.npz`. For a quick CPU check add `--device cpu --limit 8` instead. Reference nDCG@10: **full 0.404907, category 0.403934, shared 0.404850**. Near-preserved quality here concerns one fixed checkpoint.
+This computes full/category/uniform/shared scoring on identical exposures. Shared attention averages the 32 context codes once into a frozen 200-dimensional `shared_code`, then computes one history-logit vector per exposure; category bias and scoring are unchanged. Use `--methods shared,shared_reference` with `evaluate` to compare against the original mean-of-logits calculation (FP32 rounding may affect near ties). Outputs: `summary.json`, `scores.npz`, `metrics.npz`. For a quick CPU check add `--device cpu --limit 8` instead. Reference nDCG@10: **full 0.404907, category 0.403934, shared 0.404850**. Near-preserved quality here concerns one fixed checkpoint.
 
 ## 11. Inference efficiency and workload grid
 

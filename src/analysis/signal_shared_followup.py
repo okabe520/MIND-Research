@@ -29,6 +29,7 @@ def main():
     cats = np.load(D / "news_category.npy")
     m = load_torch()
     torch, F = m.torch, m.F
+    from shared_attention import SharedAttention
     state = torch.load(
         R / "checkpoints" / read(R / "best.json")["file"],
         map_location="cpu",
@@ -38,6 +39,7 @@ def main():
     head = m.MINERHead(torch.from_numpy(np.load(D / "category_glove.npy"))).cuda().eval()
     head.load_state_dict({k[5:]: v for k, v in state["model"].items() if k.startswith("head.")})
     del state
+    shared_attention = SharedAttention(head.codes).eval()
     V = torch.from_numpy(np.load(PREV / "best_news_vectors.npy")).cuda()
     Z = torch.tanh(head.wh(V))
     CAT = torch.from_numpy(cats).long().cuda()
@@ -48,7 +50,7 @@ def main():
         hi = torch.tensor(e["h"], device="cuda", dtype=torch.long)
         ci = torch.tensor(e["c"], device="cuda")
         if len(hi):
-            base = (head.codes @ Z[hi].T).mean(0)
+            base = shared_attention(Z[hi])
             un, inv = CAT[ci].unique(return_inverse=True)
             aa = (base + head.lam * head.similarity[un[:, None], CAT[hi]]).softmax(-1)
             ss = ((aa @ V[hi])[inv] * V[ci]).sum(-1).cpu().numpy()

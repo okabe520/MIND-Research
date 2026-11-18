@@ -9,6 +9,7 @@ def main():
     ev = data["events"]["validation"]
     m = load_torch()
     torch, F = m.torch, m.F
+    from shared_attention import SharedAttention
     s = torch.load(
         R / "checkpoints" / read(R / "best.json")["file"],
         map_location="cpu",
@@ -18,6 +19,7 @@ def main():
     head = m.MINERHead(torch.from_numpy(np.load(D / "category_glove.npy"))).cuda().eval()
     head.load_state_dict({k[5:]: v for k, v in s["model"].items() if k.startswith("head.")})
     del s
+    shared_attention = SharedAttention(head.codes).eval()
     V = torch.from_numpy(np.load(PREV / "best_news_vectors.npy")).cuda()
     Z = torch.tanh(head.wh(V))
     CAT = torch.from_numpy(np.load(D / "news_category.npy")).long().cuda()
@@ -35,7 +37,7 @@ def main():
         ci = torch.tensor([e["c"] + [0] * (C - len(e["c"])) for e in es], device="cuda")
         safe = hi != 0
         safe[~safe.any(-1), 0] = True
-        u = (head.codes @ Z[hi].transpose(-1, -2)).mean(1)
+        u = shared_attention(Z[hi])
         logit = u[:, None] + head.lam * head.similarity[CAT[ci][:, :, None], CAT[hi][:, None, :]]
         aa = logit.masked_fill(~safe[:, None, :], -torch.inf).softmax(-1)
         ss = (aa * torch.einsum("bhd,bcd->bch", V[hi], V[ci])).sum(-1).cpu().numpy()

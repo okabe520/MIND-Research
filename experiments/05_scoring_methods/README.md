@@ -1,6 +1,6 @@
 # Fixed-Checkpoint Scoring
 
-`tools/evaluate.py` and `src/analysis/inference_bench_common.py` score full MINER, category-only pooling, uniform averaging and shared-content attention using one Full-BERT checkpoint. This is distinct from independent category-pooling training.
+`tools/evaluate.py` and `src/analysis/inference_bench_common.py` score full MINER, category-only pooling, uniform averaging and shared-content attention using one Full-BERT checkpoint. This is distinct from independent category-pooling training. Shared attention uses a single load-time averaged context code; `python run.py evaluate --methods shared,shared_reference` compares it with the original calculation.
 
 ```powershell
 python run.py compare --device cpu --limit 8

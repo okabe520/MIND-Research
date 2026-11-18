@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "src/analysis")]
 os.environ["MINER_INFERENCE_BENCH_OUT"] = str(ROOT / "outputs/smoke")
 import inference_bench_common as c
+from shared_attention import SharedAttention, reference_shared_logits
+from external_test import shared_scores
 
 
 def main():
@@ -31,6 +33,19 @@ def main():
         assert torch.allclose(direct[2], V[3] @ V[ci[2]].T, atol=2e-6)
         shorter, _ = head(V[hi[:1, :2]], V[ci[:1]], cat[hi[:1, :2]], cat[ci[:1]], hi[:1, :2] != 0)
         assert torch.allclose(shorter, direct[:1], atol=2e-6)
+        shared = SharedAttention(head.codes).eval()
+        assert shared.shared_code.shape == (4,)
+        assert not list(shared.parameters()) and not shared.shared_code.requires_grad
+        projected = cache["Z"][hi]
+        torch.testing.assert_close(shared(projected), reference_shared_logits(head.codes, projected), atol=2e-6, rtol=2e-6)
+        torch.testing.assert_close(shared(projected[0]), reference_shared_logits(head.codes, projected[0]), atol=2e-6, rtol=2e-6)
+        reference = lambda z: reference_shared_logits(head.codes, z)
+        optimized = shared_scores(c, head, cache, hi, ci, cat, shared)
+        expected = shared_scores(c, head, cache, hi, ci, cat, reference)
+        torch.testing.assert_close(optimized, expected, atol=2e-6, rtol=2e-6)
+        assert torch.equal(optimized[1], torch.zeros(2))
+        shortened = shared_scores(c, head, cache, hi[:1, :2], ci[:1], cat, shared)
+        torch.testing.assert_close(shortened, optimized[:1], atol=2e-6, rtol=2e-6)
     for p in [
         ROOT / "run.py",
         *list((ROOT / "src").rglob("*.py")),
@@ -49,6 +64,8 @@ def main():
                     "finite empty history and zero scores",
                     "single history dot product",
                     "padding invariance",
+                    "frozen single-query shared attention vs 32-logit reference",
+                    "shared external scoring, empty history and padding",
                     "compile all source",
                     "experiment entry paths",
                 ],

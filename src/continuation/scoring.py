@@ -5,6 +5,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 from scipy.stats import rankdata
+from analysis.shared_attention import SharedAttention
 METHODS=['full','category','shared','uniform']
 def metric(y,s):
  y=np.asarray(y);n=len(y);p=int(y.sum());assert 0<p<n
@@ -30,19 +31,19 @@ def evaluate(t,out,step,check):
     V[i:i+128]=v.float()
    torch.cuda.synchronize();encseconds=time.perf_counter()-encstart
    # Every state receives its own saved vectors; never borrow the old five-epoch cache.
-   np.save(out/'news_vectors.npy',V.cpu().numpy());head=t.model.head;Z=torch.tanh(head.wh(V));Q=F.gelu(head.we(V));nc=t.model.nc
+   np.save(out/'news_vectors.npy',V.cpu().numpy());head=t.model.head;shared_attention=SharedAttention(head.codes).eval();Z=torch.tanh(head.wh(V));Q=F.gelu(head.we(V));nc=t.model.nc
    order=sorted(range(len(ev)),key=lambda j:len(ev[j]['c']))
    for a in range(0,len(order),16):
     check();ix=order[a:a+16];ee=[ev[j] for j in ix];H=max(1,max(len(e['h']) for e in ee));C=max(len(e['c']) for e in ee)
     hi=torch.tensor([e['h']+[0]*(H-len(e['h'])) for e in ee],device='cuda');ci=torch.tensor([e['c']+[0]*(C-len(e['c'])) for e in ee],device='cuda');valid=hi!=0;safe=valid.clone();safe[~safe.any(-1),0]=True
-    histories=V[hi];base=head.codes@Z[hi].transpose(-1,-2);bias=head.similarity[:,nc[hi]].permute(1,0,2)
+    histories=V[hi];shared_base=shared_attention(Z[hi]);base=head.codes@Z[hi].transpose(-1,-2);bias=head.similarity[:,nc[hi]].permute(1,0,2)
     alpha=(base[:,None]+head.lam*bias[:,:,None]).masked_fill(~safe[:,None,None],-torch.inf).softmax(-1)
     interests=torch.einsum('bgkh,bhd->bgkd',alpha,histories);mean=(histories*valid[:,:,None]).sum(1)/valid.sum(1).clamp_min(1)[:,None];parts={k:[] for k in METHODS}
     for j in range(0,C,32):
      ids=ci[:,j:j+32];cand=V[ids];cats=nc[ids];E=interests[torch.arange(len(ix),device='cuda')[:,None],cats]
      parts['full'].append(((E*cand[:,:,None]).sum(-1)*(E*Q[ids][:,:,None]).sum(-1).softmax(-1)).sum(-1))
      cb=head.lam*head.similarity[cats[:,:,None],nc[hi][:,None,:]];dots=torch.einsum('bhd,bcd->bch',histories,cand)
-     catweights=cb.masked_fill(~safe[:,None],-torch.inf).softmax(-1);sharedweights=(base.mean(1)[:,None]+cb).masked_fill(~safe[:,None],-torch.inf).softmax(-1)
+     catweights=cb.masked_fill(~safe[:,None],-torch.inf).softmax(-1);sharedweights=(shared_base[:,None]+cb).masked_fill(~safe[:,None],-torch.inf).softmax(-1)
      parts['category'].append((catweights*dots).sum(-1));parts['shared'].append((sharedweights*dots).sum(-1));parts['uniform'].append((mean[:,None]*cand).sum(-1))
     for k in METHODS:
      batch=torch.cat(parts[k],-1).cpu().numpy()

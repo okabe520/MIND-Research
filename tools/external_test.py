@@ -158,12 +158,12 @@ def events_with_mapping(data, labels):
     return events
 
 
-def shared_scores(c, head, cache, hi, ci, cat):
+def shared_scores(c, head, cache, hi, ci, cat, shared_attention):
     # Same equation as tools/evaluate.py and analysis/signal_coverage_shared.py.
     valid = hi != 0
     safe = valid.clone()
     safe[~safe.any(-1), 0] = True
-    base = (head.codes @ cache['Z'][hi].transpose(-1, -2)).mean(1)
+    base = shared_attention(cache['Z'][hi])
     logit = base[:, None] + head.lam * head.similarity[cat[ci][:, :, None], cat[hi][:, None, :]]
     weights = logit.masked_fill(~safe[:, None], -c.torch.inf).softmax(-1)
     return (weights * c.torch.einsum('bhd,bcd->bch', cache['V'][hi], cache['V'][ci])).sum(-1)
@@ -212,6 +212,7 @@ def check_or_evaluate(a):
     os.environ['MINER_INFERENCE_BENCH_OUT'] = str(a.out)
     sys.path.insert(0, str(ROOT / 'src/analysis'))
     import inference_bench_common as c
+    from shared_attention import SharedAttention
     torch, np = c.torch, c.np
     env = c.safe_environment()
     torch.manual_seed(protocol['seed'])
@@ -240,6 +241,7 @@ def check_or_evaluate(a):
             torch.cuda.synchronize()
             enc_seconds = time.perf_counter() - encode_start
             head = model.head
+            shared_attention = SharedAttention(head.codes).eval() if kind == 'full' else None
             # Free the encoder before ranking; retained head uses the exact loaded weights.
             del model
             gc.collect()
@@ -255,7 +257,7 @@ def check_or_evaluate(a):
                 if kind == 'full':
                     scores['full'] = c.match_A(head, cache, c.history_A(head, cache, hi, cat), ci, cat)
                     scores['category'] = c.match_B(head, cache, c.history_B(head, cache, hi, cat), ci, cat)
-                    scores['shared'] = shared_scores(c, head, cache, hi, ci, cat)
+                    scores['shared'] = shared_scores(c, head, cache, hi, ci, cat, shared_attention)
                 else:
                     scores['simplified'] = c.match_B(head, cache, c.history_B(head, cache, hi, cat), ci, cat)
                 if a.stage == 'check':
@@ -269,7 +271,7 @@ def check_or_evaluate(a):
                         if not hh.any():
                             assert torch.count_nonzero(fast) == 0
                             if kind == 'full':
-                                assert torch.count_nonzero(shared_scores(c, head, cache, hh, ci, cat)) == 0
+                                assert torch.count_nonzero(shared_scores(c, head, cache, hh, ci, cat, shared_attention)) == 0
                 for method, value in scores.items():
                     if not torch.isfinite(value).all():
                         raise ValueError('Nonfinite scores: ' + method)

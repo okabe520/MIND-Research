@@ -24,12 +24,14 @@ def main():
     sys.path.insert(0, str(ROOT / "src/analysis"))
     import inference_bench_common as c
 
+    from shared_attention import SharedAttention, reference_shared_logits
+
     torch, np = c.torch, c.np
     torch.set_num_threads(1)
     if a.limit is not None and a.limit < 1:
         raise SystemExit("--limit must be positive")
     methods = a.methods.split(",")
-    assert set(methods) <= set(["full", "category", "uniform", "shared"])
+    assert set(methods) <= set(["full", "category", "uniform", "shared", "shared_reference"])
     data = c.read(Path(resolve("assets/frozen/full_data.json")))
     ev = data["events"]["validation"]
     ev = ev[: a.limit] if a.limit else ev
@@ -44,6 +46,7 @@ def main():
         raise ValueError("Selected Full-BERT model failed its integrity check")
     head, _ = c.load_heads()
     head = head.to(a.device)
+    shared_attention = SharedAttention(head.codes).to(a.device).eval()
     pred = {k: [None] * len(ev) for k in methods}
     cache = c.prepare("A", head, V)
     begin = time.perf_counter()
@@ -64,8 +67,12 @@ def main():
                         "bd,bcd->bc", V[hi].sum(1) / valid.sum(-1).clamp_min(1)[:, None], V[ci]
                     )
                 else:
-                    # Same shared-content equation as signal_coverage_shared.py.
-                    base = (head.codes @ cache["Z"][hi].transpose(-1, -2)).mean(1)
+                    projected = cache["Z"][hi]
+                    base = (
+                        reference_shared_logits(head.codes, projected)
+                        if kind == "shared_reference"
+                        else shared_attention(projected)
+                    )
                     logit = (
                         base[:, None]
                         + head.lam * head.similarity[cat[ci][:, :, None], cat[hi][:, None, :]]
