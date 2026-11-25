@@ -1,0 +1,11 @@
+{
+  "split": "Chronological November 14",
+  "impressions": 30270,
+  "candidates": 1222429,
+  "metrics": {
+    "AUC": 0.5843660689021969,
+    "MRR": 0.26030278906388227,
+    "nDCG@5": 0.27481970611596607,
+    "nDCG@10": 0.3353021050348917
+  }
+}
