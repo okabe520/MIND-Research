@@ -1,0 +1,23 @@
+{
+  "method": "Frozen BERT title mean-history cosine",
+  "encoder": "google-bert/bert-base-uncased",
+  "max_title_tokens": 20,
+  "pooling": "Mean raw history CLS; cosine against each candidate CLS",
+  "tie_rule": "Average ranks for AUC; NumPy reverse argsort for MRR and nDCG (repository convention)",
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695,
+  "encoding": {
+    "repo": "google-bert/bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "frozen": true,
+    "pool": "raw last_hidden_state CLS; no L2 normalization",
+    "dim": 768,
+    "max_tokens_including_specials": 20,
+    "encoding_seconds": 45.34398200000214,
+    "news": 65238,
+    "torch": "2.5.1+cu121",
+    "GPU": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "CUDA_peak_allocated_MB": 509.6083984375
+  }
+}

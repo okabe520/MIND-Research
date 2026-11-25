@@ -114,5 +114,18 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "frozen_bert": {
+    "level": 3,
+    "name": "Frozen BERT title cosine",
+    "path": "level_3/frozen_bert",
+    "arguments": [
+      "--data",
+      "--encoding",
+      "--out",
+      "--vectors"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }

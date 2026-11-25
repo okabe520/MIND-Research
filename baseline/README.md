@@ -18,6 +18,7 @@ The chronological holdout is November 14 with 30,270 impressions and 1,222,429 c
 | 3 | [Hierarchical category frequency](level_3/hierarchical_category/README.md) | 59.5239 | 26.3119 | 27.8712 | 33.9538 | Internal and full Dev |
 | 3 | [Subcategory frequency](level_3/subcategory_frequency/README.md) | 58.4366 | 26.0303 | 27.4820 | 33.5302 | Internal and full Dev |
 | 3 | [Category frequency](level_3/category_frequency/README.md) | 57.5858 | 23.9992 | 25.0609 | 31.3092 | Internal and full Dev |
+| 3 | [Frozen BERT title cosine](level_3/frozen_bert/README.md) | 51.8617 | 21.8673 | 22.1874 | 28.0787 | Internal and full Dev |
 
 ## Official Dev
 
@@ -35,6 +36,7 @@ November 15 contains 73,152 impressions and 2,740,998 candidates. Official Dev u
 | 3 | [Subcategory frequency](level_3/subcategory_frequency/README.md) | 60.2962 | 29.3031 | 31.8646 | 37.7772 | Internal and full Dev |
 | 3 | [Category frequency](level_3/category_frequency/README.md) | 59.6830 | 27.1584 | 29.0886 | 35.3493 | Internal and full Dev |
 | 3 | [Title TF-IDF cosine](level_3/tfidf/README.md) | 55.5074 | 26.4261 | 27.8703 | 34.0845 | Internal and full Dev |
+| 3 | [Frozen BERT title cosine](level_3/frozen_bert/README.md) | 55.1846 | 24.8537 | 26.2454 | 32.1076 | Internal and full Dev |
 
 ## Data and execution
 

@@ -1,0 +1,10 @@
+{
+  "internal_score_recomputation": {
+    "impressions": 30270,
+    "candidates": 1222429,
+    "maximum_metric_difference": 0.0
+  },
+  "official_dev_cohort": "Full original candidates",
+  "dev_metric_checks": "All rank-file IDs and permutations, full aggregates and 129 exact exposure calculations",
+  "implementation": "Fixed recipe; no Dev-driven fitting or checkpoint selection"
+}
