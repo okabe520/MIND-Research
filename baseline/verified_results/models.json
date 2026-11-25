@@ -65,5 +65,17 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "category_frequency": {
+    "level": 3,
+    "name": "Category frequency",
+    "path": "level_3/category_frequency",
+    "arguments": [
+      "--data",
+      "--out",
+      "--root"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }

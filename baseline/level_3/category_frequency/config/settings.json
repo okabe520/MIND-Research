@@ -1,0 +1,8 @@
+{
+  "method": "History category frequency",
+  "scoring": "Fraction of supplied historical clicks in the candidate's top-level category",
+  "tie_rule": "Average ranks for AUC; NumPy reverse argsort for MRR and nDCG (repository convention)",
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695
+}
