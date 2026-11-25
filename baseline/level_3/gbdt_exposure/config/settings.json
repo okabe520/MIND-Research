@@ -1,0 +1,65 @@
+{
+  "method": "Text-free histogram gradient boosting with article exposure counts",
+  "features": [
+    "smoothed_ctr",
+    "category_frequency",
+    "subcategory_frequency",
+    "prior_article_exposures"
+  ],
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": null,
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 60,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 20261120,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "boosting_iterations": 60,
+  "fitting_protocol": [
+    {
+      "date": "2019-11-09",
+      "prior_candidate_exposures": 0,
+      "fit_rows": 0
+    },
+    {
+      "date": "2019-11-10",
+      "prior_candidate_exposures": 524529,
+      "fit_rows": 520041
+    },
+    {
+      "date": "2019-11-11",
+      "prior_candidate_exposures": 1044570,
+      "fit_rows": 1166308
+    },
+    {
+      "date": "2019-11-12",
+      "prior_candidate_exposures": 2210878,
+      "fit_rows": 1178464
+    },
+    {
+      "date": "2019-11-13",
+      "prior_candidate_exposures": 3389342,
+      "fit_rows": 1231673
+    }
+  ],
+  "fit_candidates": 4096486,
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695,
+  "ctr_prior_exposures": 20
+}

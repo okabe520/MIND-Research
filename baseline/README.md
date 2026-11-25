@@ -16,6 +16,7 @@ The chronological holdout is November 14 with 30,270 impressions and 1,222,429 c
 | 2 | [UserKNN](level_2/userknn/README.md) | 50.2486 | 20.5497 | 20.5670 | 26.5889 | Internal and full Dev |
 | 3 | [Metadata GBDT](level_3/gbdt_metadata/README.md) | 62.0197 | 27.6254 | 29.3355 | 35.3163 | Internal and full Dev |
 | 3 | [GBDT with previous-day CTR](level_3/gbdt_recent_ctr/README.md) | 61.5767 | 27.5208 | 29.0773 | 35.2840 | Internal and full Dev |
+| 3 | [GBDT with article exposure count](level_3/gbdt_exposure/README.md) | 61.6430 | 27.3147 | 28.9386 | 34.9946 | Internal and full Dev |
 | 3 | [Metadata logistic regression](level_3/logistic_metadata/README.md) | 61.9665 | 26.8059 | 28.3864 | 34.7190 | Internal and full Dev |
 | 3 | [Title TF-IDF cosine](level_3/tfidf/README.md) | 57.7988 | 26.8986 | 28.3688 | 34.1540 | Internal and full Dev |
 | 3 | [Hierarchical category frequency](level_3/hierarchical_category/README.md) | 59.5239 | 26.3119 | 27.8712 | 33.9538 | Internal and full Dev |
@@ -38,6 +39,7 @@ November 15 contains 73,152 impressions and 2,740,998 candidates. Official Dev u
 | 3 | [GBDT with previous-day CTR](level_3/gbdt_recent_ctr/README.md) | 62.0641 | 29.8879 | 32.5197 | 38.4955 | Internal and full Dev |
 | 3 | [Metadata GBDT](level_3/gbdt_metadata/README.md) | 61.8326 | 29.8316 | 32.4636 | 38.4184 | Internal and full Dev |
 | 3 | [Hierarchical category frequency](level_3/hierarchical_category/README.md) | 61.6974 | 29.7912 | 32.4379 | 38.4127 | Internal and full Dev |
+| 3 | [GBDT with article exposure count](level_3/gbdt_exposure/README.md) | 61.5836 | 29.7373 | 32.4315 | 38.3677 | Internal and full Dev |
 | 3 | [Metadata logistic regression](level_3/logistic_metadata/README.md) | 62.3963 | 29.7742 | 32.2389 | 38.3579 | Internal and full Dev |
 | 3 | [Subcategory frequency](level_3/subcategory_frequency/README.md) | 60.2962 | 29.3031 | 31.8646 | 37.7772 | Internal and full Dev |
 | 3 | [Category frequency](level_3/category_frequency/README.md) | 59.6830 | 27.1584 | 29.0886 | 35.3493 | Internal and full Dev |

@@ -172,5 +172,20 @@
       "ctr"
     ],
     "verification": "Internal and full Dev"
+  },
+  "gbdt_exposure": {
+    "level": 3,
+    "name": "GBDT with article exposure count",
+    "path": "level_3/gbdt_exposure",
+    "arguments": [
+      "--data",
+      "--news-zips",
+      "--out",
+      "--root"
+    ],
+    "dependencies": [
+      "ctr"
+    ],
+    "verification": "Internal and full Dev"
   }
 }

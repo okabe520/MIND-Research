@@ -1,0 +1,14 @@
+{
+  "split": "dev",
+  "impressions": 73152,
+  "candidates": 2740998,
+  "empty_histories": 2214,
+  "metrics": {
+    "AUC": 0.615836284681742,
+    "MRR": 0.29737279781212794,
+    "nDCG@5": 0.32431526593681365,
+    "nDCG@10": 0.3836769881102502
+  },
+  "ranking": "Descending score, ordinal ties in original candidate order",
+  "history_cap": 50
+}
