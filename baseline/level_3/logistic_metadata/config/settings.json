@@ -1,0 +1,43 @@
+{
+  "method": "Text-free logistic regression",
+  "coefficients": {
+    "smoothed_ctr": 8.570933891854024,
+    "category_frequency": 0.5548400058049013,
+    "subcategory_frequency": 2.22609053983261
+  },
+  "intercept": -3.7396480765496265,
+  "C": 1.0,
+  "lbfgs_iterations": 26,
+  "fitting_protocol": [
+    {
+      "date": "2019-11-09",
+      "prior_candidate_exposures": 0,
+      "fit_rows": 0
+    },
+    {
+      "date": "2019-11-10",
+      "prior_candidate_exposures": 524529,
+      "fit_rows": 520041
+    },
+    {
+      "date": "2019-11-11",
+      "prior_candidate_exposures": 1044570,
+      "fit_rows": 1166308
+    },
+    {
+      "date": "2019-11-12",
+      "prior_candidate_exposures": 2210878,
+      "fit_rows": 1178464
+    },
+    {
+      "date": "2019-11-13",
+      "prior_candidate_exposures": 3389342,
+      "fit_rows": 1231673
+    }
+  ],
+  "fit_candidates": 4096486,
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695,
+  "ctr_prior_exposures": 20
+}

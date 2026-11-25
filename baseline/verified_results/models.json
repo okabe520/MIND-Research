@@ -127,5 +127,20 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "logistic_metadata": {
+    "level": 3,
+    "name": "Metadata logistic regression",
+    "path": "level_3/logistic_metadata",
+    "arguments": [
+      "--data",
+      "--news-zips",
+      "--out",
+      "--root"
+    ],
+    "dependencies": [
+      "ctr"
+    ],
+    "verification": "Internal and full Dev"
   }
 }
