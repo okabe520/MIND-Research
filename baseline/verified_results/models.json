@@ -31,5 +31,16 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "itemknn": {
+    "level": 2,
+    "name": "ItemKNN",
+    "path": "level_2/itemknn",
+    "arguments": [
+      "--data",
+      "--out"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "method": "ItemKNN",
+  "k": 20,
+  "fit": "Binary user-by-item pairs from positive training exposure labels only",
+  "scoring": "Sum of top-k distinct history-item cosine similarities; exclude self; no fallback",
+  "tie_rule": "Average ranks for AUC; NumPy reverse argsort for MRR and nDCG (repository convention)",
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695
+}
