@@ -8,6 +8,7 @@ The chronological holdout is November 14 with 30,270 impressions and 1,222,429 c
 
 | Level | Model | AUC | MRR | nDCG@5 | nDCG@10 | Verification |
 |---|---|---:|---:|---:|---:|---|
+| 1 | [Smoothed article CTR](level_1/ctr/README.md) | 57.3909 | 23.4460 | 24.1099 | 30.2826 | Internal and full Dev |
 | 1 | [Click popularity](level_1/popularity/README.md) | 51.6296 | 21.5106 | 21.6906 | 27.7893 | Internal and full Dev |
 
 ## Official Dev
@@ -16,6 +17,7 @@ November 15 contains 73,152 impressions and 2,740,998 candidates. Official Dev u
 
 | Level | Model | AUC | MRR | nDCG@5 | nDCG@10 | Verification |
 |---|---|---:|---:|---:|---:|---|
+| 1 | [Smoothed article CTR](level_1/ctr/README.md) | 52.3078 | 22.2906 | 22.8022 | 29.3212 | Internal and full Dev |
 | 1 | [Click popularity](level_1/popularity/README.md) | 49.7061 | 21.3619 | 21.5827 | 27.9107 | Internal and full Dev |
 
 ## Data and execution

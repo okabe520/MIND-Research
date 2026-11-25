@@ -9,5 +9,16 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "ctr": {
+    "level": 1,
+    "name": "Smoothed article CTR",
+    "path": "level_1/ctr",
+    "arguments": [
+      "--data",
+      "--out"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }
