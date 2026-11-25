@@ -1,0 +1,13 @@
+{
+  "impressions": 73152,
+  "candidates": 2740998,
+  "empty_histories": 2214,
+  "ranking": "Descending score, ordinal ties in original candidate order",
+  "metrics": {
+    "AUC": 0.49706134771465993,
+    "MRR": 0.21361943196935065,
+    "nDCG@5": 0.21582692392206368,
+    "nDCG@10": 0.2791072316705717
+  },
+  "history_cap": 50
+}

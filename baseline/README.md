@@ -1,0 +1,23 @@
+# MIND-small baselines
+
+Scores are percentages. Each entry links to its configuration, results and execution instructions.
+
+## Internal validation
+
+The chronological holdout is November 14 with 30,270 impressions and 1,222,429 candidates.
+
+| Level | Model | AUC | MRR | nDCG@5 | nDCG@10 | Verification |
+|---|---|---:|---:|---:|---:|---|
+| 1 | [Click popularity](level_1/popularity/README.md) | 51.6296 | 21.5106 | 21.6906 | 27.7893 | Internal and full Dev |
+
+## Official Dev
+
+November 15 contains 73,152 impressions and 2,740,998 candidates. Official Dev uses original candidate position for score ties. Each model receives at most the last 50 supplied historical clicks.
+
+| Level | Model | AUC | MRR | nDCG@5 | nDCG@10 | Verification |
+|---|---|---:|---:|---:|---:|---|
+| 1 | [Click popularity](level_1/popularity/README.md) | 49.7061 | 21.3619 | 21.5827 | 27.9107 | Internal and full Dev |
+
+## Data and execution
+
+Obtain the [MIND-small Train and Dev ZIPs](https://msnews.github.io/) and place them under `raw/` in a writable asset directory. The chronological scoring entry point builds its own dataset views. Install the CPU dependencies with python -m pip install -r baseline/requirements-cpu.txt. The model pages give extra dependencies and execution commands. See [evaluation records](verification_records/README.md) for metric definitions and tie handling.

@@ -1,0 +1,13 @@
+{
+  "popularity": {
+    "level": 1,
+    "name": "Click popularity",
+    "path": "level_1/popularity",
+    "arguments": [
+      "--data",
+      "--out"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
+  }
+}
