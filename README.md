@@ -1,4 +1,4 @@
-# MINER Research
+# MIND-Research
 
 MIND-small news recommendation experiments: Full-BERT MINER, frozen-BERT Dynamic K, structural allocation, ranking-signal analysis, independent category pooling, inference efficiency, and empty-history fallback. The experiments examine what multiple interests contribute and what can be simplified at inference.
 
@@ -24,8 +24,8 @@ PowerShell example on F drive:
 
 ```powershell
 Set-Location F:\
-git clone https://github.com/okabe520/MINER-Research.git
-Set-Location F:\MINER-Research
+git clone https://github.com/okabe520/MIND-Research.git
+Set-Location F:\MIND-Research
 py -3.11 -m venv .venv
 Set-ExecutionPolicy -Scope Process Bypass
 .\.venv\Scripts\Activate.ps1
