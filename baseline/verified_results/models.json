@@ -42,5 +42,16 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "userknn": {
+    "level": 2,
+    "name": "UserKNN",
+    "path": "level_2/userknn",
+    "arguments": [
+      "--data",
+      "--out"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }

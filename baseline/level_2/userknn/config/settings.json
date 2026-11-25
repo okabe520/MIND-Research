@@ -1,0 +1,11 @@
+{
+  "method": "UserKNN",
+  "k": 20,
+  "fit": "Binary positive training user-item interactions",
+  "scoring": "Cosine of train-known supplied history against training users; exclude self; similarity-weighted neighbor clicks; zero if no signal",
+  "neighbor_ties": "Ascending training user ID",
+  "tie_rule": "Average ranks for AUC; NumPy reverse argsort for MRR and nDCG (repository convention)",
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695
+}
