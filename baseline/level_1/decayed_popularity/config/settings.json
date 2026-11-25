@@ -1,0 +1,9 @@
+{
+  "method": "Time-decayed train-click popularity",
+  "half_life_hours": 24,
+  "formula": "Sum of 2^(-age_hours / 24) over training clicks per item",
+  "tie_rule": "Average ranks for AUC; NumPy reverse argsort for MRR and nDCG (repository convention)",
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695
+}

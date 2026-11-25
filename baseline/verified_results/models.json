@@ -20,5 +20,16 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "decayed_popularity": {
+    "level": 1,
+    "name": "Time-decayed popularity",
+    "path": "level_1/decayed_popularity",
+    "arguments": [
+      "--data",
+      "--out"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }
