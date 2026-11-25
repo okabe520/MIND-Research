@@ -157,5 +157,20 @@
       "ctr"
     ],
     "verification": "Internal and full Dev"
+  },
+  "gbdt_recent_ctr": {
+    "level": 3,
+    "name": "GBDT with previous-day CTR",
+    "path": "level_3/gbdt_recent_ctr",
+    "arguments": [
+      "--data",
+      "--news-zips",
+      "--out",
+      "--root"
+    ],
+    "dependencies": [
+      "ctr"
+    ],
+    "verification": "Internal and full Dev"
   }
 }
