@@ -142,5 +142,20 @@
       "ctr"
     ],
     "verification": "Internal and full Dev"
+  },
+  "gbdt_metadata": {
+    "level": 3,
+    "name": "Metadata GBDT",
+    "path": "level_3/gbdt_metadata",
+    "arguments": [
+      "--data",
+      "--news-zips",
+      "--out",
+      "--root"
+    ],
+    "dependencies": [
+      "ctr"
+    ],
+    "verification": "Internal and full Dev"
   }
 }
