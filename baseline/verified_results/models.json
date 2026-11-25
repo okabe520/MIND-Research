@@ -89,5 +89,19 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "hierarchical_category": {
+    "level": 3,
+    "name": "Hierarchical category frequency",
+    "path": "level_3/hierarchical_category",
+    "arguments": [
+      "--data",
+      "--out",
+      "--root"
+    ],
+    "dependencies": [
+      "subcategory_frequency"
+    ],
+    "verification": "Internal and full Dev"
   }
 }
