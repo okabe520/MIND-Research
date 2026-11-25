@@ -53,5 +53,17 @@
     ],
     "dependencies": [],
     "verification": "Internal and full Dev"
+  },
+  "bpr_recommenders": {
+    "level": 2,
+    "name": "Cornac BPR",
+    "path": "level_2/bpr_recommenders",
+    "arguments": [
+      "--data",
+      "--out",
+      "--root"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }

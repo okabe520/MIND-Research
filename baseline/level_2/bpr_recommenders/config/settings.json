@@ -1,0 +1,21 @@
+{
+  "method": "Cornac BPR",
+  "cornac": "3.2.0",
+  "config": {
+    "k": 200,
+    "max_iter": 200,
+    "learning_rate": 0.01,
+    "lambda_reg": 0.001,
+    "use_bias": true,
+    "num_threads": 1,
+    "seed": 42
+  },
+  "training_click_pairs": 188061,
+  "fit_users": 46012,
+  "fit_items": 6398,
+  "cold_start": "Unknown user: item bias. Unknown item: zero.",
+  "sampling": "Cornac samples unobserved items from its training click catalog",
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695
+}

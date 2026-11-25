@@ -11,6 +11,7 @@ The chronological holdout is November 14 with 30,270 impressions and 1,222,429 c
 | 1 | [Smoothed article CTR](level_1/ctr/README.md) | 57.3909 | 23.4460 | 24.1099 | 30.2826 | Internal and full Dev |
 | 1 | [Time-decayed popularity](level_1/decayed_popularity/README.md) | 51.7161 | 21.6987 | 21.9270 | 28.0204 | Internal and full Dev |
 | 1 | [Click popularity](level_1/popularity/README.md) | 51.6296 | 21.5106 | 21.6906 | 27.7893 | Internal and full Dev |
+| 2 | [Cornac BPR](level_2/bpr_recommenders/README.md) | 49.8700 | 20.7733 | 20.7917 | 26.8914 | Internal and full Dev |
 | 2 | [ItemKNN](level_2/itemknn/README.md) | 50.4434 | 20.6679 | 20.7020 | 26.7710 | Internal and full Dev |
 | 2 | [UserKNN](level_2/userknn/README.md) | 50.2486 | 20.5497 | 20.5670 | 26.5889 | Internal and full Dev |
 
@@ -25,6 +26,7 @@ November 15 contains 73,152 impressions and 2,740,998 candidates. Official Dev u
 | 1 | [Click popularity](level_1/popularity/README.md) | 49.7061 | 21.3619 | 21.5827 | 27.9107 | Internal and full Dev |
 | 2 | [UserKNN](level_2/userknn/README.md) | 49.9534 | 21.8864 | 22.4223 | 28.6816 | Internal and full Dev |
 | 2 | [ItemKNN](level_2/itemknn/README.md) | 49.8596 | 21.7609 | 22.2393 | 28.5059 | Internal and full Dev |
+| 2 | [Cornac BPR](level_2/bpr_recommenders/README.md) | 49.9227 | 21.3912 | 21.6233 | 27.9481 | Internal and full Dev |
 
 ## Data and execution
 
