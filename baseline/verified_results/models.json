@@ -103,5 +103,16 @@
       "subcategory_frequency"
     ],
     "verification": "Internal and full Dev"
+  },
+  "tfidf": {
+    "level": 3,
+    "name": "Title TF-IDF cosine",
+    "path": "level_3/tfidf",
+    "arguments": [
+      "--data",
+      "--out"
+    ],
+    "dependencies": [],
+    "verification": "Internal and full Dev"
   }
 }

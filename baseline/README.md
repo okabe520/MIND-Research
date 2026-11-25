@@ -14,6 +14,7 @@ The chronological holdout is November 14 with 30,270 impressions and 1,222,429 c
 | 2 | [Cornac BPR](level_2/bpr_recommenders/README.md) | 49.8700 | 20.7733 | 20.7917 | 26.8914 | Internal and full Dev |
 | 2 | [ItemKNN](level_2/itemknn/README.md) | 50.4434 | 20.6679 | 20.7020 | 26.7710 | Internal and full Dev |
 | 2 | [UserKNN](level_2/userknn/README.md) | 50.2486 | 20.5497 | 20.5670 | 26.5889 | Internal and full Dev |
+| 3 | [Title TF-IDF cosine](level_3/tfidf/README.md) | 57.7988 | 26.8986 | 28.3688 | 34.1540 | Internal and full Dev |
 | 3 | [Hierarchical category frequency](level_3/hierarchical_category/README.md) | 59.5239 | 26.3119 | 27.8712 | 33.9538 | Internal and full Dev |
 | 3 | [Subcategory frequency](level_3/subcategory_frequency/README.md) | 58.4366 | 26.0303 | 27.4820 | 33.5302 | Internal and full Dev |
 | 3 | [Category frequency](level_3/category_frequency/README.md) | 57.5858 | 23.9992 | 25.0609 | 31.3092 | Internal and full Dev |
@@ -33,6 +34,7 @@ November 15 contains 73,152 impressions and 2,740,998 candidates. Official Dev u
 | 3 | [Hierarchical category frequency](level_3/hierarchical_category/README.md) | 61.6974 | 29.7912 | 32.4379 | 38.4127 | Internal and full Dev |
 | 3 | [Subcategory frequency](level_3/subcategory_frequency/README.md) | 60.2962 | 29.3031 | 31.8646 | 37.7772 | Internal and full Dev |
 | 3 | [Category frequency](level_3/category_frequency/README.md) | 59.6830 | 27.1584 | 29.0886 | 35.3493 | Internal and full Dev |
+| 3 | [Title TF-IDF cosine](level_3/tfidf/README.md) | 55.5074 | 26.4261 | 27.8703 | 34.0845 | Internal and full Dev |
 
 ## Data and execution
 

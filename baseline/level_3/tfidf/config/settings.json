@@ -1,0 +1,16 @@
+{
+  "method": "Title TF-IDF mean history cosine",
+  "fitting": "Unique titles from training candidates and supplied training histories",
+  "vectorizer": {
+    "ngram_range": [
+      1,
+      1
+    ],
+    "stop_words": "english",
+    "min_df": 2
+  },
+  "tie_rule": "Average ranks for AUC; NumPy reverse argsort for MRR and nDCG (repository convention)",
+  "training": "MIND-small Train November 9 through November 13",
+  "history_cap": 50,
+  "train_impressions": 126695
+}
