@@ -1,0 +1,36 @@
+{
+  "checkpoints": {
+    "all_layers_one": {
+      "file": "epoch5_step7405_2b8bb164.pt",
+      "sha256": "78361f28dcb9c331f26475d8cbec9167b26e9ecd8268a202f512d15db7cd20fc",
+      "bytes": 1419585890,
+      "step": 7405,
+      "path": "F:\\MINER_Core_Matrix_K1\\runs\\all_layers\\checkpoints\\epoch5_step7405_2b8bb164.pt"
+    },
+    "last2_one": {
+      "file": "epoch5_step7405_2a160e8d.pt",
+      "sha256": "0b6d52529ebd6213b0c7f24626546b60587bd6106e49e86402db2cd8105e1f2b",
+      "bytes": 582627136,
+      "step": 7405,
+      "path": "F:\\MINER_Core_Matrix_K1\\runs\\last2\\checkpoints\\epoch5_step7405_2a160e8d.pt"
+    },
+    "all_layers_32": {
+      "file": "epoch5_verified_step7405_9d758452.pt",
+      "sha256": "a2f3c4215933210b2fe42147166c39af40990c63bbcadcc8fb5780e3929fb38a",
+      "bytes": 1420082914,
+      "step": 7405,
+      "path": "F:\\MINER_Local_20261024\\runs\\run-20261024-225216-235f2d\\checkpoints\\epoch5_verified_step7405_9d758452.pt"
+    },
+    "last2_32": {
+      "file": "epoch5_step7405_2ebe2502.pt",
+      "sha256": "85b38b1c1cc51a70cf3241640398d6652b23bd762d50891ab5ed0c45275c0391",
+      "bytes": 582701632,
+      "step": 7405,
+      "path": "F:\\MINER_BERT_Freeze_Control_20261122\\runs\\last2\\checkpoints\\epoch5_step7405_2ebe2502.pt"
+    }
+  },
+  "source_protocol": "F:\\MINER_Repro_Repair_20261111\\outputs\\external_temporal_20191115\\protocol.json",
+  "date": "2019-11-15",
+  "seed": 20261112,
+  "bootstrap_resamples": 1500
+}
