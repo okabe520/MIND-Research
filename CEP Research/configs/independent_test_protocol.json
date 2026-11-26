@@ -1,0 +1,15 @@
+{
+  "registered_utc": "2026-11-26T07:24:30.725Z",
+  "state": "preregistered before selection and any final score",
+  "small_gate": "Positive point difference in exact per-impression macro nDCG@10, frozen winner minus original UniTRec on canonical official MIND-small Dev.",
+  "large_source": "Original labeled MIND-large Dev release. Use the public Recommenders/MIND pin if the Microsoft Azure public endpoint is unavailable.",
+  "large_sampling": "Select the first 73152 by seeded BLAKE2 priority among eligible original rows, preserving original candidate order. If fewer, retain all. No resampling after evaluation.",
+  "sample_seed": 713152,
+  "eligibility": "Distinct users absent from raw MIND-small Train and Dev. No semantic duplicate of those raw records, independent of original impression IDs and candidate order. Event time must lie at least two calendar days after the final fixed Nov13 log cutoff. Preserve all histories and candidate sets. Verify scored rows have known news metadata and at least one clicked and unclicked item; missing required assets cause a blocker, not dropping eligible users.",
+  "confirmatory_endpoint": "Impression macro nDCG@10. Positive change and 95% paired user cluster interval above zero with two-sided cluster sign-flip p<0.05. The other three metrics are secondary and Holm corrected.",
+  "draws": 10000,
+  "statistics_seed": 740432,
+  "training": "Frozen Epoch2 UniTRec and locked winning scorer using only original eligible MIND-small resources. No large-click statistics enter scoring.",
+  "large_result_destination": "Separate from the MIND-small benchmark.",
+  "sample_size_rationale": "Targets the canonical 73,152-impression Small exam. The historic paired Small nDCG@10 interval had an approximate 0.07 percentage point half-width at this size. At comparable cluster variability this gives resolution well below a 0.20-point change. The actual Large uncertainty is assessed independently."
+}

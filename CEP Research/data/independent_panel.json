@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "repeated_candidate_slots": 0,
+    "impressions": 73152,
+    "candidates": 2717090,
+    "clicks": 111047,
+    "empty_histories": 2253,
+    "short_nonempty_histories": 5328
+  },
+  "dates": {
+    "15": 73152
+  },
+  "sample_users": 65927,
+  "eligible_users": 227320,
+  "eligible_impressions": 333169,
+  "overlap": {
+    "raw_rows": 376471,
+    "rows_with_small_user": 43301,
+    "repeated_identical_large_record": 1
+  },
+  "small_user_population": 94057,
+  "large_small_overlap_users": 28670,
+  "sampling_seed": 713152
+}

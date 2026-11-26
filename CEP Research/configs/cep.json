@@ -1,0 +1,21 @@
+{
+  "category_weight": 0.05,
+  "entity_weight": 0.05,
+  "empty_history_popularity_weight": 0.15,
+  "history_limit": 50,
+  "latest_log_date": "2019-11-13",
+  "independent_sampling_seed": 713152,
+  "paired_seed": 740432,
+  "draws": 10000,
+  "checkpoint_sha256": "f7773636e35bc0da2b18241acad651def26d15b9869b840c09a7d78df8050026",
+  "raw_archives": {
+    "MINDsmall_train.zip": "6ef97a271580b98ccfc4301ada55cc639423cb0576a78b8dcfcf74a4dbcc3194",
+    "MINDsmall_dev.zip": "d6ce515dcaa6b6d47ddf0a326eebc8a31b84735ae410285c9882ca2a06eec669",
+    "MINDlarge_dev.zip": "67b0437b48b6baee5655b6063a56d29edbcc92308fc0140555b0ae27263cf9e9"
+  },
+  "rank_sha256": {
+    "small": "b65eaf3f09e1094a440e2950b484a1e09107f07432909a124c82962d6e8373cf",
+    "large": "fa9b78a5ccff42a6903199f35cee9c0aa9bae6842a627a1075615ec8a8e2c8d9"
+  },
+  "tokenizer_sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e"
+}

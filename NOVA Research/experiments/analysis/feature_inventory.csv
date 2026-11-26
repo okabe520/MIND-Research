@@ -1,5 +1,0 @@
-Feature,Definition,Level,Primary source,Availability,Missing treatment
-Smoothed article CTR,(historical clicks + 20 * historical global CTR) / (historical exposures + 20),Item,Prior displayed-candidate labels,Closed previous dates,Use pooled CTR at zero exposure
-Category frequency,History matches at category level / max(1; history items),User-item,Supplied click history and news catalog,At scoring,Zero for empty history or no match
-Subcategory frequency,History matches at parent-category and subcategory level / max(1; history items),User-item,Supplied click history and news catalog,At scoring,Zero for empty history or no match
-Prior exposures,Raw cumulative count of displayed candidates with this news ID,Item,Prior impression-candidate logs,Closed previous dates,Zero for an ID unseen in source window

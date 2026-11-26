@@ -1,0 +1,72 @@
+{
+  "evaluation": "official",
+  "method": "Direct category + Direct entity + cold popularity",
+  "counts": {
+    "impressions": 73152,
+    "candidates": 2740998,
+    "clicks": 111383,
+    "users": 50000,
+    "empty_histories": 2214
+  },
+  "UniTRec": {
+    "AUC": 69.2199354784439,
+    "MRR": 33.98799046621062,
+    "nDCG@5": 37.97660546549633,
+    "nDCG@10": 43.93940752402497
+  },
+  "selected": {
+    "AUC": 69.36492915019993,
+    "MRR": 34.20975225894235,
+    "nDCG@5": 38.20196808536219,
+    "nDCG@10": 44.13465161245416
+  },
+  "pairs": [
+    {
+      "metric": "AUC",
+      "delta_pp": 0.144993671756032,
+      "ci95_low_pp": 0.11961757135788498,
+      "ci95_high_pp": 0.17004837950402257,
+      "p_value": 9.999000099990002e-05,
+      "adjusted_p": 0.00029997000299970003,
+      "paired_effect_sd_units": 0.04185792130206222,
+      "users": 50000,
+      "bootstrap_draws": 10000
+    },
+    {
+      "metric": "MRR",
+      "delta_pp": 0.22176179273172864,
+      "ci95_low_pp": 0.17363781013106633,
+      "ci95_high_pp": 0.27177034446455306,
+      "p_value": 9.999000099990002e-05,
+      "adjusted_p": 0.00029997000299970003,
+      "paired_effect_sd_units": 0.03303589927222984,
+      "users": 50000,
+      "bootstrap_draws": 10000
+    },
+    {
+      "metric": "nDCG@5",
+      "delta_pp": 0.22536261986585843,
+      "ci95_low_pp": 0.1705590320873103,
+      "ci95_high_pp": 0.2808345346751943,
+      "p_value": 9.999000099990002e-05,
+      "adjusted_p": 0.00029997000299970003,
+      "paired_effect_sd_units": 0.029997184354221818,
+      "users": 50000,
+      "bootstrap_draws": 10000
+    },
+    {
+      "metric": "nDCG@10",
+      "delta_pp": 0.1952440884291852,
+      "ci95_low_pp": 0.14982007761234586,
+      "ci95_high_pp": 0.24114612201653213,
+      "p_value": 9.999000099990002e-05,
+      "adjusted_p": 9.999000099990002e-05,
+      "paired_effect_sd_units": 0.030992675969068257,
+      "users": 50000,
+      "bootstrap_draws": 10000
+    }
+  ],
+  "primary_delta_pp": 0.1952440884291852,
+  "outperforms": true,
+  "confirmed": true
+}

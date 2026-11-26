@@ -1,7 +1,0 @@
-{
-  "wall_seconds": 555.3115478999971,
-  "common_feature_seconds": 0.5003830000059679,
-  "new_untrained_neural_models": 0,
-  "untrained_backbone_optimizer_updates": 0,
-  "GBDT_fits": 27
-}
