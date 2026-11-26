@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-26T15:39:37.737999+00:00",
+  "A": [
+    0.05,
+    0.05,
+    0.15
+  ],
+  "B": [
+    0.06,
+    0.075,
+    0.15
+  ],
+  "selection": "Maximum fixed impression-macro nDCG@10 on all 2500 Train holdout rows. Date-outer calibration excludes all outer-date users. Exact ties prefer the closest weights to A within each branch, then lexical order.",
+  "scoring": "Per-impression float32 z-scores, existing CEP branch formula, chronological d-2 count cutoff and original ranks for inactive branches.",
+  "primary": "nDCG@10",
+  "comparisons": "B versus A is the primary contrast in each panel. A and B versus UniTRec give context.",
+  "draws": 10000,
+  "seed": 740432,
+  "alpha": 0.05,
+  "tests": "Paired user-cluster percentile bootstrap and two-sided cluster sign flip. Holm correction across AUC, MRR and nDCG@5 within contrast.",
+  "gate": "Advance B to Large only if Small B-A nDCG@10 is positive with CI strictly above zero and p < .05. Adopt B only if both panels pass.",
+  "ablation": "After decision, evaluate all eight fixed-weight subsets on both panels; report paired gains versus original and full, marginal gains, C x E, and supplied-history strata."
+}

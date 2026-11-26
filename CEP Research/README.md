@@ -81,4 +81,6 @@ python "$cep/scripts/cep.py" selection
 
 This applies the original user-disjoint date-outer procedure to the full holdout and the 1,490-impression comparison panel. The [validation protocol](configs/validation_protocol.json), [candidate inventory](experiments/selection/original_candidate_inventory.csv), and [full trial table](experiments/selection/all_validation_trials.csv) describe the underlying experiments.
 
+[Weight sensitivity and factorial ablation](experiments/weight_analysis/README.md)
+
 [UniTRec paper](https://aclanthology.org/2023.acl-short.100/) · [Pinned author source](https://github.com/Veason-silverbullet/UniTRec/tree/e7ea2adfbaba8c2d27aac492e87d205000aba7b1) · [MIND paper](https://aclanthology.org/2020.acl-main.331/)
