@@ -17,7 +17,7 @@ This search tested **2,704 Category × Entity pairs** and **109 Popularity value
 
 B gained **0.05274 pp** on the pooled selection objective. Recalibrating in each of six outer date folds, with all outer-date users excluded from inner selection, lost **0.12628 pp** versus fixed A on the same pooled population. Only November 10 improved over A, and the fold-selected cold weight ranged from 0.03 to 0.64. The date-outer row measures the search procedure. B was picked using the full holdout. Five tested Category/Entity pairs were within 0.05 pp of the best non-empty score, with Category in 0.06–0.11 and Entity in 0.04–0.075. On eligible empty histories, weight 0.15 led, and 0.16–0.18 were within 0.05 pp. The small cold-start calibration sample and the date-outer results indicate limited weight stability. [Search summary](train_summary.json) · [Date folds](date_outer.csv) · [Category/entity grid](category_entity_surface.csv) · [Popularity grid](popularity_surface.csv)
 
-![Train-only CEP weight sensitivity](figures/weight_sensitivity.png)
+![Train-only CEP weight sensitivity](figures/weight_sensitivity.svg)
 
 ## Frozen comparison on MIND-small Dev
 
@@ -55,7 +55,7 @@ All eight variants use the same Epoch 2 checkpoint and evaluation rows. An inact
 
 [Small subgroup metrics](small_factorial_metrics.csv) · [Large subgroup metrics](large_factorial_metrics.csv) · [Small paired contrasts](small_factorial_paired.csv) · [Large paired contrasts](large_factorial_paired.csv)
 
-![All factorial combinations and incremental contributions](figures/factorial_ablation.png)
+![All factorial combinations and incremental contributions](figures/factorial_ablation.svg)
 
 ## Mechanism
 
@@ -72,11 +72,11 @@ Category supplies the largest individual point gain in both panels. Entity adds 
 
 Popularity changes only the empty-history branch. On Small, the 2,214 empty-history impressions (3.03%) fell by **0.4967 pp** [−0.6818, −0.2992]. On Large, the corresponding 2,253 impressions (3.08%) gained **0.0747 pp** [−0.1033, +0.2587]. Weighting the branch changes by impression count gives the full CEP gain exactly up to rounding. On Small, the non-empty branch contributes +0.21028 pp and the empty branch −0.01503 pp, giving +0.19524 pp. On Large, the two contributions are +0.17449 pp and +0.00230 pp, giving +0.17679 pp. The factorial outputs also verify identical per-impression metrics for variants that have the same active branch.
 
-![Effects by history presence and C by E interaction](figures/branch_and_interaction.png)
+![Effects by history presence and C by E interaction](figures/branch_and_interaction.svg)
 
 The largest CE gains appeared at supplied history lengths **6–10** (+0.291 pp Small, +0.268 pp Large) and **above 50** (+0.305 and +0.301 pp). At **1–5** the point estimates were weaker (+0.106 and +0.047 pp). The paired Small sign-flip p-value at 1–5 was 0.052. The analysis uses the original supplied length for grouping. The scorer still reads only the latest 50 articles. The pattern across groups is descriptive, with nominal intervals for each contrast. No subgroup was used to change the final weights.
 
-![Category and entity contributions by supplied history length](figures/history_length.png)
+![Category and entity contributions by supplied history length](figures/history_length.svg)
 
 ## Reproduction
 

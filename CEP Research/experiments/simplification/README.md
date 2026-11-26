@@ -1,6 +1,6 @@
-# Independent validation of UniTRec-CE
+# Independent Validation of Cold-start Popularity
 
-The category and entity weights were fixed at 0.05. UniTRec-CEP also applies a popularity weight of 0.15 on empty histories. UniTRec-CE returns the exact original UniTRec ranking on those impressions. A single Epoch 2 inference run supplied both scores for each candidate to all three methods.
+This study tests the contribution of popularity to UniTRec-CEP on empty histories using a new, user-disjoint MIND-large panel. UniTRec-CE is the ablation with popularity disabled. It returns the original UniTRec ranking on empty histories and uses the same category and entity weights of 0.05 as UniTRec-CEP on non-empty histories. UniTRec-CEP applies a popularity weight of 0.15 on empty histories. A single Epoch 2 inference run supplied both scores for each candidate to all three methods.
 
 ## Panel and decision rule
 
