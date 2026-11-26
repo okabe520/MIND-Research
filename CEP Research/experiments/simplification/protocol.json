@@ -1,0 +1,62 @@
+{
+  "frozen_utc": "2026-11-26T16:15:38.712685+00:00",
+  "seed": 2026112601,
+  "sample_size": 73152,
+  "design": "First 73152 distinct eligible impressions by seeded BLAKE2b-128 priority, then restore raw archive order. Apply the original semantic-duplicate rule and two-day cutoff. No selection by histories, outcomes, or model scores.",
+  "exclusions": "All MIND-small Train and Dev users, and all users in the previously evaluated MIND-large panel. The project records identify that panel as the only earlier Large evaluation.",
+  "source_prior_indices": [
+    "data/independent_indices.npz"
+  ],
+  "sample_indices_sha256": "2507d2a8892f84d8bcbbce9d04d4bc1eadefeec469310f1e403f4e78560f7585",
+  "sample_users": 65783,
+  "dates": {
+    "15": 73152
+  },
+  "counts": {
+    "raw_impressions": 376471,
+    "excluded_prior_panel_user_impressions": 121621,
+    "eligible_impressions": 211548,
+    "excluded_small_user_impressions": 43301,
+    "duplicate_records": 1,
+    "sample_candidates": 2762594,
+    "sample_empty": 2082
+  },
+  "users": {
+    "small": 94057,
+    "previous_panel": 65927,
+    "eligible": 161393,
+    "overlap_small": 0,
+    "overlap_previous": 0
+  },
+  "model_weights": {
+    "UniTRec": [
+      0,
+      0,
+      0
+    ],
+    "UniTRec-CEP": [
+      0.05,
+      0.05,
+      0.15
+    ],
+    "UniTRec-CE": [
+      0.05,
+      0.05,
+      0
+    ]
+  },
+  "checkpoint": "UniTRec Epoch 2",
+  "cfg_checkpoint_sha256": "f7773636e35bc0da2b18241acad651def26d15b9869b840c09a7d78df8050026",
+  "primary": "Impression-macro nDCG@10, reported on a 0\u2013100 scale",
+  "ranking": "Cached UniTRec order for UniTRec and CE at empty history. Original float32 CEP standardization and stable candidate order for active branches.",
+  "draws": 10000,
+  "paired_seed": 740432,
+  "alpha": 0.05,
+  "statistics": "Paired user-cluster percentile bootstrap, 95% two-sided intervals. Paired two-sided cluster sign flips for superiority, with Holm correction across AUC, MRR and nDCG@5 within contrast. Primary nDCG@10 unadjusted. All-pass adoption uses lower bounds of the two-sided intervals, equivalent to one-sided 97.5% lower bounds.",
+  "margins_pp": {
+    "all": 0.02,
+    "empty": 0.3
+  },
+  "margin_rationale": "An overall loss of 0.02 pp is about 10\u201311% of the earlier CEP gains of 0.195 and 0.177 pp, preserving about 89% or more on that scale. The separate 0.30 pp empty-history guardrail is tighter than the earlier Small cold-branch effect magnitude (0.497 pp); at the previously observed 3% prevalence it corresponds to about 0.009 pp overall. These are project-level practical tolerances fixed before new predictions.",
+  "adoption": "Adopt CE only if CE minus UniTRec on All has a lower 95% nDCG@10 bound above zero and two-sided p < .05, All CE minus CEP has lower bound > -0.02 pp, and Empty CE minus CEP has lower bound > -0.30 pp. Report superiority when CE minus CEP is positive with a lower bound above zero and p < .05. Non-empty branch must be identical."
+}
