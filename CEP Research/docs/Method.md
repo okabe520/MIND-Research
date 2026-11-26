@@ -28,15 +28,8 @@ $P_i$ counts clicked observations of the candidate in MIND-small Train through N
 
 ## Evaluation
 
-The full 2,500-impression author holdout selected the method by user-disjoint, date-outer nDCG@10. The 1,490-impression common subset is a secondary comparison. The independent panel uses a fixed sample of 73,152 MIND-large Dev impressions from users absent from MIND-small Train and Dev. Its sampling procedure and seed were fixed before results were read.
+The full 2,500-impression author holdout selected the method by user-disjoint, date-outer nDCG@10. The 1,490-impression common subset is a secondary comparison. Official MIND-small Dev had been examined before the final evaluation. The independent panel uses a fixed sample of 73,152 MIND-large Dev impressions from users absent from MIND-small Train and Dev. Its sampling procedure and seed were fixed before results were read.
 
 The primary endpoint is impression-macro nDCG@10. Intervals use 10,000 paired user-cluster bootstrap draws. Two-sided tests flip paired user clusters, with Holm correction across AUC, MRR, and nDCG@5.
 
 [Configuration](../configs/cep.json) · [Internal leaderboard](../experiments/selection/optimized_validation_leaderboard.csv) · [Small paired results](../results/small/paired.csv) · [Large paired results](../results/large/paired.csv)
-
-## Research decision
-
-- **Problem.** The NOVA direction used official Dev to discover the GBDT Exposure enhancement.
-- **Evidence.** Corrected comparison on all 2,500 author-held-out impressions ranked CEP first at 51.662294% outer nDCG@10. Exposure fusion was 0.331198 pp below UniTRec.
-- **Decision.** Adopt and freeze CEP after common internal validation.
-- **Outcome.** The frozen recipe improved all four metrics on official Small Dev and on the preregistered user-disjoint Large panel.

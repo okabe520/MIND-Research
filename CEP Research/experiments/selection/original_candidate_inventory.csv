@@ -1,7 +1,7 @@
 id,family,source,eligible,reason,configuration
 original,UniTRec,screen_leaderboard.csv,True,,"{""family"": ""reference"", ""id"": ""original"", ""type"": ""original""}"
-NOVA_V1,Baseline gbdt_exposure,Historical locked configuration,True,,"{""feat"": ""baseline_gbdt_exposure_v1"", ""id"": ""NOVA_V1"", ""type"": ""external_add"", ""w"": 0.2}"
-NOVA_optimized,Baseline gbdt_exposure,Historical locked configuration,True,,"{""feat"": ""baseline_gbdt_exposure_hpo"", ""id"": ""NOVA_optimized"", ""type"": ""external_add"", ""w"": 0.125}"
+gbdt_exposure_reference_fusion,Baseline gbdt_exposure,Historical locked configuration,True,,"{""feat"": ""baseline_gbdt_exposure_uncapped_history"", ""id"": ""gbdt_exposure_reference_fusion"", ""type"": ""external_add"", ""w"": 0.2}"
+gbdt_exposure_tuned_fusion,Baseline gbdt_exposure,Historical locked configuration,True,,"{""feat"": ""baseline_gbdt_exposure_tuned"", ""id"": ""gbdt_exposure_tuned_fusion"", ""type"": ""external_add"", ""w"": 0.125}"
 add_abstract_0.05,Direct abstract,screen_leaderboard.csv,True,,"{""family"": ""signal"", ""feat"": ""abstract"", ""id"": ""add_abstract_0.05"", ""type"": ""add"", ""w"": 0.05}"
 add_abstract_0.15,Direct abstract,screen_leaderboard.csv,True,,"{""family"": ""signal"", ""feat"": ""abstract"", ""id"": ""add_abstract_0.15"", ""type"": ""add"", ""w"": 0.15}"
 add_abstract_0.35,Direct abstract,screen_leaderboard.csv,True,,"{""family"": ""signal"", ""feat"": ""abstract"", ""id"": ""add_abstract_0.35"", ""type"": ""add"", ""w"": 0.35}"
