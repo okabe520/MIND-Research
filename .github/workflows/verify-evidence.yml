@@ -9,13 +9,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install numpy==1.26.4
-      - run: python run.py verify
+      - run: python "MINER Research/run.py" verify
       - name: Check Python syntax
         run: |
           python - <<'PY'
           from pathlib import Path
 
-          paths = [Path("run.py"), *Path("src").rglob("*.py"), *Path("tools").glob("*.py")]
+          paths = [p for project in ("MINER Research", "NOVA Research") for p in Path(project).rglob("*.py") if "author" not in p.parts]
           for path in paths:
               compile(path.read_text(encoding="utf-8-sig"), str(path), "exec")
           PY

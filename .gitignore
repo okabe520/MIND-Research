@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .cache/
 .ruff_cache/
+
+.env
+work/

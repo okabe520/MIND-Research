@@ -1,0 +1,109 @@
+{
+  "state": "completed",
+  "reason": null,
+  "scope": "last2",
+  "pilot": false,
+  "pid": 36040,
+  "step": 7405,
+  "elapsed_seconds": 10737.981803500006,
+  "validation": [
+    {
+      "metrics": [
+        0.6431919213166408,
+        0.29118375684320835,
+        0.3151689289100174,
+        0.37564539668868485
+      ],
+      "metrics_order": [
+        "AUC",
+        "MRR",
+        "nDCG5",
+        "nDCG10"
+      ],
+      "seconds": 57.325230899994494,
+      "impressions": 30270,
+      "complete_candidates": true,
+      "official_dev_used": false,
+      "epoch": 1
+    },
+    {
+      "metrics": [
+        0.6536333998766031,
+        0.29985885261496914,
+        0.3252741544732217,
+        0.3856150551687049
+      ],
+      "metrics_order": [
+        "AUC",
+        "MRR",
+        "nDCG5",
+        "nDCG10"
+      ],
+      "seconds": 56.606789299999946,
+      "impressions": 30270,
+      "complete_candidates": true,
+      "official_dev_used": false,
+      "epoch": 2
+    },
+    {
+      "metrics": [
+        0.6550016620781185,
+        0.2995479582503809,
+        0.32400346916193806,
+        0.38464204006163244
+      ],
+      "metrics_order": [
+        "AUC",
+        "MRR",
+        "nDCG5",
+        "nDCG10"
+      ],
+      "seconds": 55.06447900000785,
+      "impressions": 30270,
+      "complete_candidates": true,
+      "official_dev_used": false,
+      "epoch": 3
+    },
+    {
+      "metrics": [
+        0.6619840906054201,
+        0.30393581024902594,
+        0.3294990310745388,
+        0.390196063569281
+      ],
+      "metrics_order": [
+        "AUC",
+        "MRR",
+        "nDCG5",
+        "nDCG10"
+      ],
+      "seconds": 62.33769040000334,
+      "impressions": 30270,
+      "complete_candidates": true,
+      "official_dev_used": false,
+      "epoch": 4
+    },
+    {
+      "metrics": [
+        0.6622506709031164,
+        0.3038732312642226,
+        0.32981965211590525,
+        0.39039010157033344
+      ],
+      "metrics_order": [
+        "AUC",
+        "MRR",
+        "nDCG5",
+        "nDCG10"
+      ],
+      "seconds": 56.349365200003376,
+      "impressions": 30270,
+      "complete_candidates": true,
+      "official_dev_used": false,
+      "epoch": 5
+    }
+  ],
+  "recent_update_seconds": 1.4654956220000168,
+  "remaining_update_hours": 0.0,
+  "peak_cuda_allocated_MiB": 2009.626953125
+}

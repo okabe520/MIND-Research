@@ -1,0 +1,41 @@
+{
+  "protocol": {
+    "seed": 20261024,
+    "lr": 2e-05,
+    "batch": 128,
+    "microbatch": 32,
+    "epochs": 5,
+    "beta": 0.8,
+    "k": 1,
+    "context": 200,
+    "optimizer": "Adam",
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0,
+    "warmup_fraction": 0.1,
+    "amp": "bf16_bert_fp32_head",
+    "checkpointing": true,
+    "formal_budget_hours": 11,
+    "stage1_authorized": true,
+    "stage2_authorized": false,
+    "stage3_authorized": false,
+    "bert_scope": "all_layers"
+  },
+  "environment": {
+    "torch": "2.5.1+cu121",
+    "numpy": "1.26.4",
+    "transformers": "4.44.2",
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "tf32": false,
+    "dtype": "BF16_BERT_FP32_head"
+  },
+  "initial_parameters_equal_to_original": true,
+  "trainable_bert_parameters": 108891648,
+  "trainable_head_parameters": 743625,
+  "bert_train_mode_dropout_preserved": true,
+  "frozen_parameters": 0
+}

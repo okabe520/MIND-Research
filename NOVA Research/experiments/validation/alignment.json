@@ -1,0 +1,43 @@
+{
+  "universe": 65238,
+  "categories": [
+    "autos",
+    "entertainment",
+    "finance",
+    "foodanddrink",
+    "games",
+    "health",
+    "kids",
+    "lifestyle",
+    "middleeast",
+    "movies",
+    "music",
+    "news",
+    "northamerica",
+    "sports",
+    "travel",
+    "tv",
+    "video",
+    "weather"
+  ],
+  "train_impressions": 126695,
+  "internal_impressions": 2500,
+  "official_impressions": 73152,
+  "official_users": 50000,
+  "official_candidates": 2740998,
+  "train_history_cap": 50,
+  "archived_official_history_cap": null,
+  "author_training_impressions": 154465,
+  "author_internal_disjoint_from_author_fit": true,
+  "author_internal_dates": {
+    "11": 554,
+    "13": 470,
+    "12": 544,
+    "10": 233,
+    "14": 476,
+    "9": 223
+  },
+  "nov14_disjoint_from_gbdt_fit": true,
+  "candidate_order": "raw ZIP and aligned CSV/JSON assertion",
+  "seconds": 40.62670049999724
+}

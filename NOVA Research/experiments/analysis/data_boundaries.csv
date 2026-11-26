@@ -1,0 +1,8 @@
+Stage,Impression rows,Candidate rows,Dates,Rules
+Author fit,154465,,November 9–14,Original seeded Train split; four negative samples per positive group
+Author validation,2500,93147,November 9–14,Disjoint from author fit; selects best Epoch 2
+GBDT impression-slot log,126695,4621015,November 9–13,Log rows include both clicked and unclicked candidates
+GBDT initial count tables,,524529,November 9,Used to seed features; excluded as supervised targets
+GBDT supervised rows,,4096486,November 10–13,Label current row; article priors use earlier closed dates only
+Fusion selection,476,19491,November 14,Author holdout subset; no supervised refit
+Official Dev,73152,2740998,November 15,All candidates; closed count window ends November 13; original MIND labels only for analysis

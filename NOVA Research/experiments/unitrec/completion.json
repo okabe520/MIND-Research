@@ -1,0 +1,147 @@
+{
+  "checkpoint_best_epoch": 2,
+  "checkpoint_final_epoch": 2,
+  "resource_snapshot": {
+    "ram_available": 5588574208,
+    "ram_total": 16498810880,
+    "process_rss": 430780416,
+    "process_peak_rss": 2566139904,
+    "disk_free": 7069130752,
+    "gpu_free": 3166699520,
+    "gpu_total": 6441926656
+  },
+  "logical_updates": 3634,
+  "optimizer_updates": 3631,
+  "amp_skips": 3,
+  "training_gpu_peak_allocated": 3321797120,
+  "training_gpu_peak_reserved": 3770679296,
+  "process_peak_rss": 2566139904,
+  "timings": {
+    "training_seconds": 13441.81059190019,
+    "checkpoint_seconds": 69.11681989999488,
+    "validation_seconds": 311.25117119999777,
+    "official_dev_seconds": 4668.997750800205,
+    "measured_stage_seconds": 18491.176333800388
+  },
+  "external": {
+    "checkpoint": "official_dev_best_epoch_2",
+    "split": "test",
+    "exposure_count": 73152,
+    "candidate_count": 2740998,
+    "empty_history_exposures": 2214,
+    "exact_fused_ties": 56,
+    "pump_seconds": 4567.345753100206,
+    "metric_seconds": 101.6519976999989,
+    "peak_allocated": 1058007552,
+    "peak_reserved": 2164260864,
+    "preceding_gpu_allocated": 579108352,
+    "metrics": {
+      "AUC": 69.21993530339462,
+      "MRR": 33.9879902967727,
+      "nDCG@5": 37.976605381476126,
+      "nDCG@10": 43.93940735261829,
+      "HR@1": 17.499650383726557,
+      "HR@5": 53.02138791526134,
+      "HR@10": 69.90980166037288
+    },
+    "intervals_95": {
+      "seed": 20261125,
+      "draws": 2000,
+      "users": 50000,
+      "intervals": {
+        "AUC": [
+          69.00638558846023,
+          69.429584671749
+        ],
+        "MRR": [
+          33.75416593793814,
+          34.223489897875744
+        ],
+        "nDCG@5": [
+          37.70529111895589,
+          38.233179345853316
+        ],
+        "nDCG@10": [
+          43.691896816304734,
+          44.17902901415087
+        ]
+      }
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "validation": {
+        "checkpoint": "internal_epoch_1",
+        "split": "dev",
+        "exposure_count": 2500,
+        "candidate_count": 93147,
+        "empty_history_exposures": 50,
+        "exact_fused_ties": 9,
+        "pump_seconds": 148.70684609999444,
+        "metric_seconds": 3.236830000001646,
+        "peak_allocated": 2185635328,
+        "peak_reserved": 3521118208,
+        "preceding_gpu_allocated": 1703366144,
+        "metrics": {
+          "AUC": 76.3420093228685,
+          "MRR": 40.319223562146306,
+          "nDCG@5": 44.509893716289575,
+          "nDCG@10": 50.02933082308944,
+          "HR@1": 24.63546031746032,
+          "HR@5": 57.74933333333333,
+          "HR@10": 73.51274603174602
+        },
+        "intervals_95": null
+      },
+      "author_selection_score": 52.26602378867608,
+      "mean_loss": {
+        "loss": 2.681691211268478,
+        "ppl_loss": 1.3471598944036791,
+        "dis_loss": 1.3345313168647988
+      },
+      "mean_seconds": 3.73344370390774,
+      "median_seconds": 3.723454099999799,
+      "elapsed_training_seconds": 6783.667210000363,
+      "updates": 1814,
+      "logical_updates": 1817
+    },
+    {
+      "epoch": 2,
+      "validation": {
+        "checkpoint": "internal_epoch_2",
+        "split": "dev",
+        "exposure_count": 2500,
+        "candidate_count": 93147,
+        "empty_history_exposures": 50,
+        "exact_fused_ties": 11,
+        "pump_seconds": 155.37414530000387,
+        "metric_seconds": 3.9333497999978135,
+        "peak_allocated": 2185635328,
+        "peak_reserved": 3521118208,
+        "preceding_gpu_allocated": 1703366144,
+        "metrics": {
+          "AUC": 76.88969174218954,
+          "MRR": 41.63311920435105,
+          "nDCG@5": 45.81684223499508,
+          "nDCG@10": 51.44901102132998,
+          "HR@1": 26.001079365079367,
+          "HR@5": 58.56873015873016,
+          "HR@10": 74.55836507936507
+        },
+        "intervals_95": null
+      },
+      "author_selection_score": 53.35951276669165,
+      "mean_loss": {
+        "loss": 2.4163826717474857,
+        "ppl_loss": 1.2085765271837658,
+        "dis_loss": 1.20780614456372
+      },
+      "mean_seconds": 3.6643606944963274,
+      "median_seconds": 3.6640569000010146,
+      "elapsed_training_seconds": 6658.143381899827,
+      "updates": 1817,
+      "logical_updates": 1817
+    }
+  ]
+}

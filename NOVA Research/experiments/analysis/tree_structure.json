@@ -1,0 +1,130 @@
+{
+  "parameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": null,
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 60,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 20261120,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "baseline": -3.1437597041805416,
+  "depth": {
+    "mean": 6.883333333333334,
+    "sd": 1.1703513242707178,
+    "q": [
+      5.0,
+      5.95,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.409999999999997,
+      11.0
+    ],
+    "zero": 0.0,
+    "n": 60
+  },
+  "features": [
+    {
+      "feature": "Smoothed CTR",
+      "splits": 427,
+      "gain": 219920.11938842025,
+      "gain_share": 0.5501327091028757,
+      "cover": 521729198,
+      "roots": 37,
+      "threshold_q": [
+        0.003319251062776672,
+        0.029009200267356955,
+        0.03764710816751791,
+        0.06742925461932832,
+        0.23100296474691365
+      ]
+    },
+    {
+      "feature": "Category frequency",
+      "splits": 67,
+      "gain": 18462.089928226244,
+      "gain_share": 0.04618313038461732,
+      "cover": 151162883,
+      "roots": 7,
+      "threshold_q": [
+        0.0,
+        0.06274509803921569,
+        0.11904761904761904,
+        0.3333333333333333,
+        0.84
+      ]
+    },
+    {
+      "feature": "Subcategory frequency",
+      "splits": 87,
+      "gain": 117910.85323437079,
+      "gain_share": 0.29495535607585477,
+      "cover": 150518709,
+      "roots": 13,
+      "threshold_q": [
+        0.0,
+        0.0,
+        0.0967741935483871,
+        0.2,
+        0.5
+      ]
+    },
+    {
+      "feature": "Prior exposures",
+      "splits": 259,
+      "gain": 43465.2425805811,
+      "gain_share": 0.10872880443665221,
+      "cover": 229147190,
+      "roots": 3,
+      "threshold_q": [
+        0.0,
+        6.0,
+        129.0,
+        1610.5,
+        7760.0
+      ]
+    }
+  ],
+  "co_occurrence": [
+    [
+      60,
+      46,
+      49,
+      60
+    ],
+    [
+      46,
+      46,
+      36,
+      46
+    ],
+    [
+      49,
+      36,
+      49,
+      49
+    ],
+    [
+      60,
+      46,
+      49,
+      60
+    ]
+  ]
+}

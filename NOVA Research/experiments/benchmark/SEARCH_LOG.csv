@@ -1,0 +1,10 @@
+Search route,Method,Candidate discoveries,Primary starting point,Finding
+Dataset discovery,MIND official release / citation and paths,Official test board entries; Small archive,https://msnews.github.io/,Independent distinction between Small Dev and competition Test
+High-score and date sweep,MIND-small nDCG@10 44–49 and 2024–2026,CAST-Rec; TAMs; HPNewsRec; MKRL,https://doi.org/10.3390/app16136818,CAST-Rec filtered; TAMs run resources and exact order unresolved
+Author comparisons,"GLIMPSE, PCRec and GLoCIM tables",DIGAT; Prompt4NR; IP2; third-party UniTRec AUC,https://arxiv.org/html/2409.17711,Kept each score bound to its own evaluation
+GitHub author-code search,Model name plus repository and paper citation,PCRec; CROWN; NNR; DIGAT; LSNR; Co-NAML-LSTUR,https://github.com/davidvos/learned-sparse-news-recs,Read pinned or available loader and scorer for most competitive paths
+Weights and frameworks,NewsReX; Hugging Face; NewsRecLib; Recommenders; NewsTorch,NewsReX nine GloVe artifacts and three investigated JAX BERT releases,https://huggingface.co/newsrex,"Candidate shuffle, score ties, split options and default test-AUC seed selection"
+Newer/adjacent architecture sweep,"MIND sparse retrieval, prompt and temporal names",LSNR; CETen; TempRec; PNRM; TDNR-C²; SAND,https://arxiv.org/html/2610.23510v1,Recorded releases and protocol gaps; no priority inference from title alone
+External task data,"Task pretraining, generated news, large-only comparisons",ONCE; PUNR; PNR-LLM; MANNeR; S²LENR,https://arxiv.org/html/2305.06566v3,Extra task data or different dataset kept separate
+Code-first adversarial follow-up,GitHub MIND request plus ranking methods,LambdaMART; NewsIntentRec; LasherCS NRMS,https://github.com/Joepei/MIND-News-Recommendation-Competition,Recorded independent implementations; exact release runs and full identity remain open
+Project evidence,Current connected repository and pinned saved release,Fifteen local baseline recipes; local HieRec; MINER six cells; UniTRec pair,https://github.com/okabe520/MIND-Research,"Source view, ranks and archived per-candidate scores reconciled"

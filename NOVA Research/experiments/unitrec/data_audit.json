@@ -1,0 +1,29 @@
+{
+  "splits": {
+    "train": {
+      "impressions": 154465,
+      "positives": 232567,
+      "candidates": 5750297,
+      "empty_histories": 3188,
+      "data_sha256": "22df7cc0a537373b7ed966abca20e97cf23347f29aaeebbcbc5d62c5cd6ee85c"
+    },
+    "dev": {
+      "impressions": 2500,
+      "positives": 3777,
+      "candidates": 93147,
+      "empty_histories": 50,
+      "data_sha256": "429838852cbc1490870496a8317d90ca474629392fdf184675dc70832fa838bc"
+    },
+    "test": {
+      "impressions": 73152,
+      "positives": 111383,
+      "candidates": 2740998,
+      "empty_histories": 2214,
+      "data_sha256": "b6c460e33b1a8693252ded6e626da7d3ccf78920eea2ec11889020bb7d8443ef"
+    }
+  },
+  "titles_verified": 65238,
+  "tokenizer_vocab": 50265,
+  "backbone_tensors": 259,
+  "audit_seconds": 20.293584899998677
+}

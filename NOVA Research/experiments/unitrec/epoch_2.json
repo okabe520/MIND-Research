@@ -1,0 +1,37 @@
+{
+  "epoch": 2,
+  "validation": {
+    "checkpoint": "internal_epoch_2",
+    "split": "dev",
+    "exposure_count": 2500,
+    "candidate_count": 93147,
+    "empty_history_exposures": 50,
+    "exact_fused_ties": 11,
+    "pump_seconds": 155.37414530000387,
+    "metric_seconds": 3.9333497999978135,
+    "peak_allocated": 2185635328,
+    "peak_reserved": 3521118208,
+    "preceding_gpu_allocated": 1703366144,
+    "metrics": {
+      "AUC": 76.88969174218954,
+      "MRR": 41.63311920435105,
+      "nDCG@5": 45.81684223499508,
+      "nDCG@10": 51.44901102132998,
+      "HR@1": 26.001079365079367,
+      "HR@5": 58.56873015873016,
+      "HR@10": 74.55836507936507
+    },
+    "intervals_95": null
+  },
+  "author_selection_score": 53.35951276669165,
+  "mean_loss": {
+    "loss": 2.4163826717474857,
+    "ppl_loss": 1.2085765271837658,
+    "dis_loss": 1.20780614456372
+  },
+  "mean_seconds": 3.6643606944963274,
+  "median_seconds": 3.6640569000010146,
+  "elapsed_training_seconds": 6658.143381899827,
+  "updates": 1817,
+  "logical_updates": 1817
+}

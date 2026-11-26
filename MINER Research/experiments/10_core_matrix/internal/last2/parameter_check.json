@@ -1,0 +1,10 @@
+{
+  "frozen": 94715904,
+  "changed_bert": [
+    10,
+    11
+  ],
+  "changed_head": 3,
+  "steps_checked_this_session": 7405,
+  "timed_update_seconds_after_warmup": 1.399770021513484
+}

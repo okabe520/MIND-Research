@@ -1,0 +1,9 @@
+{
+  "rule": "author AvgMetric, strict improvement, earlier epoch on tie",
+  "best_epoch": 2,
+  "final_epoch": 2,
+  "scores": {
+    "1": 52.26602378867608,
+    "2": 53.35951276669165
+  }
+}
