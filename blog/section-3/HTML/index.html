@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UniTRec and CEP · Methodology</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#0e2841;--body:#303438;--muted:#626568;--navy:#0e2841;--accent:#ac512c;--pale:#f5e8df;--line:#dadbd8;--sans:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;color:var(--body);background:#fff}
+body{margin:0;font:1.14rem/1.68 var(--serif)}
+main{max-width:960px;margin:auto;padding:clamp(24px,4vw,48px) 22px 55px}
+article>p,article>h1,article>h2,article>h3,article>h4{max-width:670px;margin-inline:auto}
+article>p{margin-block:.85em}
+h1,h2,h3,h4{color:var(--ink);line-height:1.14}
+h1{letter-spacing:-.047em;font-size:clamp(2.5rem,6vw,4.7rem);margin-block:0 .22em}
+article>h1+p{font:600 .87rem/1.4 var(--sans);color:var(--accent);letter-spacing:.04em;margin-bottom:2.3rem}
+article>h1+p em{font-style:normal}
+article>h2{font-size:clamp(1.85rem,4.5vw,2.8rem);letter-spacing:-.035em;margin-block:2.6rem .8rem}
+article>h3{font-size:1.65rem;letter-spacing:-.02em;margin-block:2rem .65rem}
+article>h4{font-size:1.25rem;margin-block:1.7rem .65rem}
+a{color:#ac512c;text-underline-offset:.18em}
+strong,b{color:var(--ink)}
+math{font-family:"Cambria Math","STIX Two Math",serif;color:var(--ink)}
+math[display=block]{padding:.12em .15em;margin:1em auto;max-width:100%;overflow-x:auto;overflow-y:hidden;font-size:1.05rem}
+.plate{margin:2.1rem 0 2.3rem;padding:1.15rem clamp(12px,3.5vw,35px) 1rem;border-block:1px solid var(--line);background:#fafaf8}
+.plate>header{margin:0 0 .8rem}
+.figure-label{color:var(--accent);font:700 .72rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .35rem}
+.plate h3{font-size:1.55rem;margin:0;letter-spacing:-.02em}
+.plate h4{font:700 .95rem/1.3 var(--sans);margin:0 0 .6rem}
+.controls,.weight-controls{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:.55rem 0;font:.87rem/1.4 var(--sans)}
+button{font:inherit;border:1px solid #8d9295;background:#fcfbf8;color:var(--ink);padding:.33rem .58rem;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.interactive{display:none}
+.js .interactive{display:block}
+.js .controls.interactive{display:flex}
+.js .static{display:none}
+.token-map{position:relative;display:grid;gap:73px;margin:12px auto 8px;max-width:780px}
+#attention-links{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
+#attention-links path{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0}
+#attention-links .permitted{opacity:.78;transition:opacity .22s ease}
+.token-groups{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;font:.81rem/1.25 var(--sans)}
+.title-tokens{min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:5px 3px;border-bottom:1px solid var(--line)}
+.title-tokens>*{padding:4px 6px}
+#keys span{background:#f1f1ef;color:var(--muted);transition:background .24s ease,color .24s ease}
+#keys span.permitted{background:#f5e8df;color:#0e2841;box-shadow:inset 0 -2px var(--accent)}
+.attention-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mask-svg{display:block;width:min(100%,260px);margin:auto}
+.score-grid,.match-grid,.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,3vw,2rem)}
+.score-grid>section,.match-grid>section,.feed-grid>section{border-top:2px solid var(--line);padding-top:.65rem;min-width:0}
+.token-buttons .prefix{background:#f1f1ef}
+.probability-row{display:grid;grid-template-columns:6.2em 1fr 2.5em;align-items:center;gap:.35em;font:.85rem/1.5 var(--sans);margin:.32rem 0}
+.probability-track{height:9px;background:#f1f1ef}
+.probability-track>span{display:block;background:var(--navy);height:100%;transition:width .24s ease}
+.probability-row:first-child .probability-track>span{background:var(--accent)}
+.score-readout{display:flex;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line);padding-top:.35rem;font:.86rem var(--sans)}
+.decoder-tokens{font:.9rem/1.45 var(--sans);word-spacing:.22em;padding:.44rem 0 .12rem}
+.decoder-tokens b{background:#f5e8df;padding:.23em}
+.projection-svg{display:block;width:min(100%,278px);height:auto;font:16px var(--sans);fill:var(--ink)}
+.news-row{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.news-title{font:600 .94rem/1.35 var(--sans);color:var(--ink);text-align:left}
+button.news-title{border:0;border-left:3px solid transparent;background:transparent;padding:.17em .42em;margin-left:-.42em}
+button.news-title[aria-pressed=true]{border-color:var(--accent);background:#f5e8df;color:var(--ink)}
+.unselected .tags{opacity:.62}
+.tags{display:flex;flex-wrap:wrap;gap:.22rem .32rem;margin-top:.3rem}
+.tag{display:inline-block;padding:.08em .42em;font:600 .71rem/1.4 var(--sans);background:#f1f1ef;color:#626568}
+.tag.category.matched,.match-summary .category,.feed-item .category{background:#f1f1ef;color:#0e2841}
+.tag.entity.matched,.match-summary .entity,.feed-item .entity{background:#f5e8df;color:#0e2841}
+.tag.popularity{background:#f1f1ef;color:#0e2841}
+.match-summary{display:flex;gap:.4rem;margin-top:.65rem}
+.match-summary .tag{font-size:.85rem}
+.feed-grid ol{margin:.15rem 0;padding-left:1.4rem;font:.9rem/1.35 var(--sans)}
+.feed-grid ol[id]{padding:0;list-style:none}
+.feed-item{display:grid;align-content:start;grid-template-columns:1.05rem 1fr;gap:.4rem;min-height:3.6rem;padding:.48rem .25rem;border-bottom:1px solid var(--line);background:#fafaf8}
+.feed-item:first-child{background:#f5e8df}
+#baseline-feed .feed-item:first-child{background:#f1f1ef}
+.feed-item .tags:empty{display:none}
+.feed-rank{color:var(--accent);font-weight:700}
+.feed-title{color:var(--ink);font-weight:600}
+.weight-controls{justify-content:space-between;border-top:1px solid var(--line);padding-top:.7rem}
+.weight-controls>div,.weight-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .6rem}
+.weight-controls input{width:clamp(68px,15vw,130px);accent-color:var(--accent)}
+output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:570px){
+ body{font-size:1.04rem}main{padding-inline:16px}.plate{margin-inline:-4px}
+ .score-grid{grid-template-columns:1fr}.plate h3{font-size:1.34rem}
+ .token-groups{gap:3px;font-size:clamp(.56rem,2.63vw,.69rem)}.title-tokens{flex-wrap:nowrap;gap:2px;padding:4px 0;text-align:center}.title-tokens>*{padding:4px 2px;white-space:nowrap}
+ .token-map{gap:60px}.news-title,.feed-grid ol{font-size:.79rem}
+ .weight-controls label{display:grid;grid-template-columns:4.7em auto auto}
+ math[display=block]{font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:13mm}
+ body{font-size:10pt;line-height:1.35}main{max-width:none;padding:0}
+ article>p,article>h1,article>h2,article>h3,article>h4{max-width:none}
+ article>p{margin-block:.55em}article>h1+p{margin-bottom:1.1em}
+ h1{font-size:30pt!important}article>h2{font-size:19pt;margin-top:1.15em}article>h3{font-size:14pt;margin-top:1em}
+ h1,h2,h3,h4{break-after:avoid}p{orphans:3;widows:3}
+ math[display=block]{margin:.42em auto}
+ .plate{break-inside:avoid;margin:.6rem 0;padding:.45rem .28rem;background:#fff}
+ .plate h3{font-size:13pt}.plate h4{font-size:9pt}.plate header{margin-bottom:.3rem}
+ .interactive,.js .interactive,.js .controls.interactive,.sr-only{display:none!important}
+ .js .static{display:block}
+ .js .static.attention-grid,.js .static.match-grid,.js .static.feed-grid{display:grid}
+ .js .plate .interactive{display:block!important}
+ .js .plate .controls.interactive{display:flex!important}
+ .js .plate .static{display:none}
+ .plate :focus-visible{outline:none}
+ .plate .controls{font-size:8pt;margin:.25rem 0}
+ .plate button{padding:2px 6px}
+ #attention-figure .token-map{gap:32px;margin:4px auto 0}
+ #attention-figure .token-groups{font-size:8pt}
+ #attention-figure .title-tokens>*{padding:3px 4px}
+ #scoring-figure .probability-row{font-size:8pt;margin:.15rem 0}
+ #scoring-figure .score-readout,#scoring-figure .decoder-tokens{font-size:8pt}
+ #matching-figure .news-title{font-size:8pt}
+ #matching-figure .news-row{padding:.25rem 0}
+ #matching-figure .tags{margin-top:2px}
+ #matching-figure .tag{font-size:7pt}
+ #matching-figure .match-summary{margin-top:.4rem}
+ #fusion-figure .feed-grid{gap:1.1rem}
+ #fusion-figure .feed-grid ol{font-size:8pt}
+ #fusion-figure .feed-item{margin:0;min-height:36px;padding:3px 5px}
+ #fusion-figure .tags{margin-top:1px;gap:3px}
+ #fusion-figure .tag{font-size:6.5pt}
+ #fusion-figure .controls,#fusion-figure .weight-controls{font-size:8pt;margin:.3rem 0;gap:4px 9px}
+ #fusion-figure .weight-controls input{width:94px;margin:0;vertical-align:middle}
+ #fusion-figure .weight-controls label{display:flex;gap:5px}
+ #fusion-figure button{padding:2px 6px}
+ .mask-svg{width:min(100%,195px)}
+ .projection-svg{width:138px}
+ .plate p,.plate li{margin-block:.23rem}
+ a{color:inherit}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+@media print{article>p:has(+p>math[display=block]){break-after:avoid}}
+
+article>h2:first-child{margin-top:0}
+</style>
+</head><body><main><article>
+<h2 id="why-we-moved-to-unitrec">Why we moved to UniTRec</h2>
+<p>After reconstructing MINER, we wanted a baseline whose original
+training and data preparation we could run. <a
+href="https://aclanthology.org/2023.acl-short.100/">UniTRec</a> gave us
+that baseline and a way to ask a different question. We could hold a
+strong text model fixed and test what explicit metadata added to its
+scores. We reproduced the <a
+href="https://github.com/Veason-silverbullet/UniTRec/tree/e7ea2adfbaba8c2d27aac492e87d205000aba7b1">authors’
+implementation</a> and froze the epoch selected on their internal
+validation split.</p>
+<p>Our task starts with an <em>impression</em>, the articles shown
+together in a single recommendation event. We score those candidates
+using the supplied reading history and sort them. A recorded click
+identifies a positive example within that list. Our experiment ranks
+this list. Finding candidates in the full catalog is a separate
+retrieval task.</p>
+<h3 id="one-headline-at-a-time-then-the-whole-history">One headline at a
+time, then the whole history</h3>
+<p>A reading history has two natural scales. In “Rail plan advances,”
+the tokens need context from the rest of that headline. Across titles,
+the same rail story may be related to a later budget story, and quite
+separate from a playoff preview. UniTRec initializes its encoder–decoder
+from <a href="https://aclanthology.org/2020.acl-main.703/">BART</a> and
+makes those two scales explicit in the encoder’s attention mask.</p>
+<p>In the first three layers, <strong>local attention</strong> only lets
+tokens attend within their own title segment. In the last three,
+<strong>global attention</strong> lets valid history tokens attend
+across segments. <a
+href="https://aclanthology.org/2023.acl-short.100.pdf#page=3">UniTRec,
+§2.1 and Figure 2</a></p>
+<figure class="plate" id="attention-figure">
+<header>
+<p class="figure-label">
+Figure 1 · Encoder
+</p>
+<h3>
+How far can a token look?
+</h3>
+</header>
+<div class="interactive">
+<div class="controls" role="group" aria-label="Attention mode">
+<button type="button" data-mask="local" aria-pressed="true">
+Local
+</button>
+<button type="button" data-mask="global" aria-pressed="false">
+Global
+</button>
+</div>
+<div id="token-map" class="token-map">
+<svg id="attention-links" aria-hidden="true">
+</svg>
+<div id="keys" class="token-groups">
+<div class="title-tokens">
+<span>Rail</span><span>plan</span><span>advances</span>
+</div>
+<div class="title-tokens">
+<span>Transit</span><span>budget</span><span>passed</span>
+</div>
+<div class="title-tokens">
+<span>Playoff</span><span>tickets</span><span>released</span>
+</div>
+</div>
+<div id="queries" class="token-groups" role="group"
+aria-label="Query token">
+<div class="title-tokens">
+<button data-query="0">
+Rail
+</button>
+<button data-query="1">
+plan
+</button>
+<button data-query="2" aria-pressed="true">
+advances
+</button>
+</div>
+<div class="title-tokens">
+<button data-query="3">
+Transit
+</button>
+<button data-query="4">
+budget
+</button>
+<button data-query="5">
+passed
+</button>
+</div>
+<div class="title-tokens">
+<button data-query="6">
+Playoff
+</button>
+<button data-query="7">
+tickets
+</button>
+<button data-query="8">
+released
+</button>
+</div>
+</div>
+</div>
+<p id="mask-reading" class="sr-only" aria-live="polite">
+</p>
+</div>
+<div class="static attention-grid">
+<div>
+<h4>
+Local · layers 1–3
+</h4>
+<svg class="mask-svg active" data-mode="local" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 408" role="img" aria-label="Within-title links only">
+<title>
+Within-title links only
+</title>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0e2841">
+<text x="278" y="16" text-anchor="middle" font-size="12" font-weight="700">KEY
+POSITION</text>
+<text x="20" y="238" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 20 238)">QUERY
+POSITION</text> <path d="M134 43v-5h93v5" stroke="#0e2841" fill="none"/>
+<text x="180.5" y="32" text-anchor="middle" font-size="12">Title
+1</text> <path d="M233 43v-5h93v5" stroke="#0e2841" fill="none"/>
+<text x="279.5" y="32" text-anchor="middle" font-size="12">Title
+2</text> <path d="M332 43v-5h93v5" stroke="#0e2841" fill="none"/>
+<text x="378.5" y="32" text-anchor="middle" font-size="12">Title
+3</text>
+<text x="147.5" y="78" transform="rotate(-43 147.5 78)" font-size="11">Rail</text>
+<text x="121" y="109.5" text-anchor="end" font-size="12">Rail</text>
+<text x="180.5" y="78" transform="rotate(-43 180.5 78)" font-size="11">plan</text>
+<text x="121" y="142.5" text-anchor="end" font-size="12">plan</text>
+<text x="213.5" y="78" transform="rotate(-43 213.5 78)" font-size="11">advances</text>
+<text x="121" y="175.5" text-anchor="end" font-size="12">advances</text>
+<text x="246.5" y="78" transform="rotate(-43 246.5 78)" font-size="11">Transit</text>
+<text x="121" y="208.5" text-anchor="end" font-size="12">Transit</text>
+<text x="279.5" y="78" transform="rotate(-43 279.5 78)" font-size="11">budget</text>
+<text x="121" y="241.5" text-anchor="end" font-size="12">budget</text>
+<text x="312.5" y="78" transform="rotate(-43 312.5 78)" font-size="11">passed</text>
+<text x="121" y="274.5" text-anchor="end" font-size="12">passed</text>
+<text x="345.5" y="78" transform="rotate(-43 345.5 78)" font-size="11">Playoff</text>
+<text x="121" y="307.5" text-anchor="end" font-size="12">Playoff</text>
+<text x="378.5" y="78" transform="rotate(-43 378.5 78)" font-size="11">tickets</text>
+<text x="121" y="340.5" text-anchor="end" font-size="12">tickets</text>
+<text x="411.5" y="78" transform="rotate(-43 411.5 78)" font-size="11">released</text>
+<text x="121" y="373.5" text-anchor="end" font-size="12">released</text>
+<rect x="131" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="89" width="33" height="33" data-row="0" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="89" width="33" height="33" data-row="0" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="89" width="33" height="33" data-row="0" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="89" width="33" height="33" data-row="0" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="89" width="33" height="33" data-row="0" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="89" width="33" height="33" data-row="0" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="122" width="33" height="33" data-row="1" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="122" width="33" height="33" data-row="1" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="122" width="33" height="33" data-row="1" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="122" width="33" height="33" data-row="1" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="122" width="33" height="33" data-row="1" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="122" width="33" height="33" data-row="1" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="155" width="33" height="33" data-row="2" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="155" width="33" height="33" data-row="2" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="155" width="33" height="33" data-row="2" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="155" width="33" height="33" data-row="2" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="155" width="33" height="33" data-row="2" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="155" width="33" height="33" data-row="2" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="188" width="33" height="33" data-row="3" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="188" width="33" height="33" data-row="3" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="188" width="33" height="33" data-row="3" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="188" width="33" height="33" data-row="3" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="188" width="33" height="33" data-row="3" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="188" width="33" height="33" data-row="3" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="221" width="33" height="33" data-row="4" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="221" width="33" height="33" data-row="4" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="221" width="33" height="33" data-row="4" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="221" width="33" height="33" data-row="4" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="221" width="33" height="33" data-row="4" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="221" width="33" height="33" data-row="4" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="254" width="33" height="33" data-row="5" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="254" width="33" height="33" data-row="5" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="254" width="33" height="33" data-row="5" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="254" width="33" height="33" data-row="5" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="254" width="33" height="33" data-row="5" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="254" width="33" height="33" data-row="5" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="287" width="33" height="33" data-row="6" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="287" width="33" height="33" data-row="6" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="287" width="33" height="33" data-row="6" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="287" width="33" height="33" data-row="6" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="287" width="33" height="33" data-row="6" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="287" width="33" height="33" data-row="6" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="320" width="33" height="33" data-row="7" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="320" width="33" height="33" data-row="7" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="320" width="33" height="33" data-row="7" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="320" width="33" height="33" data-row="7" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="320" width="33" height="33" data-row="7" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="320" width="33" height="33" data-row="7" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="353" width="33" height="33" data-row="8" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="353" width="33" height="33" data-row="8" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="353" width="33" height="33" data-row="8" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="353" width="33" height="33" data-row="8" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="353" width="33" height="33" data-row="8" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="353" width="33" height="33" data-row="8" data-allowed="false" fill="#fcfbf8" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<path d="M131 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 89h297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M230 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 188h297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M329 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 287h297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M428 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 386h297" stroke="#0e2841" stroke-width="1.3"/>
+<rect class="query-row" x="131" y="155" width="297" height="33" fill="none" stroke="#0e2841" stroke-width="3"/>
+</g>
+</svg>
+</div>
+<div>
+<h4>
+Global · layers 4–6
+</h4>
+<svg class="mask-svg " data-mode="global" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 408" role="img" aria-label="All displayed tokens can connect">
+<title>
+All displayed tokens can connect
+</title>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0e2841">
+<text x="278" y="16" text-anchor="middle" font-size="12" font-weight="700">KEY
+POSITION</text>
+<text x="20" y="238" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 20 238)">QUERY
+POSITION</text> <path d="M134 43v-5h93v5" stroke="#0e2841" fill="none"/>
+<text x="180.5" y="32" text-anchor="middle" font-size="12">Title
+1</text> <path d="M233 43v-5h93v5" stroke="#0e2841" fill="none"/>
+<text x="279.5" y="32" text-anchor="middle" font-size="12">Title
+2</text> <path d="M332 43v-5h93v5" stroke="#0e2841" fill="none"/>
+<text x="378.5" y="32" text-anchor="middle" font-size="12">Title
+3</text>
+<text x="147.5" y="78" transform="rotate(-43 147.5 78)" font-size="11">Rail</text>
+<text x="121" y="109.5" text-anchor="end" font-size="12">Rail</text>
+<text x="180.5" y="78" transform="rotate(-43 180.5 78)" font-size="11">plan</text>
+<text x="121" y="142.5" text-anchor="end" font-size="12">plan</text>
+<text x="213.5" y="78" transform="rotate(-43 213.5 78)" font-size="11">advances</text>
+<text x="121" y="175.5" text-anchor="end" font-size="12">advances</text>
+<text x="246.5" y="78" transform="rotate(-43 246.5 78)" font-size="11">Transit</text>
+<text x="121" y="208.5" text-anchor="end" font-size="12">Transit</text>
+<text x="279.5" y="78" transform="rotate(-43 279.5 78)" font-size="11">budget</text>
+<text x="121" y="241.5" text-anchor="end" font-size="12">budget</text>
+<text x="312.5" y="78" transform="rotate(-43 312.5 78)" font-size="11">passed</text>
+<text x="121" y="274.5" text-anchor="end" font-size="12">passed</text>
+<text x="345.5" y="78" transform="rotate(-43 345.5 78)" font-size="11">Playoff</text>
+<text x="121" y="307.5" text-anchor="end" font-size="12">Playoff</text>
+<text x="378.5" y="78" transform="rotate(-43 378.5 78)" font-size="11">tickets</text>
+<text x="121" y="340.5" text-anchor="end" font-size="12">tickets</text>
+<text x="411.5" y="78" transform="rotate(-43 411.5 78)" font-size="11">released</text>
+<text x="121" y="373.5" text-anchor="end" font-size="12">released</text>
+<rect x="131" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="89" width="33" height="33" data-row="0" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="122" width="33" height="33" data-row="1" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="155" width="33" height="33" data-row="2" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="188" width="33" height="33" data-row="3" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="221" width="33" height="33" data-row="4" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="254" width="33" height="33" data-row="5" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="287" width="33" height="33" data-row="6" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="320" width="33" height="33" data-row="7" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="131" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="164" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="197" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="230" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="263" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="296" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="329" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="362" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<rect x="395" y="353" width="33" height="33" data-row="8" data-allowed="true" fill="#d6a17e" stroke="#dadbd8" stroke-width="1"/>
+<path d="M131 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 89h297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M230 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 188h297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M329 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 287h297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M428 89v297" stroke="#0e2841" stroke-width="1.3"/>
+<path d="M131 386h297" stroke="#0e2841" stroke-width="1.3"/>
+<rect class="query-row" x="131" y="155" width="297" height="33" fill="none" stroke="#0e2841" stroke-width="3"/>
+</g>
+</svg>
+</div>
+</div>
+</figure>
+<h3 id="two-ways-to-score-the-same-title">Two ways to score the same
+title</h3>
+<p>A candidate title enters the decoder. Causal self-attention lets each
+decoder position see only its prefix up through that position.
+Encoder–decoder cross-attention lets it also read the encoded
+history.</p>
+<p>The <strong>generative branch</strong> asks how plausible the title
+tokens are in that context. For candidate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">y_{it}</annotation></semantics></math>
+be its target token at position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒯</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathcal T_i</annotation></semantics></math>
+the scored title positions, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+the supplied reading history. The vocabulary head scores the observed
+token using the earlier title tokens and the history:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi mathvariant="script">𝒯</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><msub><mi mathvariant="script">𝒯</mi><mi>i</mi></msub></mrow></munder><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>,</mo><mo>&lt;</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_i=\frac{1}{|\mathcal T_i|}\sum_{t\in\mathcal T_i}
+\log p_\theta(y_{it}\mid y_{i,&lt;t},H).
+</annotation></semantics></math></p>
+<p>The score is negative log perplexity. Higher means the title is less
+surprising in context. The NewsRec implementation uses the
+target-position mask to exclude unscored positions from this
+average.</p>
+<p>The <strong>discriminative branch</strong> takes the decoder state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒉</mi><mrow><mi>i</mi><mo>,</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><annotation encoding="application/x-tex">\mathbf h_{i,\mathrm{EOS}}</annotation></semantics></math>
+at the end-of-sequence marker. That state can draw on the full title
+prefix and the reader’s encoded history. A learned bias-free linear
+projection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒘</mi><annotation encoding="application/x-tex">\mathbf w</annotation></semantics></math>
+produces a single relevance logit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><msup><mi mathvariant="bold-italic">𝒘</mi><mi>⊤</mi></msup><msub><mi mathvariant="bold-italic">𝒉</mi><mrow><mi>i</mi><mo>,</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d_i=\mathbf w^\top\mathbf h_{i,\mathrm{EOS}}.
+</annotation></semantics></math></p>
+<figure class="plate" id="scoring-figure">
+<header>
+<p class="figure-label">
+Figure 2 · Decoder
+</p>
+<h3>
+One title, two readouts
+</h3>
+</header>
+<div class="score-grid">
+<section>
+<h4>
+Generative
+</h4>
+<div class="controls token-buttons interactive" role="group"
+aria-label="Target token">
+<button data-token="0">
+Rail
+</button>
+<button data-token="1">
+extension
+</button>
+<button data-token="2" aria-pressed="true">
+approved
+</button>
+</div>
+<div class="interactive">
+<div id="distribution"
+aria-label="Illustrative conditional token probabilities">
+
+</div>
+<div class="score-readout">
+<span>Mean log probability</span><strong id="mean-log">−0.861</strong>
+</div>
+</div>
+<div class="static">
+<p>
+Rail <b>.42</b> → extension <b>.31</b> → approved <b>.58</b>
+</p>
+<p>
+Mean log probability <strong>−0.861</strong>
+</p>
+</div>
+<p id="token-reading" class="sr-only" aria-live="polite">
+</p>
+</section>
+<section>
+<h4>
+Discriminative
+</h4>
+<div class="decoder-tokens">
+Rail <span>extension</span> approved <b>[EOS]</b>
+</div>
+<svg class="projection-svg" viewBox="0 0 310 76" role="img" aria-label="The EOS state projects to a scalar relevance score">
+<title>
+EOS state projected to one score
+</title>
+<path d="M9 8H3V60H9 M112 8H118V60H112" stroke="#0e2841" stroke-width="2" fill="none"/><rect x="16" y="17" width="24" height="35" fill="#ac512c"/><rect x="47" y="17" width="24" height="35" fill="#d6a17e"/><rect x="78" y="17" width="24" height="35" fill="#0e2841"/><path d="M135 34h74l-8 -5m8 5l-8 5" fill="none" stroke="#0e2841" stroke-width="2"/><text x="171" y="24" text-anchor="middle">wᵀh</text><circle cx="239" cy="34" r="7" fill="#ac512c"/><text x="256" y="39">dᵢ</text>
+</svg>
+</section>
+</div>
+</figure>
+<h4 id="how-the-two-scores-learn-to-rank">How the two scores learn to
+rank</h4>
+<p>One training group contains a clicked article and four sampled
+unclicked articles from the same impression. The model calculates each
+branch’s five candidate logits. The generative logits are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\tau g_i</annotation></semantics></math>
+during training, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+is a learned positive scale clipped to the configured range. The
+discriminative logits are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>.
+Each branch has its own candidate-level loss, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mo>+</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">s^{(b)}_+</annotation></semantics></math>
+is its logit for the click and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mi>j</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">s^{(b)}_j</annotation></semantics></math>
+is its logit for candidate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>b</mi></msub><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>s</mi><mo>+</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></munderover><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>s</mi><mi>j</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℒ</mi><mo>=</mo><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal L_b=-\log\frac{\exp(s^{(b)}_+)}{\sum_{j=1}^{5}\exp(s^{(b)}_j)},
+\qquad
+\mathcal L=\mathcal L_{\mathrm{gen}}+\mathcal L_{\mathrm{dis}}.
+</annotation></semantics></math></p>
+<p>Both candidate losses update the shared encoder and decoder and
+backpropagate through their respective scoring heads.</p>
+<p>At inference the implementation uses the unscaled
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math>
+and the discriminative logit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>.
+It adds the two branch log-softmax scores over the supplied
+candidates:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">logsoftmax</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒈</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">logsoftmax</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒅</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>U</mi><mi>i</mi></msub><mo>=</mo><msub><mi>g</mi><mi>i</mi></msub><mo>+</mo><msub><mi>d</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_i=\operatorname{logsoftmax}(\mathbf g)_i+
+\operatorname{logsoftmax}(\mathbf d)_i,
+\qquad U_i=g_i+d_i.
+</annotation></semantics></math></p>
+<p>The two log-softmax normalizers are constants shared by all
+candidates in one impression. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>i</mi></msub><annotation encoding="application/x-tex">U_i</annotation></semantics></math>
+give the same ordering in exact arithmetic. Our enhancement uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>i</mi></msub><annotation encoding="application/x-tex">U_i</annotation></semantics></math>
+as its neural score. <a
+href="https://github.com/Veason-silverbullet/UniTRec/tree/e7ea2adfbaba8c2d27aac492e87d205000aba7b1">Pinned
+model and inference code</a></p>
+<h2 id="what-if-the-feed-already-knows-the-category-and-the-entity">What
+if the feed already knows the category and the entity?</h2>
+<p>Two sports headlines can share a topic without covering the same
+team. A category tag captures the broader connection. A shared entity ID
+can connect both titles to the same team even when the wording
+differs.</p>
+<p>UniTRec already has the titles from which it can infer some of those
+connections. <a
+href="https://aclanthology.org/2020.acl-main.331/">MIND</a> also
+supplies topic labels and Wikidata identifiers from titles and
+abstracts. Passing those annotations directly to the scorer changes both
+the form of the evidence and, for abstract-derived entities, the
+information available. Historical click counts offer a different signal:
+what other readers clicked when no personal history is supplied.</p>
+<p>We call the adjustment <strong>CEP</strong>, for Category, Entity,
+and Popularity. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>i</mi></msub><annotation encoding="application/x-tex">c_i</annotation></semantics></math>
+be the candidate,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>50</mn></msub><annotation encoding="application/x-tex">H_{50}</annotation></semantics></math>
+the index set for up to 50 most recent supplied clicked articles, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>j</mi></msub><annotation encoding="application/x-tex">n_j</annotation></semantics></math>
+the article at history index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.</p>
+<p><strong>Category.</strong> Count history articles in the same
+category as the candidate. Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cat</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{cat}(a)</annotation></semantics></math>
+is article
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>’s
+category and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><mi>⋅</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbf 1[\cdot]</annotation></semantics></math>
+is the indicator function.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>H</mi><mn>50</mn></msub></mrow></munder><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">cat</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cat</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_i=\sum_{j\in H_{50}}\mathbf{1}[\operatorname{cat}(n_j)=\operatorname{cat}(c_i)].
+</annotation></semantics></math></p>
+<p><strong>Entity.</strong> For article
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal E(a)</annotation></semantics></math>
+be its distinct Wikidata IDs from the title and abstract annotations.
+Take the union across the history, then count its intersection with the
+candidate’s IDs.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∩</mo><munder><mo>⋃</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>H</mi><mn>50</mn></msub></mrow></munder><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E_i=\left|\mathcal E(c_i)\cap\bigcup_{j\in H_{50}}\mathcal E(n_j)\right|.
+</annotation></semantics></math></p>
+<figure class="plate" id="matching-figure">
+<header>
+<p class="figure-label">
+Figure 3 · Metadata
+</p>
+<h3>
+Same category, different overlap
+</h3>
+</header>
+<div class="interactive">
+<div class="match-grid">
+<section>
+<h4>
+Reading history
+</h4>
+<div id="match-history">
+
+</div>
+</section>
+<section>
+<h4>
+Choose a candidate
+</h4>
+<div id="match-candidates">
+
+</div>
+</section>
+</div>
+<div class="match-summary">
+<span id="match-category" class="tag category"></span><span
+id="match-entities" class="tag entity"></span>
+</div>
+</div>
+<div class="static match-grid">
+<section>
+<h4>
+Reading history · Sports
+</h4>
+<p>
+“Reactions to Week 8 AP Top 25 poll: LSU is No. 2, Georgia falls to
+No. 10”
+</p>
+<p>
+“LSU makes case as No. 1 while massive upset shakes up SEC picture”
+</p>
+</section>
+<section>
+<h4>
+Candidate · Sports
+</h4>
+<p>
+“AP Top 25: LSU jumps to No. 2, upset drops Georgia to No. 10”
+</p>
+<p>
+<b>2</b> category matches · <b>3</b> unique shared entities
+</p>
+</section>
+</div>
+</figure>
+<p><strong>Popularity.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>
+be the eligible MIND-small Train impressions through November 13, 2019,
+excluding all 2,500 author-holdout impressions. For impression
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>r</mi></msub><annotation encoding="application/x-tex">A_r</annotation></semantics></math>
+be its candidate positions,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>r</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">a_{rk}</annotation></semantics></math>
+the article at position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mrow><mi>r</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">y_{rk}</annotation></semantics></math>
+its click label. We count click events. Repeated showings without a
+click add zero.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>r</mi><mo>∈</mo><mi mathvariant="script">𝒟</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><msub><mi>A</mi><mi>r</mi></msub></mrow></munder><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mrow><mi>r</mi><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><msub><mi>y</mi><mrow><mi>r</mi><mi>k</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_i=\sum_{r\in\mathcal D}\sum_{k\in A_r}
+\mathbf{1}[a_{rk}=c_i]\,y_{rk}.
+</annotation></semantics></math></p>
+<p>An article with no eligible clicks has count zero. The count is a
+frozen historical total. We use it only in the empty-history branch.</p>
+<h3 id="from-counts-to-a-ranking">From counts to a ranking</h3>
+<p>A click count and a model logit have different scales. We standardize
+each signal separately across the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+candidates in the current impression. For a signal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>x</mi><mi>j</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><msqrt><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>x</mi></msub><mo>,</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bar x=\frac1m\sum_{j=1}^{m}x_j,\quad
+v_x=\frac1m\sum_{j=1}^{m}(x_j-\bar x)^2,\quad
+Z(x_i)=\frac{x_i-\bar x}{\sqrt{\max(v_x,10^{-12})}}.
+</annotation></semantics></math></p>
+<p>The floor keeps the population variance denominator finite. Constant
+signals contribute zero. The frozen rule is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.05</mn><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.05</mn><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">nonempty history</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.15</mn><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">empty history</mtext><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+S_i=\begin{cases}
+Z(U_i)+0.05Z(C_i)+0.05Z(E_i), &amp; \text{nonempty history},\\
+Z(U_i)+0.15Z(P_i), &amp; \text{empty history}.
+\end{cases}
+</annotation></semantics></math></p>
+<p>We sort candidates by descending
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>
+and resolve exact ties by their original candidate order.</p>
+<p>Synthetic teaching example — illustrative data, not an actual
+experiment.</p>
+<figure class="plate" id="fusion-figure">
+<header>
+<p class="figure-label">
+Figure 4 · Reranking
+</p>
+<h3>
+A close call in the news feed
+</h3>
+</header>
+<div class="interactive">
+<div class="controls" role="group" aria-label="Reading history">
+<button data-history="present" aria-pressed="true">
+With history
+</button>
+<button data-history="empty" aria-pressed="false">
+Empty history
+</button>
+</div>
+<div class="feed-grid">
+<section>
+<h4>
+UniTRec
+</h4>
+<ol id="baseline-feed">
+</ol>
+</section>
+<section>
+<h4>
+UniTRec + CEP
+</h4>
+<ol id="cep-feed">
+</ol>
+</section>
+</div>
+<div class="weight-controls">
+<div id="hot-controls">
+<label>Category
+<input id="wc" type="range" min="0" max=".2" step=".01" value=".05">
+<output for="wc">
+0.05
+</output>
+</label><label>Entity
+<input id="we" type="range" min="0" max=".2" step=".01" value=".05">
+<output for="we">
+0.05
+</output>
+</label>
+</div>
+<div id="cold-controls" hidden="">
+<label>Popularity
+<input id="wp" type="range" min="0" max=".3" step=".01" value=".15">
+<output for="wp">
+0.15
+</output>
+</label>
+</div>
+<button id="reset" type="button">
+Reset weights
+</button>
+</div>
+<p id="rank-change" class="sr-only" aria-live="polite">
+</p>
+</div>
+<div class="static feed-grid">
+<section>
+<h4>
+UniTRec
+</h4>
+<ol>
+<li>
+City opens cooling centers ahead of heat wave
+</li>
+<li>
+Austin hospitals expand heat emergency care
+</li>
+<li>
+Council approves neighborhood budget grants
+</li>
+<li>
+Austin restores wetlands along the Colorado River
+</li>
+<li>
+Transit agency adds overnight bus service
+</li>
+<li>
+Utility crews prepare for weekend storms
+</li>
+<li>
+Austin FC expands match-day shuttle service
+</li>
+<li>
+New observatory maps nearby stars
+</li>
+</ol>
+</section>
+<section>
+<h4>
+UniTRec + CEP
+</h4>
+<ol>
+<li>
+City opens cooling centers ahead of heat wave
+</li>
+<li>
+Austin hospitals expand heat emergency care
+</li>
+<li>
+<strong>Austin restores wetlands along the Colorado River</strong>
+</li>
+<li>
+Council approves neighborhood budget grants
+</li>
+<li>
+Transit agency adds overnight bus service
+</li>
+<li>
+Utility crews prepare for weekend storms
+</li>
+<li>
+Austin FC expands match-day shuttle service
+</li>
+<li>
+New observatory maps nearby stars
+</li>
+</ol>
+</section>
+</div>
+</figure>
+<p>We chose score-level fusion so the same neural model and outputs
+could anchor every comparison. CEP requires no additional neural
+training. The fixed coefficients came from validation search on the
+author’s 2,500-impression holdout. We selected the method family by
+date-outer nDCG@10 with outer users excluded from inner calibration,
+then fixed the recipe using the pooled holdout. When a historical signal
+could not be built from eligible past logs, its evaluation used the
+documented fallback rather than dropping the impression.</p>
+<p>That leaves the empirical question for the next section: <strong>Can
+simple signals with limited standalone ranking performance still
+complement a sophisticated neural ranker?</strong></p>
+
+</article></main><script>
+const $ = id => document.getElementById(id);
+const all = (selector, within = document) => [...within.querySelectorAll(selector)];
+const fmt = (value, digits = 3) => value.toFixed(digits).replace('-', '−');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const setPressed = (name, value) => all('[data-' + name + ']').forEach(button => {
+  button.setAttribute('aria-pressed', String(button.dataset[name] === String(value)));
+});
+function node(tag, value, className) {
+  const result = document.createElement(tag);
+  if (value != null) result.textContent = value;
+  if (className) result.className = className;
+  return result;
+}
+
+let mask = 'local';
+let query = 2;
+const queries = all('[data-query]');
+const keys = all('#keys span');
+const paths = keys.map(() => {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  $('attention-links').append(path);
+  return path;
+});
+function attention() {
+  setPressed('query', query);
+  const box = $('token-map').getBoundingClientRect();
+  const from = queries[query].getBoundingClientRect();
+  const x0 = from.left + from.width / 2 - box.left;
+  const y0 = from.top - box.top;
+  keys.forEach((key, i) => {
+    const allowed = mask === 'global' || Math.floor(i / 3) === Math.floor(query / 3);
+    const r = key.getBoundingClientRect();
+    const x1 = r.left + r.width / 2 - box.left;
+    const y1 = r.bottom - box.top;
+    const mid = (y0 + y1) / 2;
+    paths[i].setAttribute('d', 'M' + x0 + ' ' + y0 + ' C' + x0 + ' ' + mid + ',' + x1 + ' ' + mid + ',' + x1 + ' ' + y1);
+    paths[i].classList.toggle('permitted', allowed);
+    key.classList.toggle('permitted', allowed);
+  });
+  $('mask-reading').textContent = queries[query].textContent + ' can read ' +
+    keys.filter(k => k.classList.contains('permitted')).map(k => k.textContent).join(', ') + '.';
+}
+all('[data-mask]').forEach(button => button.onclick = () => {
+  mask = button.dataset.mask;
+  setPressed('mask', mask);
+  attention();
+});
+queries.forEach(button => button.onclick = () => { query = Number(button.dataset.query); attention(); });
+new ResizeObserver(attention).observe($('token-map'));
+window.addEventListener('beforeprint', attention);
+
+const tokens = ['Rail','extension','approved'];
+const distributions = [
+  ['Rail', .42, 'Transit', .20],
+  ['extension', .31, 'project', .27],
+  ['approved', .58, 'delayed', .19],
+];
+const bars = [0, 1, 2].map(() => {
+  const row = node('div', null, 'probability-row');
+  const label = node('span');
+  const track = node('span', null, 'probability-track');
+  const bar = node('span');
+  const value = node('span');
+  track.append(bar);
+  row.append(label, track, value);
+  $('distribution').append(row);
+  return {row, label, bar, value};
+});
+function tokenScore(i) {
+  setPressed('token', i);
+  all('[data-token]').forEach((b,j) => b.classList.toggle('prefix', j < i));
+  const [target, value, alternative, alt] = distributions[i];
+  [[target, value], [alternative, alt], ['Other tokens', 1-value-alt]].forEach(([text,p],j) => {
+    const b = bars[j];
+    b.label.textContent = text;
+    b.bar.style.width = (100*p).toFixed(2) + '%';
+    b.value.textContent = Math.round(p*100) + '%';
+  });
+  $('mean-log').textContent = fmt(distributions.reduce((sum,d) => sum + Math.log(d[1]),0) / tokens.length);
+  $('token-reading').textContent = 'Target ' + target + ', prefix ' + (tokens.slice(0,i).join(' ') || 'start') + ', probability ' + value + '.';
+}
+all('[data-token]').forEach(b => b.onclick = () => tokenScore(Number(b.dataset.token)));
+
+const lsu = ['LSU', 'Q6460028'];
+const ap = ['AP Poll', 'Q4653492'];
+const sec = ['SEC', 'Q963227'];
+const news = [
+  {title:'Reactions to Week 8 AP Top 25 poll: LSU is No. 2, Georgia falls to No. 10', category:'Sports', entities:[lsu,ap]},
+  {title:'LSU makes case as No. 1 while massive upset shakes up SEC picture', category:'Sports', entities:[lsu,sec]},
+  {title:'AP Top 25: LSU jumps to No. 2, upset drops Georgia to No. 10', category:'Sports', entities:[lsu,ap,sec]},
+  {title:'Arik Gilbert, 5-star TE, commits to LSU', category:'Sports', entities:[lsu,['Tight end','Q1153176']]},
+];
+const matchHistory = news.slice(0,2);
+let matchIndex = 2;
+const newsRows = news.map((article, i) => {
+  const wrap = node('div', null, 'news-row');
+  const title = node(i < 2 ? 'div' : 'button', article.title, 'news-title');
+  if (i >= 2) {
+    title.type = 'button';
+    title.dataset.match = i;
+    title.onclick = () => { matchIndex = i; matching(); };
+  }
+  const tags = node('div', null, 'tags');
+  const category = node('span', article.category, 'tag category');
+  const entities = article.entities.map(([label,id]) => {
+    const pill = node('span', label, 'tag entity');
+    pill.title = id;
+    return pill;
+  });
+  tags.append(category, ...entities);
+  wrap.append(title, tags);
+  $(i < 2 ? 'match-history' : 'match-candidates').append(wrap);
+  return {wrap, category, entities};
+});
+function matching() {
+  const candidate = news[matchIndex];
+  const union = new Set(matchHistory.flatMap(a => a.entities.map(([,id]) => id)));
+  const shared = new Set(candidate.entities.map(([,id]) => id).filter(id => union.has(id)));
+  const count = matchHistory.filter(a => a.category === candidate.category).length;
+  setPressed('match', matchIndex);
+  newsRows.forEach((entry, i) => {
+    const visible = i < 2 || i === matchIndex;
+    entry.wrap.classList.toggle('unselected', !visible);
+    entry.category.classList.toggle('matched', visible && news[i].category === candidate.category);
+    entry.entities.forEach(pill => pill.classList.toggle('matched', visible && shared.has(pill.title)));
+  });
+  $('match-category').textContent = count + ' category matches';
+  $('match-entities').textContent = shared.size + ' unique shared ' + (shared.size === 1 ? 'entity' : 'entities');
+}
+
+const items = [
+  {"title": "City opens cooling centers ahead of heat wave", "hot": 0.7154, "cold": 0.811, "c": 0, "e": 0, "p": 4},
+  {"title": "Austin hospitals expand heat emergency care", "hot": 0.7145, "cold": 0.81, "c": 2, "e": 2, "p": 9},
+  {"title": "Council approves neighborhood budget grants", "hot": 0.7141, "cold": 0.807, "c": 6, "e": 0, "p": 6},
+  {"title": "Austin restores wetlands along the Colorado River", "hot": 0.7139, "cold": 0.805, "c": 4, "e": 3, "p": 37},
+  {"title": "Transit agency adds overnight bus service", "hot": 0.7127, "cold": 0.803, "c": 8, "e": 0, "p": 30},
+  {"title": "Utility crews prepare for weekend storms", "hot": 0.7068, "cold": 0.793, "c": 0, "e": 1, "p": 22},
+  {"title": "Austin FC expands match-day shuttle service", "hot": 0.7056, "cold": 0.792, "c": 0, "e": 5, "p": 18},
+  {"title": "New observatory maps nearby stars", "hot": 0.7019, "cold": 0.786, "c": 0, "e": 0, "p": 2},
+];
+function standardize(values) {
+  const mean = values.reduce((s,x) => s+x,0) / values.length;
+  const variance = values.reduce((s,x) => s+(x-mean)**2,0) / values.length;
+  return values.map(x => (x-mean)/Math.sqrt(Math.max(variance,1e-12)));
+}
+const sortBy = values => items.map((_,i)=>i).sort((a,b)=>values[b]-values[a] || a-b);
+function makeFeed(list) {
+  return items.map((item,i) => {
+    const row = node('li', null, 'feed-item');
+    row.dataset.item = i;
+    const rank = node('span', '', 'feed-rank');
+    rank.setAttribute('aria-hidden','true');
+    const content = node('div');
+    const label = node('span', item.title, 'feed-title');
+    const tags = node('div', null, 'tags');
+    const score = node('span', null, 'sr-only');
+    content.append(label,tags,score);
+    row.append(rank,content);
+    list.append(row);
+    return {row,rank,tags,score};
+  });
+}
+const baselineRows = makeFeed($('baseline-feed'));
+const cepRows = makeFeed($('cep-feed'));
+let hasHistory = true;
+let priorRanks = '';
+function updateFeed(container, entries, ids, scores, signals, animate) {
+  const old = entries.map(({row})=>row.getBoundingClientRect().top);
+  ids.forEach((id,i)=>{
+    const {row, rank, tags, score} = entries[id];
+    rank.textContent = i+1;
+    row.dataset.score = scores[id];
+    score.textContent = ' Score ' + fmt(scores[id]) + '.';
+    tags.replaceChildren(...signals(id).map(([label, cls]) => node('span',label,'tag '+cls)));
+    container.append(row);
+  });
+  if (animate && !reduceMotion.matches) entries.forEach(({row},i)=>{
+    for (const animation of row.getAnimations()) animation.cancel();
+    const offset = old[i]-row.getBoundingClientRect().top;
+    if (Math.abs(offset)>.5) row.animate(
+      [{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
+      {duration:320,easing:'cubic-bezier(.2,.75,.25,1)'});
+  });
+}
+function fusion() {
+  $('hot-controls').hidden = !hasHistory;
+  $('cold-controls').hidden = hasHistory;
+  for (const id of ['wc','we','wp']) $(id).nextElementSibling.value = Number($(id).value).toFixed(2);
+  const raw = items.map(item=>hasHistory ? item.hot : item.cold);
+  const [u,c,e,p] = [raw, ...['c','e','p'].map(key=>items.map(x=>x[key]))].map(standardize);
+  const [wc,we,wp] = ['wc','we','wp'].map(id=>Number($(id).value));
+  const scores = u.map((s,i)=> hasHistory ? (s+wc*c[i])+we*e[i] : s+wp*p[i]);
+  const base = sortBy(raw);
+  const order = sortBy(scores);
+  updateFeed($('baseline-feed'),baselineRows,base,u,()=>[],false);
+  updateFeed($('cep-feed'),cepRows,order,scores,i=>{
+    const item = items[i];
+    if (!hasHistory) return wp ? [[item.p+' past clicks','popularity']] : [];
+    return [wc && item.c ? [item.c+' category','category'] : null,
+            we && item.e ? [item.e+' entities','entity'] : null].filter(Boolean);
+  }, priorRanks !== '' && priorRanks !== order.join(','));
+  if (priorRanks !== order.join(',')) {
+    $('rank-change').textContent = 'CEP ranking: '+order.map((id,i)=>(i+1)+'. '+items[id].title).join(' ');
+    priorRanks = order.join(',');
+  }
+}
+all('[data-history]').forEach(b=>b.onclick=()=>{
+  setPressed('history',b.dataset.history);
+  hasHistory=b.dataset.history==='present';
+  fusion();
+});
+['wc','we','wp'].forEach(id=>$(id).oninput=fusion);
+$('reset').onclick=()=>{
+  $('wc').value=$('we').value='.05';
+  $('wp').value='.15';
+  fusion();
+};
+
+document.documentElement.classList.add('js');
+attention();
+tokenScore(2);
+matching();
+fusion();
+
+</script></body></html>
