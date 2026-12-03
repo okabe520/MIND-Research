@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINER, UniTRec and CEP · Methodology</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#0e2841;--body:#303438;--muted:#626568;--navy:#0e2841;--accent:#ac512c;--pale:#f5e8df;--line:#dadbd8;--sans:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;color:var(--body);background:#fff}
+body{margin:0;font:1.14rem/1.68 var(--serif)}
+main{max-width:960px;margin:auto;padding:clamp(24px,4vw,48px) 22px 55px}
+article>p,article>h1,article>h2,article>h3,article>h4{max-width:670px;margin-inline:auto}
+article>p{margin-block:.85em}
+h1,h2,h3,h4{color:var(--ink);line-height:1.14}
+h1{letter-spacing:-.047em;font-size:clamp(2.5rem,6vw,4.7rem);margin-block:0 .22em}
+article>h1+p{font:600 .87rem/1.4 var(--sans);color:var(--accent);letter-spacing:.04em;margin-bottom:2.3rem}
+article>h1+p em{font-style:normal}
+article>h2{font-size:clamp(1.85rem,4.5vw,2.8rem);letter-spacing:-.035em;margin-block:2.6rem .8rem}
+article>h3{font-size:1.65rem;letter-spacing:-.02em;margin-block:2rem .65rem}
+article>h4{font-size:1.25rem;margin-block:1.7rem .65rem}
+a{color:#ac512c;text-underline-offset:.18em}
+strong,b{color:var(--ink)}
+math{font-family:"Cambria Math","STIX Two Math",serif;color:var(--ink)}
+math[display=block]{padding:.12em .15em;margin:1em auto;max-width:100%;overflow-x:auto;overflow-y:hidden;font-size:1.05rem}
+.plate{margin:2.1rem 0 2.3rem;padding:1.15rem clamp(12px,3.5vw,35px) 1rem;border-block:1px solid var(--line);background:#fafaf8}
+.plate>header{margin:0 0 .8rem}
+.figure-label{color:var(--accent);font:700 .72rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .35rem}
+.plate h3{font-size:1.55rem;margin:0;letter-spacing:-.02em}
+.plate h4{font:700 .95rem/1.3 var(--sans);margin:0 0 .6rem}
+.controls,.weight-controls{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:.55rem 0;font:.87rem/1.4 var(--sans)}
+button{font:inherit;border:1px solid #8d9295;background:#fcfbf8;color:var(--ink);padding:.33rem .58rem;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.interactive{display:none}
+.js .interactive{display:block}
+.js .controls.interactive{display:flex}
+.js .static{display:none}
+.token-map{position:relative;display:grid;gap:73px;margin:12px auto 8px;max-width:780px}
+#attention-links{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
+#attention-links path{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0}
+#attention-links .permitted{opacity:.78;transition:opacity .22s ease}
+.token-groups{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;font:.81rem/1.25 var(--sans)}
+.title-tokens{min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:5px 3px;border-bottom:1px solid var(--line)}
+.title-tokens>*{padding:4px 6px}
+#keys span{background:#f1f1ef;color:var(--muted);transition:background .24s ease,color .24s ease}
+#keys span.permitted{background:#f5e8df;color:#0e2841;box-shadow:inset 0 -2px var(--accent)}
+.attention-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mask-svg{display:block;width:min(100%,260px);margin:auto}
+.score-grid,.match-grid,.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,3vw,2rem)}
+.score-grid>section,.match-grid>section,.feed-grid>section{border-top:2px solid var(--line);padding-top:.65rem;min-width:0}
+.token-buttons .prefix{background:#f1f1ef}
+.probability-row{display:grid;grid-template-columns:6.2em 1fr 2.5em;align-items:center;gap:.35em;font:.85rem/1.5 var(--sans);margin:.32rem 0}
+.probability-track{height:9px;background:#f1f1ef}
+.probability-track>span{display:block;background:var(--navy);height:100%;transition:width .24s ease}
+.probability-row:first-child .probability-track>span{background:var(--accent)}
+.score-readout{display:flex;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line);padding-top:.35rem;font:.86rem var(--sans)}
+.decoder-tokens{font:.9rem/1.45 var(--sans);word-spacing:.22em;padding:.44rem 0 .12rem}
+.decoder-tokens b{background:#f5e8df;padding:.23em}
+.projection-svg{display:block;width:min(100%,278px);height:auto;font:16px var(--sans);fill:var(--ink)}
+.news-row{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.news-title{font:600 .94rem/1.35 var(--sans);color:var(--ink);text-align:left}
+button.news-title{border:0;border-left:3px solid transparent;background:transparent;padding:.17em .42em;margin-left:-.42em}
+button.news-title[aria-pressed=true]{border-color:var(--accent);background:#f5e8df;color:var(--ink)}
+.unselected .tags{opacity:.62}
+.tags{display:flex;flex-wrap:wrap;gap:.22rem .32rem;margin-top:.3rem}
+.tag{display:inline-block;padding:.08em .42em;font:600 .71rem/1.4 var(--sans);background:#f1f1ef;color:#626568}
+.tag.category.matched,.match-summary .category,.feed-item .category{background:#f1f1ef;color:#0e2841}
+.tag.entity.matched,.match-summary .entity,.feed-item .entity{background:#f5e8df;color:#0e2841}
+.tag.popularity{background:#f1f1ef;color:#0e2841}
+.match-summary{display:flex;gap:.4rem;margin-top:.65rem}
+.match-summary .tag{font-size:.85rem}
+.feed-grid ol{margin:.15rem 0;padding-left:1.4rem;font:.9rem/1.35 var(--sans)}
+.feed-grid ol[id]{padding:0;list-style:none}
+.feed-item{display:grid;align-content:start;grid-template-columns:1.05rem 1fr;gap:.4rem;min-height:3.6rem;padding:.48rem .25rem;border-bottom:1px solid var(--line);background:#fafaf8}
+.feed-item:first-child{background:#f5e8df}
+#baseline-feed .feed-item:first-child{background:#f1f1ef}
+.feed-item .tags:empty{display:none}
+.feed-rank{color:var(--accent);font-weight:700}
+.feed-title{color:var(--ink);font-weight:600}
+.weight-controls{justify-content:space-between;border-top:1px solid var(--line);padding-top:.7rem}
+.weight-controls>div,.weight-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .6rem}
+.weight-controls input{width:clamp(68px,15vw,130px);accent-color:var(--accent)}
+output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:570px){
+ body{font-size:1.04rem}main{padding-inline:16px}.plate{margin-inline:-4px}
+ .score-grid{grid-template-columns:1fr}.plate h3{font-size:1.34rem}
+ .token-groups{gap:3px;font-size:clamp(.56rem,2.63vw,.69rem)}.title-tokens{flex-wrap:nowrap;gap:2px;padding:4px 0;text-align:center}.title-tokens>*{padding:4px 2px;white-space:nowrap}
+ .token-map{gap:60px}.news-title,.feed-grid ol{font-size:.79rem}
+ .weight-controls label{display:grid;grid-template-columns:4.7em auto auto}
+ math[display=block]{font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:13mm}
+ body{font-size:10pt;line-height:1.35}main{max-width:none;padding:0}
+ article>p,article>h1,article>h2,article>h3,article>h4{max-width:none}
+ article>p{margin-block:.55em}article>h1+p{margin-bottom:1.1em}
+ h1{font-size:30pt!important}article>h2{font-size:19pt;margin-top:1.15em}article>h3{font-size:14pt;margin-top:1em}
+ h1,h2,h3,h4{break-after:avoid}p{orphans:3;widows:3}
+ math[display=block]{margin:.42em auto}
+ .plate{break-inside:avoid;margin:.6rem 0;padding:.45rem .28rem;background:#fff}
+ .plate h3{font-size:13pt}.plate h4{font-size:9pt}.plate header{margin-bottom:.3rem}
+ .interactive,.js .interactive,.js .controls.interactive,.sr-only{display:none!important}
+ .js .static{display:block}
+ .js .static.attention-grid,.js .static.match-grid,.js .static.feed-grid{display:grid}
+ .js .plate .interactive{display:block!important}
+ .js .plate .controls.interactive{display:flex!important}
+ .js .plate .static{display:none}
+ .plate :focus-visible{outline:none}
+ .plate .controls{font-size:8pt;margin:.25rem 0}
+ .plate button{padding:2px 6px}
+ #attention-figure .token-map{gap:32px;margin:4px auto 0}
+ #attention-figure .token-groups{font-size:8pt}
+ #attention-figure .title-tokens>*{padding:3px 4px}
+ #scoring-figure .probability-row{font-size:8pt;margin:.15rem 0}
+ #scoring-figure .score-readout,#scoring-figure .decoder-tokens{font-size:8pt}
+ #matching-figure .news-title{font-size:8pt}
+ #matching-figure .news-row{padding:.25rem 0}
+ #matching-figure .tags{margin-top:2px}
+ #matching-figure .tag{font-size:7pt}
+ #matching-figure .match-summary{margin-top:.4rem}
+ #fusion-figure .feed-grid{gap:1.1rem}
+ #fusion-figure .feed-grid ol{font-size:8pt}
+ #fusion-figure .feed-item{margin:0;min-height:36px;padding:3px 5px}
+ #fusion-figure .tags{margin-top:1px;gap:3px}
+ #fusion-figure .tag{font-size:6.5pt}
+ #fusion-figure .controls,#fusion-figure .weight-controls{font-size:8pt;margin:.3rem 0;gap:4px 9px}
+ #fusion-figure .weight-controls input{width:94px;margin:0;vertical-align:middle}
+ #fusion-figure .weight-controls label{display:flex;gap:5px}
+ #fusion-figure button{padding:2px 6px}
+ .mask-svg{width:min(100%,195px)}
+ .projection-svg{width:138px}
+ .plate p,.plate li{margin-block:.23rem}
+ a{color:inherit}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+@media print{article>p:has(+p>math[display=block]){break-after:avoid}}
+
+article>h2:first-child{margin-top:0}
+</style>
+</head><body><main><article>
+<h2 id="reconstructing-miner">Our starting point: can more interests improve recommendation?</h2>
+<p>We began with MINER (Multi-Interest Matching Network for News Recommendation), a model that represents a reader through multiple learned interest vectors rather than a single summary of their reading history. The idea is intuitive: someone who reads about technology, finance and sports might benefit from separate representations of those interests.</p>
+<p>MINER encodes previously clicked articles and uses a set of learned query vectors to assign attention weights to those articles. Each query produces a weighted sum of the news embeddings, forming an interest representation. The queries are shared across users, but the resulting interests depend on the supplied reading history. Candidate articles are then matched against these representations.</p>
+<figure class="plate"><header><p class="figure-label">MINER · Architecture</p><h3>From learned queries to user interests</h3></header>
+<svg viewBox="0 0 700 200" role="img" aria-label="Reading history and learned queries enter poly attention, producing K interest representations for candidate matching" style="width:100%;height:auto;font:15px var(--sans)"><g fill="#f5e8df" stroke="#ac512c"><rect x="10" y="18" width="160" height="55" rx="4"/><rect x="10" y="117" width="160" height="55" rx="4"/><rect x="215" y="66" width="140" height="55" rx="4"/><rect x="400" y="66" width="140" height="55" rx="4"/><rect x="575" y="66" width="115" height="55" rx="4"/></g><g fill="#0e2841" text-anchor="middle"><text x="90" y="40">Reading history</text><text x="90" y="59">News embeddings</text><text x="90" y="139">Learned queries</text><text x="90" y="158">K context codes</text><text x="285" y="89">Poly attention</text><text x="285" y="108">Weighted sums</text><text x="470" y="89">K interest</text><text x="470" y="108">representations</text><text x="632" y="89">Candidate</text><text x="632" y="108">matching</text></g><g fill="none" stroke="#0e2841" stroke-width="2" marker-end="url(#miner-arrow)"><path d="M170 45 L215 85"/><path d="M170 145 L215 105"/><path d="M355 94 H400"/><path d="M540 94 H575"/></g><defs><marker id="miner-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#0e2841"/></marker></defs></svg></figure>
+<h3 id="miner-reproduction">Reconstructing the experiment</h3>
+<p>The original paper reported an approximately 0.75 percentage-point nDCG@10 advantage for 32 interests over one. Before attempting to improve the model, we wanted to reproduce that result. However, the complete original training code, checkpoints and experimental configurations were unavailable. Of the 194 settings we audited, 96 (49.5%) were publicly determinable or standard defaults, while 98 (50.5%) required independent implementation decisions. We used related research, established implementations and reasonable engineering choices to fill those gaps.</p>
+<figure class="plate"><header><p class="figure-label">MINER · Configuration audit</p><h3>How much of the experiment could we reconstruct?</h3></header><div style="display:flex;height:32px;font:700 14px var(--sans);color:white;text-align:center"><span style="width:49.5%;background:var(--navy);padding:7px">49.5%</span><span style="width:50.5%;background:var(--accent);padding:7px">50.5%</span></div><p style="font: .85rem var(--sans)">96 publicly determinable settings / standard defaults · 98 independent decisions</p></figure>
+<h3 id="miner-controlled-comparison">Does increasing K actually help?</h3>
+<p>Across three controlled comparisons, the single-interest model achieved higher nDCG@10 than the 32-interest model. The difference was small when all BERT layers were fine-tuned, but larger when only the last two layers were fine-tuned.</p>
+<figure class="plate"><header><p class="figure-label">MINER · Controlled reproduction</p><h3>The reported advantage did not reproduce</h3></header><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font:.86rem/1.5 var(--sans);font-variant-numeric:tabular-nums"><thead><tr><th scope="col" style="text-align:left">Evaluation configuration</th><th>K=1</th><th>K=32</th><th>Δ (pp)</th></tr></thead><tbody><tr style="border-top:1px solid var(--line)"><td style="padding:8px 4px">Internal validation, full BERT</td><td style="text-align:center"><strong>40.5303</strong></td><td style="text-align:center">40.4907</td><td style="text-align:center;color:var(--accent)">−0.0396</td></tr><tr style="border-top:1px solid var(--line)"><td style="padding:8px 4px">Official Dev, full BERT</td><td style="text-align:center"><strong>42.7573</strong></td><td style="text-align:center">42.7176</td><td style="text-align:center;color:var(--accent)">−0.0396</td></tr><tr style="border-top:1px solid var(--line)"><td style="padding:8px 4px">Official Dev, last two BERT layers</td><td style="text-align:center"><strong>40.5627</strong></td><td style="text-align:center">39.9057</td><td style="text-align:center;color:var(--accent)">−0.6570</td></tr></tbody></table></div><p style="font:.8rem var(--sans)">nDCG@10 on a percentage scale; Δ = K=32 minus K=1. Differences use unrounded scores.</p></figure>
+<p>This was a discrepancy with the published finding, not proof that the original paper was incorrect. To understand why our implementation behaved this way, we looked inside the model rather than relying only on ranking metrics.</p>
+<h3 id="miner-interest-collapse">Different queries, almost identical interests</h3>
+<p>Distinct query vectors do not necessarily produce distinct interest representations. Different attention weights can still yield similar weighted sums of news embeddings. In our implementation, the learned queries were diverse, but the resulting interest representations were almost identical.</p>
+<figure class="plate"><header><p class="figure-label">MINER · Internal diagnostics</p><h3>Interest representation collapse</h3></header><svg viewBox="0 0 600 190" style="width:100%;height:auto;font:14px var(--sans)" role="img" aria-label="Conceptual comparison of distinct interest directions and nearly overlapping interest directions"><g stroke="#dadbd8"><path d="M25 100H275M150 25V165M325 100H575M450 25V165"/></g><g stroke-width="3" fill="none" marker-end="url(#miner-arrow)"><path stroke="#ac512c" d="M150 100L230 42M450 100L530 42"/><path stroke="#0e2841" d="M150 100L85 40M450 100L533 46"/><path stroke="#8d9295" d="M150 100L215 150M450 100L526 38"/></g><g fill="#0e2841" text-anchor="middle"><text x="150" y="18">Expected: distinct interests</text><text x="450" y="18">Observed: redundant interests</text><text x="300" y="185">Conceptual illustration, not a measured projection</text></g></svg><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font:.85rem var(--sans)"><div><strong>0.998808</strong><br>Initial interest cosine</div><div><strong>0.999761</strong><br>Final interest cosine</div><div><strong>31.9986 / 32</strong><br>Effective gating count</div></div><p style="font:.8rem var(--sans)">Cosine values are medians of per-impression mean pairwise interest cosine similarities; gating count is also a median.</p></figure>
+<p>The interest representations were already highly similar at initialization and became even more similar after training. Meanwhile, the effective gating count remained close to 32, suggesting that the candidate-specific gating mechanism distributed its weights nearly uniformly across the heads. Together, these observations suggest that our implementation performed the work of extracting multiple interests without obtaining meaningfully distinct representations. This offers a possible mechanistic explanation for the missing performance advantage, but does not establish its root cause.</p>
+<h3 id="miner-research-decision">What a negative reproduction taught us</h3>
+<p>Two explanations remained: our independently chosen implementation settings may have contributed to the discrepancy, or the published multi-interest advantage may not be robust. Without the original implementation and complete experimental configurations, we could not conclusively distinguish between them. We therefore concluded MINER as a negative reproduction study and shifted our focus to a model with publicly available original training code.</p>
+</article></main></body></html>
