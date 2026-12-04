@@ -1,0 +1,244 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Personalized News Recommendation · MIND Dataset &amp; Evaluation</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#0e2841;--body:#303438;--muted:#626568;--navy:#0e2841;--accent:#ac512c;--pale:#f5e8df;--line:#dadbd8;--sans:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;color:var(--body);background:#fff}
+body{margin:0;font:1.14rem/1.68 var(--serif)}
+main{max-width:960px;margin:auto;padding:clamp(24px,4vw,48px) 22px 55px}
+article>p,article>h1,article>h2,article>h3,article>h4{max-width:670px;margin-inline:auto}
+article>p{margin-block:.85em}
+h1,h2,h3,h4{color:var(--ink);line-height:1.14}
+h1{letter-spacing:-.047em;font-size:clamp(2.5rem,6vw,4.7rem);margin-block:0 .22em}
+article>h1+p{font:600 .87rem/1.4 var(--sans);color:var(--accent);letter-spacing:.04em;margin-bottom:2.3rem}
+article>h1+p em{font-style:normal}
+article>h2{font-size:clamp(1.85rem,4.5vw,2.8rem);letter-spacing:-.035em;margin-block:2.6rem .8rem}
+article>h3{font-size:1.65rem;letter-spacing:-.02em;margin-block:2rem .65rem}
+article>h4{font-size:1.25rem;margin-block:1.7rem .65rem}
+a{color:#ac512c;text-underline-offset:.18em}
+strong,b{color:var(--ink)}
+math{font-family:"Cambria Math","STIX Two Math",serif;color:var(--ink)}
+math[display=block]{padding:.12em .15em;margin:1em auto;max-width:100%;overflow-x:auto;overflow-y:hidden;font-size:1.05rem}
+.plate{margin:2.1rem 0 2.3rem;padding:1.15rem clamp(12px,3.5vw,35px) 1rem;border-block:1px solid var(--line);background:#fafaf8}
+.plate>header{margin:0 0 .8rem}
+.figure-label{color:var(--accent);font:700 .72rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .35rem}
+.plate h3{font-size:1.55rem;margin:0;letter-spacing:-.02em}
+.plate h4{font:700 .95rem/1.3 var(--sans);margin:0 0 .6rem}
+.controls,.weight-controls{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:.55rem 0;font:.87rem/1.4 var(--sans)}
+button{font:inherit;border:1px solid #8d9295;background:#fcfbf8;color:var(--ink);padding:.33rem .58rem;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.interactive{display:none}
+.js .interactive{display:block}
+.js .controls.interactive{display:flex}
+.js .static{display:none}
+.token-map{position:relative;display:grid;gap:73px;margin:12px auto 8px;max-width:780px}
+#attention-links{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
+#attention-links path{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0}
+#attention-links .permitted{opacity:.78;transition:opacity .22s ease}
+.token-groups{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;font:.81rem/1.25 var(--sans)}
+.title-tokens{min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:5px 3px;border-bottom:1px solid var(--line)}
+.title-tokens>*{padding:4px 6px}
+#keys span{background:#f1f1ef;color:var(--muted);transition:background .24s ease,color .24s ease}
+#keys span.permitted{background:#f5e8df;color:#0e2841;box-shadow:inset 0 -2px var(--accent)}
+.attention-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mask-svg{display:block;width:min(100%,260px);margin:auto}
+.score-grid,.match-grid,.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,3vw,2rem)}
+.score-grid>section,.match-grid>section,.feed-grid>section{border-top:2px solid var(--line);padding-top:.65rem;min-width:0}
+.token-buttons .prefix{background:#f1f1ef}
+.probability-row{display:grid;grid-template-columns:6.2em 1fr 2.5em;align-items:center;gap:.35em;font:.85rem/1.5 var(--sans);margin:.32rem 0}
+.probability-track{height:9px;background:#f1f1ef}
+.probability-track>span{display:block;background:var(--navy);height:100%;transition:width .24s ease}
+.probability-row:first-child .probability-track>span{background:var(--accent)}
+.score-readout{display:flex;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line);padding-top:.35rem;font:.86rem var(--sans)}
+.decoder-tokens{font:.9rem/1.45 var(--sans);word-spacing:.22em;padding:.44rem 0 .12rem}
+.decoder-tokens b{background:#f5e8df;padding:.23em}
+.projection-svg{display:block;width:min(100%,278px);height:auto;font:16px var(--sans);fill:var(--ink)}
+.news-row{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.news-title{font:600 .94rem/1.35 var(--sans);color:var(--ink);text-align:left}
+button.news-title{border:0;border-left:3px solid transparent;background:transparent;padding:.17em .42em;margin-left:-.42em}
+button.news-title[aria-pressed=true]{border-color:var(--accent);background:#f5e8df;color:var(--ink)}
+.unselected .tags{opacity:.62}
+.tags{display:flex;flex-wrap:wrap;gap:.22rem .32rem;margin-top:.3rem}
+.tag{display:inline-block;padding:.08em .42em;font:600 .71rem/1.4 var(--sans);background:#f1f1ef;color:#626568}
+.tag.category.matched,.match-summary .category,.feed-item .category{background:#f1f1ef;color:#0e2841}
+.tag.entity.matched,.match-summary .entity,.feed-item .entity{background:#f5e8df;color:#0e2841}
+.tag.popularity{background:#f1f1ef;color:#0e2841}
+.match-summary{display:flex;gap:.4rem;margin-top:.65rem}
+.match-summary .tag{font-size:.85rem}
+.feed-grid ol{margin:.15rem 0;padding-left:1.4rem;font:.9rem/1.35 var(--sans)}
+.feed-grid ol[id]{padding:0;list-style:none}
+.feed-item{display:grid;align-content:start;grid-template-columns:1.05rem 1fr;gap:.4rem;min-height:3.6rem;padding:.48rem .25rem;border-bottom:1px solid var(--line);background:#fafaf8}
+.feed-item:first-child{background:#f5e8df}
+#baseline-feed .feed-item:first-child{background:#f1f1ef}
+.feed-item .tags:empty{display:none}
+.feed-rank{color:var(--accent);font-weight:700}
+.feed-title{color:var(--ink);font-weight:600}
+.weight-controls{justify-content:space-between;border-top:1px solid var(--line);padding-top:.7rem}
+.weight-controls>div,.weight-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .6rem}
+.weight-controls input{width:clamp(68px,15vw,130px);accent-color:var(--accent)}
+output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:570px){
+ body{font-size:1.04rem}main{padding-inline:16px}.plate{margin-inline:-4px}
+ .score-grid{grid-template-columns:1fr}.plate h3{font-size:1.34rem}
+ .token-groups{gap:3px;font-size:clamp(.56rem,2.63vw,.69rem)}.title-tokens{flex-wrap:nowrap;gap:2px;padding:4px 0;text-align:center}.title-tokens>*{padding:4px 2px;white-space:nowrap}
+ .token-map{gap:60px}.news-title,.feed-grid ol{font-size:.79rem}
+ .weight-controls label{display:grid;grid-template-columns:4.7em auto auto}
+ math[display=block]{font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:13mm}
+ body{font-size:10pt;line-height:1.35}main{max-width:none;padding:0}
+ article>p,article>h1,article>h2,article>h3,article>h4{max-width:none}
+ article>p{margin-block:.55em}article>h1+p{margin-bottom:1.1em}
+ h1{font-size:30pt!important}article>h2{font-size:19pt;margin-top:1.15em}article>h3{font-size:14pt;margin-top:1em}
+ h1,h2,h3,h4{break-after:avoid}p{orphans:3;widows:3}
+ math[display=block]{margin:.42em auto}
+ .plate{break-inside:avoid;margin:.6rem 0;padding:.45rem .28rem;background:#fff}
+ .plate h3{font-size:13pt}.plate h4{font-size:9pt}.plate header{margin-bottom:.3rem}
+ .interactive,.js .interactive,.js .controls.interactive,.sr-only{display:none!important}
+ .js .static{display:block}
+ .js .static.attention-grid,.js .static.match-grid,.js .static.feed-grid{display:grid}
+ .js .plate .interactive{display:block!important}
+ .js .plate .controls.interactive{display:flex!important}
+ .js .plate .static{display:none}
+ .plate :focus-visible{outline:none}
+ .plate .controls{font-size:8pt;margin:.25rem 0}
+ .plate button{padding:2px 6px}
+ #attention-figure .token-map{gap:32px;margin:4px auto 0}
+ #attention-figure .token-groups{font-size:8pt}
+ #attention-figure .title-tokens>*{padding:3px 4px}
+ #scoring-figure .probability-row{font-size:8pt;margin:.15rem 0}
+ #scoring-figure .score-readout,#scoring-figure .decoder-tokens{font-size:8pt}
+ #matching-figure .news-title{font-size:8pt}
+ #matching-figure .news-row{padding:.25rem 0}
+ #matching-figure .tags{margin-top:2px}
+ #matching-figure .tag{font-size:7pt}
+ #matching-figure .match-summary{margin-top:.4rem}
+ #fusion-figure .feed-grid{gap:1.1rem}
+ #fusion-figure .feed-grid ol{font-size:8pt}
+ #fusion-figure .feed-item{margin:0;min-height:36px;padding:3px 5px}
+ #fusion-figure .tags{margin-top:1px;gap:3px}
+ #fusion-figure .tag{font-size:6.5pt}
+ #fusion-figure .controls,#fusion-figure .weight-controls{font-size:8pt;margin:.3rem 0;gap:4px 9px}
+ #fusion-figure .weight-controls input{width:94px;margin:0;vertical-align:middle}
+ #fusion-figure .weight-controls label{display:flex;gap:5px}
+ #fusion-figure button{padding:2px 6px}
+ .mask-svg{width:min(100%,195px)}
+ .projection-svg{width:138px}
+ .plate p,.plate li{margin-block:.23rem}
+ a{color:inherit}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+@media print{article>p:has(+p>math[display=block]){break-after:avoid}}
+
+article>h2:first-child{margin-top:0}
+
+/* Dataset-specific figures; same typography and palette as the companion sections. */
+.dataset-table{border-collapse:collapse;width:100%;font:.85rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.dataset-table th,.dataset-table td{border-bottom:1px solid var(--line);padding:.53rem .48rem;text-align:right;vertical-align:top}
+.dataset-table th:first-child,.dataset-table td:first-child{text-align:left}
+.dataset-table thead th{color:var(--ink);border-bottom:2px solid var(--navy);font-size:.77rem}
+.dataset-table tr:last-child td{border-bottom:0}.dataset-table td strong{font-weight:650}
+.dataset-scroll{overflow-x:auto}.figure-note{font:.82rem/1.5 var(--sans);color:var(--muted);margin:.9rem 0 0}
+.dataset-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;font:.87rem/1.45 var(--sans)}
+.dataset-grid section{border-top:2px solid var(--line);padding-top:.7rem;min-width:0}
+.dataset-grid h4{margin:0 0 .55rem}.dataset-grid p{margin:.5rem 0}.dataset-grid code,.file-line{font:.79rem/1.5 monospace;overflow-wrap:anywhere}
+.field-pills{display:flex;gap:.25rem;flex-wrap:wrap;margin:.5rem 0}.field-pills span{background:#f1f1ef;color:var(--ink);padding:.19rem .38rem;font:.75rem/1.35 var(--sans)}
+.example-head{font:.78rem/1.35 var(--sans);color:var(--muted);margin-bottom:.6rem}.history-item{border-bottom:1px solid var(--line);padding:.45rem 0;color:var(--ink)}
+.example-list{list-style:none;padding:0;margin:0;font:.86rem/1.5 var(--sans)}.example-list li{display:grid;grid-template-columns:1.4rem 1fr auto;gap:.4rem;padding:.6rem .3rem;border-bottom:1px solid var(--line);align-items:center}.example-list li.clicked{background:var(--pale)}.example-list .rank{color:var(--muted);font-variant-numeric:tabular-nums}.label-click{font:.72rem var(--sans);color:var(--accent);font-weight:700}.label-no{font:.72rem var(--sans);color:var(--muted)}
+.example-list .score{font-variant-numeric:tabular-nums;color:var(--ink);font-size:.78rem}.example-list strong{font-weight:600}
+.stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1rem 0}.stat-strip>div{border-top:2px solid var(--line);padding-top:.6rem;font:.8rem/1.45 var(--sans);color:var(--muted)}.stat-strip strong{display:block;font:700 clamp(1.3rem,3vw,2.15rem)/1.1 var(--serif);color:var(--ink);margin-bottom:.25rem;letter-spacing:-.04em}
+.click-strip{display:grid;grid-template-columns:repeat(37,1fr);gap:3px;margin:.6rem 0}.click-strip span{height:20px;background:#dedfdb}.click-strip span:first-child{background:var(--accent)}.click-strip span:nth-child(2){background:linear-gradient(90deg,var(--accent) 51%,#dedfdb 51%)}
+.split-row{margin:1.15rem 0;font:.87rem/1.4 var(--sans)}.split-row>strong{display:block;margin-bottom:.35rem}.split-bar{height:25px;display:flex;overflow:hidden;width:100%;background:#eee}.split-bar span{display:block;height:100%}.train{background:var(--navy)}.validation{background:var(--accent)}.test{background:#d8dad6}.split-values{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:.45rem 0;font:.78rem/1.45 var(--sans)}.split-values b{display:block}.legend-dot{display:inline-block;width:9px;height:9px;margin-right:5px}
+.panel-source,.panel-step{margin:auto;text-align:center;max-width:560px;border:1px solid var(--line);background:white;padding:.65rem;font:.85rem/1.45 var(--sans)}.panel-source strong,.panel-step strong{display:block}.panel-step{background:#f1f1ef}.flow-arrow{text-align:center;color:var(--accent);font:1.25rem/1.35 var(--sans);padding:3px}.panel-branches{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel-branches>div{border-top:2px solid var(--accent);padding:.7rem .45rem;background:white;font:.82rem/1.45 var(--sans);text-align:center}.panel-branches b{display:block;font-size:1.1rem}.panel-branches .panel-sub{font-size:.75rem;color:var(--muted)}
+.metric-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:.75rem}.metric-boxes>div{border-top:2px solid var(--line);padding-top:.5rem;font:.75rem/1.4 var(--sans)}.metric-boxes output{display:block;font:700 1.65rem/1.3 var(--serif);color:var(--ink)}.rank-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:.7rem 0}.rank-strip span{background:#e8e9e6;text-align:center;padding:.6rem .15rem;font:.8rem var(--sans);color:var(--ink)}.rank-strip span.is-click{background:var(--pale);box-shadow:inset 0 -3px var(--accent);font-weight:700;color:var(--accent)}.metric-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:.85rem var(--sans)}
+@media(max-width:570px){.dataset-grid{grid-template-columns:1fr}.stat-strip,.metric-boxes{grid-template-columns:repeat(2,1fr)}.dataset-table{font-size:.75rem}.dataset-table th,.dataset-table td{padding:.4rem .25rem}.split-values{font-size:.72rem}.rank-strip span{font-size:.7rem}.click-strip{gap:2px}}
+@media print{.dataset-table{font-size:8pt}.stat-strip strong{font-size:16pt}.dataset-grid,.split-values,.panel-branches,.panel-step,.panel-source,.figure-note{font-size:8pt}.plate{break-inside:avoid}.metric-controls,.example-controls{display:none!important}}
+
+.example-list li{grid-template-columns:2.7rem 1fr auto}.example-list li .score{display:inline-block;white-space:nowrap}.metric-controls button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body><main><article>
+<h2 id="research-question">Personalized News Recommendation</h2>
+<p>Imagine opening a news app in the morning. Yesterday, you may have read a cake recipe, a football story and an article about the latest iPhone. Today, the app has a new set of headlines to show you. Which ones should appear at the top? A reader’s interests are rarely confined to one topic. They can change over time, and we do not always have enough information to understand them.</p>
+<p>That is the problem we wanted to explore in this project: <strong>How can better interest modeling and additional ranking signals improve personalized news recommendation?</strong> We started with MINER (Multi-Interest Matching Network for News Recommendation), which tries to capture multiple interests from a user’s reading history. Later, we moved to UniTRec and investigated whether category, entity and popularity information could improve its rankings.</p>
+<h2 id="mind-data">Microsoft News Dataset (MIND)</h2>
+<p>We used the <a href="https://msnews.github.io/">Microsoft News Dataset (MIND)</a>, a collection of anonymized news-reading interactions of thousands of users. What makes MIND useful for our task is that it records not only the articles people clicked, but also the other articles shown to them at the same time. We worked mainly with MIND-small, which was used for model development, and later sampled additional evaluation groups from MIND-large.</p>
+<h3 id="impression">What is an Impression?</h3>
+<p>The basic unit of the dataset is an <strong>impression</strong>: a single recommendation event in which a set of candidate articles is shown to a user. Each candidate has a click label, 1 if the user clicked it and 0 otherwise. An impression also contains the user’s previously clicked articles, which give the model some context about their interests. An article can appear in multiple impressions, and the same user can have several impressions.</p><figure class="plate" id="dataset-impression-figure"><header><h3>Example</h3></header>
+<div class="dataset-grid">
+<section><div class="example-head">User U01 - Reading history</div><div class="history-item"><strong>N12</strong> &nbsp; Easy pasta recipes</div><div class="history-item"><strong>N24</strong> &nbsp; Places to travel this winter</div></section>
+<section><div class="example-head" id="dataset-example-title">Current impression · four candidates</div><ol class="example-list" id="dataset-example-list"><li><span class="rank">N31</span><strong>How to bake a cake</strong><span class="label-click">Click · 1</span></li><li><span class="rank">N42</span><strong>Should you buy a house?</strong><span class="label-no">No click · 0</span></li><li><span class="rank">N53</span><strong>Weekend road trips</strong><span class="label-no">No click · 0</span></li><li><span class="rank">N64</span><strong>New smartphone released</strong><span class="label-no">No click · 0</span></li></ol></section>
+</div>
+<div class="controls example-controls"><button aria-pressed="true" data-dataset-view="log" type="button">Recorded impression</button><button aria-pressed="false" data-dataset-view="score" type="button">Model scores</button><button aria-pressed="false" data-dataset-view="rank" type="button">Ranked feed</button></div>
+<p aria-live="polite" class="figure-note" id="dataset-example-note">The log stores article IDs and click labels. The article titles are looked up by ID. This is an illustrative example, not an actual MIND record (shortened example news and user ids are used)</p>
+</figure>
+<p>There is no recommendation score in the original impression. The model has to produce one for each candidate using the reading history and the candidate’s information. During training, the click labels help it learn which articles should receive higher scores. During evaluation, we compare the predicted ranking with the recorded clicks. A non-click does not necessarily mean the reader disliked the article; there may be several reasons why they did not click it.</p>
+<h3 id="mind-files">Dataset format</h3>
+<p>Most of the information we needed came from two tab-separated files: <code>behaviors.tsv</code> and <code>news.tsv</code>. Each row in the first file describes an impression, with the reading history and candidate articles stored as news IDs. The second file tells us what those IDs refer to. For example, we can look up an article to retrieve its title and category, while the impression tells us whether it was clicked. Joining the two files by news ID gives us the information needed to construct the model inputs and the click labels used for training and evaluation.</p><figure class="plate"><header><h3>The two MIND data files utilized</h3></header>
+<div class="dataset-grid"><section><h4>behaviors.tsv</h4><div class="field-pills"><span>Impression ID</span><span>User ID</span><span>Timestamp</span><span>Reading history</span><span>Impressions</span></div><p class="figure-note">Which articles were read before, which were displayed now, and which were clicked?</p></section><section><h4>news.tsv</h4><div class="field-pills"><span>News ID</span><span>Category</span><span>Subcategory</span><span>Title</span><span>Abstract</span><span>URL</span><span>Title entities</span><span>Abstract entities</span></div><p class="figure-note">What does each of those article IDs actually represent?</p></section></div>
+<div aria-hidden="true" class="flow-arrow">↓</div><div class="panel-source"><strong>Join on news ID</strong>Reading-history articles + candidate article information → model → scores</div>
+<figcaption class="figure-note">Simplified file contents, for illustration. See the <a href="https://github.com/msnews/msnews.github.io/blob/master/assets/doc/introduction.md">MIND data format</a> for the original schema.</figcaption>
+</figure>
+<p>Titles are important to both models, but the dataset contains much more than that. Category labels tell us the broad topic of an article, while entities can identify specific people, places or organizations. Earlier click logs also provide information about article popularity. These extra signals eventually become the basis of the UniTRec-CEP extension.</p>
+<h3 id="mind-statistics">What the data told us</h3>
+<p>When we examined the MIND-small dataset, two things stood out: users click very few of the articles they are shown, and the amount of available reading history varies considerably from one impression to another.</p>
+<figure class="plate">
+<header><h3>MIND-small training statistics</h3></header>
+<div class="stat-strip"><div><strong>37.23</strong>Mean candidates per impression</div><div><strong>1.51</strong>Mean clicks per impression</div><div><strong>19</strong>Median history length</div><div><strong>17.17%</strong>Histories with at most 5 articles</div></div>
+</figure>
+<p>There were 5,843,444 candidate occurrences in the official MIND-small training split, of which only 236,344 were clicks — about 4%. A classifier that predicts “not clicked” for every article could achieve roughly 96% accuracy on those candidate occurrences, but would not help decide what to show at the top of a news feed. This is why we focused on ranking rather than ordinary classification accuracy.</p><figure class="plate"><header><h3>Dataset statistics</h3></header>
+<div class="dataset-scroll"><table class="dataset-table"><thead><tr><th>Statistic</th><th>Small Train</th><th>Small Dev</th><th>Large Dev</th></tr></thead><tbody>
+<tr><td>Impressions</td><td>156,965</td><td>73,152</td><td>376,471</td></tr><tr><td>Distinct users</td><td>50,000</td><td>50,000</td><td>255,990</td></tr><tr><td>News article records</td><td>51,282</td><td>42,416</td><td>72,023</td></tr><tr><td>Candidate occurrences</td><td>5,843,444</td><td>2,740,998</td><td>14,085,557</td></tr><tr><td>Positive click occurrences</td><td>236,344</td><td>111,383</td><td>574,845</td></tr><tr><td>Mean clicks / impression</td><td>1.51</td><td>1.52</td><td>1.53</td></tr><tr><td>Mean candidates / impression</td><td>37.23</td><td>37.47</td><td>37.41</td></tr><tr><td>Median history length</td><td>19</td><td>19</td><td>19</td></tr><tr><td>History ≤ 5 articles</td><td>17.17%</td><td>17.75%</td><td>17.67%</td></tr><tr><td>Empty history</td><td>2.06%</td><td>3.03%</td><td>2.99%</td></tr></tbody></table></div></figure>
+<p>About 2–3% of impressions in these dataset splits have an empty reading history. There is little information about personal interests in these cases, so we refer to this as the empty-history or cold-start setting. In UniTRec-CEP, we use popularity as an additional ranking signal specifically for these impressions, based on clicks from eligible training data rather than the test set.</p>
+<h3 id="dataset-splits">Training, Validation and Test</h3><p>We wanted to evaluate each model on the same ranking task while preserving its internal training and validation setup. MINER uses a chronological holdout: impressions from November 9–13, 2019 for training and November 14 for validation. UniTRec follows the authors’ holdout procedure, setting aside 2,500 impressions from November 9–14 for model selection. The remaining impressions are used for training.</p><figure class="plate">
+<div class="split-row"><strong>MINER</strong><div aria-label="MINER: 126695 training, 30270 validation, 73152 test impressions" class="split-bar" role="img"><span class="train" style="width:55.057%"></span><span class="validation" style="width:13.154%"></span><span class="test" style="width:31.789%"></span></div><div class="split-values"><div><b><span class="legend-dot train"></span>126,695</b>Train · Nov 9–13</div><div><b><span class="legend-dot validation"></span>30,270</b>Validation · Nov 14</div><div><b><span class="legend-dot test"></span>73,152</b>Test · Nov 15</div></div></div>
+<div class="split-row"><strong>UniTRec / UniTRec-CEP</strong><div aria-label="UniTRec: 154465 training, 2500 validation, 73152 test impressions" class="split-bar" role="img"><span class="train" style="width:67.124%"></span><span class="validation" style="width:1.086%"></span><span class="test" style="width:31.790%"></span></div><div class="split-values"><div><b><span class="legend-dot train"></span>154,465</b>Train · Nov 9–14</div><div><b><span class="legend-dot validation"></span>2,500</b>Author holdout · Nov 9–14</div><div><b><span class="legend-dot test"></span>73,152</b>Test · Nov 15</div></div></div></figure>
+<p>The official MIND-small Dev split, dated November 15, is our shared final test set of 73,152 impressions. We keep the candidate lists and labels intact for evaluation. UniTRec's validation holdout is used to select the checkpoint and calibrate the CEP enhancement; CEP does not require another round of neural network training. Holding the final test fixed is important, because changing the test impressions would also change the difficulty of the task.</p>
+<h3 id="dataset-panels">Would the results hold for other readers?</h3>
+<p>A strong result on one dataset is useful, but we also wanted to know whether it would hold on a different group of users. From the 376,471 impressions in MIND-large Dev, we excluded users appearing in either official MIND-small split. We then sampled two panels of the same size as the small benchmark, making sure the users in the second panel did not appear in the first.</p><figure class="plate"><header><h3>Three user-disjoint evaluation cohorts</h3></header>
+<div class="panel-source"><strong>MIND-large Official Dev</strong>376,471 impressions · November 15, 2019</div><div aria-hidden="true" class="flow-arrow">↓</div><div class="panel-step">Exclude users in MIND-small Train or Dev</div><div aria-hidden="true" class="flow-arrow">↓</div><div class="panel-source"><strong>Large Panel 1 · 73,152 impressions</strong>65,927 distinct users · independent confirmation</div><div aria-hidden="true" class="flow-arrow">↓</div><div class="panel-step">Return to the eligible pool and exclude Panel 1 users</div><div aria-hidden="true" class="flow-arrow">↓</div><div class="panel-source"><strong>Large Panel 2 · 73,152 impressions</strong>65,783 distinct users · cold-start validation</div>
+<div class="panel-branches" style="margin-top:1rem"><div><b>73,152</b>Shared small test<span class="panel-sub"> · 50,000 distinct users</span></div><div><b>146,304</b>Two large panels combined</div></div><figcaption class="figure-note">219,456 evaluation impressions in total. The three cohorts have disjoint user populations, not necessarily disjoint articles. Panel 2 includes users with reading histories and empty-history subgroup used for cold-start analysis.</figcaption></figure>
+<p>Panel 1 gives us an additional check of whether the improvement extends beyond the small benchmark. Panel 2 allows us to examine the cold-start contribution separately without reusing the same evaluation users.&nbsp;</p>
+<h3 id="dataset-metrics">How do we know a ranking is better?</h3>
+<p>We used four standard ranking metrics, calculated within impressions and averaged over the evaluation set. AUC (Area Under the ROC Curve) measures how well clicked articles are ranked above unclicked ones; MRR (Mean Reciprocal Rank) rewards placing clicked articles early in the ranking. nDCG@5 and nDCG@10 (Normalized Discounted Cumulative Gain) measure the quality of the top five and top ten positions, giving more credit to clicks near the top and normalizing against an ideal ranking.</p><figure class="plate" id="dataset-metric-figure"><header><h3>Move the clicked article up or down</h3></header><p class="figure-note">Consider an impression with six candidate articles, only one of which was clicked. Explore how the position of the clicked article in the predicted ranking affects evaluation metrics.</p><div class="rank-strip" id="dataset-rank-strip"><span class="is-click">1 · click</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span></div><div class="metric-controls"><button id="dataset-rank-up" type="button" disabled="">Move up</button><button id="dataset-rank-down" type="button">Move down</button><span aria-live="polite" id="dataset-rank-label">Click at rank 1 of 6</span></div><div aria-live="polite" class="metric-boxes"><div>AUC<output id="dataset-auc">1.000</output></div><div>MRR<output id="dataset-mrr">1.000</output></div><div>nDCG@5<output id="dataset-ndcg5">1.000</output></div><div>nDCG@10<output id="dataset-ndcg10">1.000</output></div></div><figcaption class="figure-note">Illustrative single-click impression with no scores associated. At rank 6, nDCG@5 becomes zero even though nDCG@10 still gives some credit because we have crossed rank 5.</figcaption></figure>
+<p>In a real news feed, the absolute score matters less than where an article appears relative to the others. A model that consistently moves articles users want to read closer to the top will produce a better ranking.&nbsp;</p>
+<p class="figure-note">Dataset reference: <a href="https://aclanthology.org/2020.acl-main.331/">Wu et al., MIND: A Large-scale Dataset for News Recommendation (ACL 2020)</a>.&nbsp;</p>
+</article></main>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const items=[{id:'N31',title:'How to bake a cake',click:1,score:.82},{id:'N42',title:'Should you buy a house?',click:0,score:.21},{id:'N53',title:'Weekend road trips',click:0,score:.68},{id:'N64',title:'New smartphone released',click:0,score:.34}];
+ const btns=[...document.querySelectorAll('[data-dataset-view]')];
+ function render(view){
+  const ranked=view==='rank', showScore=view!=='log';
+  const list=ranked?[...items].sort((a,b)=>b.score-a.score):items;
+  if(!el('dataset-example-title') || !el('dataset-example-list') || !el('dataset-example-note')) return;
+  el('dataset-example-title').textContent=ranked?'Predicted ranking · highest score first':showScore?'Model output · one score per candidate':'Current impression · four candidates';
+  el('dataset-example-list').innerHTML=list.map((a,i)=>`<li><span class="rank">${ranked?i+1:a.id}</span><strong>${a.title}${showScore?` <span class="score">· ${a.score.toFixed(2)}</span>`:''}</strong><span class="${a.click?'label-click':'label-no'}">${a.click?'Click · 1':'No click · 0'}</span></li>`).join('');
+  el('dataset-example-note').textContent={log:'The log stores article IDs and click labels. The article titles are looked up by ID. This is an illustrative example, not an actual MIND record.',score:'These scores are hypothetical model outputs, not stored data or measured results. The click labels are shown only to help compare predictions with the observed outcome.',rank:'The model does not need the true click labels to produce rankings. The scores in this example are hypothetical.'}[view];
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.datasetView===view)));
+ }
+ btns.forEach(b=>b.addEventListener('click',()=>render(b.dataset.datasetView)));
+ let rank=1;
+ function update(){
+  if(!['dataset-rank-strip','dataset-rank-label','dataset-rank-up','dataset-rank-down','dataset-auc','dataset-mrr','dataset-ndcg5','dataset-ndcg10'].every(id=>el(id))) return;
+  el('dataset-rank-strip').innerHTML=Array.from({length:6},(_,i)=>`<span class="${i+1===rank?'is-click':''}">${i+1}${i+1===rank?' · click':''}</span>`).join('');
+  el('dataset-rank-label').textContent=`Click at rank ${rank} of 6`;
+  el('dataset-rank-up').disabled=rank===1;el('dataset-rank-down').disabled=rank===6;
+  el('dataset-auc').value=((6-rank)/5).toFixed(3);
+  el('dataset-mrr').value=(1/rank).toFixed(3);
+  el('dataset-ndcg5').value=(rank<=5?1/Math.log2(rank+1):0).toFixed(3);
+  el('dataset-ndcg10').value=(1/Math.log2(rank+1)).toFixed(3);
+ }
+ el('dataset-rank-up')?.addEventListener('click',()=>{rank=Math.max(1,rank-1);update()});
+ el('dataset-rank-down')?.addEventListener('click',()=>{rank=Math.min(6,rank+1);update()});
+ update();
+ render('log');
+})();
+</script></body></html>
