@@ -927,10 +927,7 @@ New observatory maps nearby stars
 </figure>
 <p>We chose score-level fusion so the same neural model and outputs
 could anchor every comparison. CEP requires no additional neural
-training. The fixed coefficients came from validation search on the
-author’s 2,500-impression holdout. We selected the method family by
-date-outer nDCG@10 with outer users excluded from inner calibration,
-then fixed the recipe using the pooled holdout. When a historical signal
+training. We selected the method and its fusion weights using the 2,500-impression author holdout. When a historical signal
 could not be built from eligible past logs, its evaluation used the
 documented fallback rather than dropping the impression.</p>
 <p>That leaves the empirical question for the next section: <strong>Can
