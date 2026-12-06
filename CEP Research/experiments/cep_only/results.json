@@ -1,0 +1,507 @@
+{
+  "score": {
+    "nonempty": "0.05 Z(C) + 0.05 Z(E)",
+    "empty": "0.15 Z(P)"
+  },
+  "tie_break": "Stable source candidate order",
+  "cohorts": {
+    "Small Test": {
+      "impressions": 73152,
+      "candidates": 2740998,
+      "users": 50000,
+      "cep_only_all_scores_tied": 1912,
+      "metrics": {
+        "CEP Only": {
+          "AUC": 60.27174864825988,
+          "MRR": 27.95448505804063,
+          "nDCG@5": 30.0366902715353,
+          "nDCG@10": 36.20250481265383
+        },
+        "UniTRec": {
+          "AUC": 69.2199354784439,
+          "MRR": 33.98799046621062,
+          "nDCG@5": 37.97660546549633,
+          "nDCG@10": 43.93940752402497
+        },
+        "UniTRec-CEP": {
+          "AUC": 69.36492915019993,
+          "MRR": 34.20975225894235,
+          "nDCG@5": 38.20196808536219,
+          "nDCG@10": 44.13465161245416
+        }
+      },
+      "paired": {
+        "UniTRec minus CEP Only": [
+          {
+            "metric": "AUC",
+            "delta_pp": 8.94818683018401,
+            "ci95_low_pp": 8.696971410187693,
+            "ci95_high_pp": 9.200086812755673,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.26122022448580945,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 6.033505408169988,
+            "ci95_low_pp": 5.807137869246377,
+            "ci95_high_pp": 6.262926413752046,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.19541831088032638,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 7.939915193961029,
+            "ci95_low_pp": 7.68473494113707,
+            "ci95_high_pp": 8.197329962469635,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.22690951282366068,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 7.736902711371144,
+            "ci95_low_pp": 7.5123462776192005,
+            "ci95_high_pp": 7.965557273637004,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.25115050697199065,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          }
+        ],
+        "UniTRec-CEP minus UniTRec": [
+          {
+            "metric": "AUC",
+            "delta_pp": 0.144993671756032,
+            "ci95_low_pp": 0.11961757135788498,
+            "ci95_high_pp": 0.17004837950402257,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.04185792130206222,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 0.22176179273172864,
+            "ci95_low_pp": 0.17363781013106633,
+            "ci95_high_pp": 0.27177034446455306,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.03303589927222984,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 0.22536261986585843,
+            "ci95_low_pp": 0.1705590320873103,
+            "ci95_high_pp": 0.2808345346751943,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.029997184354221818,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 0.1952440884291852,
+            "ci95_low_pp": 0.14982007761234586,
+            "ci95_high_pp": 0.24114612201653213,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.030992675969068257,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          }
+        ],
+        "UniTRec-CEP minus CEP Only": [
+          {
+            "metric": "AUC",
+            "delta_pp": 9.093180501940044,
+            "ci95_low_pp": 8.8488023470886,
+            "ci95_high_pp": 9.336177175820369,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.2727271404592314,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 6.255267200901717,
+            "ci95_low_pp": 6.038101797336459,
+            "ci95_high_pp": 6.476228901272551,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.20982750115173626,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 8.165277813826886,
+            "ci95_low_pp": 7.920841826679739,
+            "ci95_high_pp": 8.415188614860142,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.24243652393823967,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 7.932146799800329,
+            "ci95_low_pp": 7.71771217739444,
+            "ci95_high_pp": 8.147185736980001,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.26796189150061667,
+            "users": 50000,
+            "bootstrap_draws": 10000
+          }
+        ]
+      }
+    },
+    "Large Panel 1": {
+      "impressions": 73152,
+      "candidates": 2717090,
+      "users": 65927,
+      "cep_only_all_scores_tied": 2009,
+      "metrics": {
+        "CEP Only": {
+          "AUC": 56.001207036405084,
+          "MRR": 25.480660272169526,
+          "nDCG@5": 26.992501041339423,
+          "nDCG@10": 33.109873926687875
+        },
+        "UniTRec": {
+          "AUC": 57.640918628243774,
+          "MRR": 27.264539447294027,
+          "nDCG@5": 29.077948306072816,
+          "nDCG@10": 35.569436123109014
+        },
+        "UniTRec-CEP": {
+          "AUC": 57.870086127362285,
+          "MRR": 27.426403261975086,
+          "nDCG@5": 29.266096139469283,
+          "nDCG@10": 35.746223768867125
+        }
+      },
+      "paired": {
+        "UniTRec minus CEP Only": [
+          {
+            "metric": "AUC",
+            "delta_pp": 1.6397115918386787,
+            "ci95_low_pp": 1.368695143086079,
+            "ci95_high_pp": 1.9127156429063885,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.043425612310904776,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 1.783879175124503,
+            "ci95_low_pp": 1.567117695343713,
+            "ci95_high_pp": 2.0016597417633917,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.0593898289753077,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 2.085447264733388,
+            "ci95_low_pp": 1.8319796761128642,
+            "ci95_high_pp": 2.3390707791608056,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.059480379868623146,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 2.459562196421143,
+            "ci95_low_pp": 2.2370074993682523,
+            "ci95_high_pp": 2.685365095041342,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.0794833406421563,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          }
+        ],
+        "UniTRec-CEP minus UniTRec": [
+          {
+            "metric": "AUC",
+            "delta_pp": 0.22916749911851308,
+            "ci95_low_pp": 0.20268752828994216,
+            "ci95_high_pp": 0.2552082375461809,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.06314960489717887,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 0.16186381468106015,
+            "ci95_low_pp": 0.12152811257784928,
+            "ci95_high_pp": 0.2027714219163003,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.029045559965737006,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 0.18814783339646962,
+            "ci95_low_pp": 0.14051202999256907,
+            "ci95_high_pp": 0.23502164649432145,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.0289384487750236,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 0.1767876457581044,
+            "ci95_low_pp": 0.137194301814127,
+            "ci95_high_pp": 0.21690367615418704,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.0316599840293486,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          }
+        ],
+        "UniTRec-CEP minus CEP Only": [
+          {
+            "metric": "AUC",
+            "delta_pp": 1.8688790909571917,
+            "ci95_low_pp": 1.6045369008689374,
+            "ci95_high_pp": 2.135101467929367,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.05086340723435644,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 1.9457429898055632,
+            "ci95_low_pp": 1.7334716472284812,
+            "ci95_high_pp": 2.156666496553884,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.06656173980657971,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 2.2735950981298574,
+            "ci95_low_pp": 2.0274523829015876,
+            "ci95_high_pp": 2.5213101780434206,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.06670871791237004,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 2.6363498421792473,
+            "ci95_low_pp": 2.4190288068426162,
+            "ci95_high_pp": 2.8574735052995153,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.08791364213461977,
+            "users": 65927,
+            "bootstrap_draws": 10000
+          }
+        ]
+      }
+    },
+    "Large Panel 2": {
+      "impressions": 73152,
+      "candidates": 2762594,
+      "users": 65783,
+      "cep_only_all_scores_tied": 2164,
+      "metrics": {
+        "CEP Only": {
+          "AUC": 56.21011101169052,
+          "MRR": 25.499533846121462,
+          "nDCG@5": 27.046547615322126,
+          "nDCG@10": 33.013787459947125
+        },
+        "UniTRec": {
+          "AUC": 57.533718560974854,
+          "MRR": 27.1785775128759,
+          "nDCG@5": 28.93866148652233,
+          "nDCG@10": 35.356381521118216
+        },
+        "UniTRec-CEP": {
+          "AUC": 57.78000965654337,
+          "MRR": 27.33552066075929,
+          "nDCG@5": 29.141141646741282,
+          "nDCG@10": 35.55279138809875
+        }
+      },
+      "paired": {
+        "UniTRec minus CEP Only": [
+          {
+            "metric": "AUC",
+            "delta_pp": 1.3236075492843327,
+            "ci95_low_pp": 1.0495061553184188,
+            "ci95_high_pp": 1.6011964125834472,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.034690889726003316,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 1.6790436667544395,
+            "ci95_low_pp": 1.4625918412473127,
+            "ci95_high_pp": 1.8947708267487808,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.05613903380172483,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 1.8921138712002106,
+            "ci95_low_pp": 1.6419851103576368,
+            "ci95_high_pp": 2.1505325586996555,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.054048951149021494,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 2.3425940611710967,
+            "ci95_low_pp": 2.11686392055909,
+            "ci95_high_pp": 2.56555806700532,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.07576212790608551,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          }
+        ],
+        "UniTRec-CEP minus UniTRec": [
+          {
+            "metric": "AUC",
+            "delta_pp": 0.246291095568518,
+            "ci95_low_pp": 0.22043569797326262,
+            "ci95_high_pp": 0.27179896820743454,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.0681869568602054,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 0.15694314788338515,
+            "ci95_low_pp": 0.11772365279461838,
+            "ci95_high_pp": 0.19522556074898645,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.028971790298738333,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 0.20248016021894788,
+            "ci95_low_pp": 0.1573746356822969,
+            "ci95_high_pp": 0.24866566731479287,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.031477567454484524,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 0.1964098669805304,
+            "ci95_low_pp": 0.15678760945801257,
+            "ci95_high_pp": 0.23588362416636383,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.03565948995335224,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          }
+        ],
+        "UniTRec-CEP minus CEP Only": [
+          {
+            "metric": "AUC",
+            "delta_pp": 1.5698986448528507,
+            "ci95_low_pp": 1.3030100728478764,
+            "ci95_high_pp": 1.839667487729576,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.0422445229131508,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "MRR",
+            "delta_pp": 1.8359868146378246,
+            "ci95_low_pp": 1.6269497659468595,
+            "ci95_high_pp": 2.0453991153014504,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.06300508756246102,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@5",
+            "delta_pp": 2.0945940314191587,
+            "ci95_low_pp": 1.8518747842452492,
+            "ci95_high_pp": 2.3437819924101024,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 0.00029997000299970003,
+            "paired_effect_sd_units": 0.06154546994957164,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          },
+          {
+            "metric": "nDCG@10",
+            "delta_pp": 2.539003928151627,
+            "ci95_low_pp": 2.3206154161511128,
+            "ci95_high_pp": 2.756196540329368,
+            "p_value": 9.999000099990002e-05,
+            "adjusted_p": 9.999000099990002e-05,
+            "paired_effect_sd_units": 0.0847425659889487,
+            "users": 65783,
+            "bootstrap_draws": 10000
+          }
+        ]
+      }
+    }
+  }
+}

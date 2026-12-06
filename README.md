@@ -1,6 +1,10 @@
 # MIND-Research
 
-News recommendation research on the Microsoft News Dataset.
+News recommendation research on the Microsoft News Dataset. We reconstructed MINER to test the effect of multiple interest heads, reproduced UniTRec from the author implementation, and added category, entity, and historical popularity signals through UniTRec-CEP.
+
+The controlled MINER reproduction did not recover the reported advantage of 32 interest heads. The original and reproduced results, inference studies, and reproduction commands are in [MINER Research](MINER%20Research/README.md). Obtain MIND from the [official dataset site](https://msnews.github.io/) and follow the [UniTRec and CEP reproduction guide](CEP%20Research/README.md) for preparation, training, and evaluation.
+
+[Research Blog](https://okabe520.github.io/MIND-Research/) · [Blog source and individual sections](blog/README.md)
 
 | Module | Research |
 | --- | --- |
