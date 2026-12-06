@@ -1415,11 +1415,8 @@ New observatory maps nearby stars
 </section>
 </div>
 </figure>
-<p>We chose score-level fusion so the same neural model and outputs
-
-could anchor every comparison. CEP requires no additional neural
-
-training. We selected the method and its fusion weights using the 2,500-impression author holdout. When a historical signal
+<p>We chose score-level fusion to incorporate explicit category, entity, and popularity information into UniTRec's ranking process. CEP requires no additional neural network training. The fusion weights were determined through grid search on the original 2,500-impression validation set using nDCG@10 as the selection metric.</p>
+<p>When a historical signal
 
 could not be built from eligible past logs, its evaluation used the
 
