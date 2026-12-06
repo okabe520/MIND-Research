@@ -1,6 +1,6 @@
 # MIND Research Blog
 
-[Read the complete research blog](https://okabe520.github.io/MIND-Research/) | [A4 archival PDF](MIND-Research-Blog.pdf)
+[Read the complete research blog](https://okabe520.github.io/MIND-Research/) | [A4 archival PDF](final/MIND-Research-Blog.pdf)
 
 - [Section 1 - Introduction and Dataset](section-1/)
 - [Section 2 - MINER Reproduction](section-2/)
